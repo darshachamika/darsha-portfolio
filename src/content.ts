@@ -21,7 +21,7 @@ export const leadership=[
  ['Programme Team Member, JAMBORIEEE Zone B','IEEE JAMBORIEEE','Jun 2026','I worked with KDU Southern Campus to coordinate the event programme.','Teamwork,Event coordination'],
  ['Event Chair, TechnoVac 3.0','IEEE NSBM','May 2026','I chaired the Web3 and blockchain workshops for TechnoVac 3.0. In the next edition, I returned as a mentor to work directly with participants.','Workshops,Web3,Blockchain'],
  ['Volunteer, NSBM Open Day 2026','IEEE Student Branch, NSBM','May 2026','I volunteered at the IEEE booth during NSBM Green University’s Open Day.','Volunteering,Teamwork'],
- ['Programme Team Member, IEEE Open Day 2026','IEEE Student Branch, NSBM','2026','I designed an interactive game for IEEE Open Day at NSBM to give participants a fun way to get involved in the programme.','Game design,Event programming,Teamwork']
+ ['Programme Team Member, IEEE DAY NSBM 2026','IEEE Student Branch, NSBM','2026','I designed an interactive game for IEEE DAY NSBM 2026 to give participants a fun way to get involved in the programme.','Game design,Event programming,Teamwork']
 ]
 export const credentials=[
  ['Fundamentals of Agents','Hugging Face','Jun 2026'],
