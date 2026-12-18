@@ -1,0 +1,84 @@
+const softwareCV='/assets/Darsha_Chamika_CV.pdf'
+const portrait='/assets/portrait.webp'
+export const profile = {
+ name:'Darsha Chamika Sudusinghe', short:'Darsha Chamika', portrait,
+ github:'https://github.com/darshachamika',
+ linkedin:'https://www.linkedin.com/in/darsha-chamika-sudusinghe-396826332/',
+ roles:['Software Developer','AI Agent Developer','IEEE Research Committee Lead'],
+ status:'Available for internships', location:'Sri Lanka', graduation:'2028',
+ label:'MIS Undergraduate @ NSBM Green University',
+ intro:'I’m seeking an internship in software engineering or AI engineering. I build APIs and connect AI assistants to tools that people use in web and mobile apps.',
+ degree:'BSc in Management Information Systems (Special)',
+ university:'NSBM Green University',
+ cvs: [{label:'Download CV',href:softwareCV}],
+ contact:'I’m looking for a software engineering or AI engineering internship where I can build applications and AI assistants. If your team is working on a similar problem, I’d love to hear from you.'
+}
+export const nav=['About','Experience','Skills','Projects','Journey','Credentials','Contact']
+export const leadership=[
+ ['Research Committee Lead','IEEE Computer Society Chapter, NSBM','Feb 2026 – Present','I coordinate student research and technical learning activities for the chapter.','Research,Technical learning'],
+ ['Mentor, TechnoVac 3.1','IEEE NSBM','Sep 2026','After chairing TechnoVac 3.0, I returned for the September edition to support participants during the workshop.','Mentoring,Technical learning'],
+ ['Programme Director, Duothan 6.0','IEEE Student Branch, NSBM','Aug 2026','I led programme planning and coordination for Duothan 6.0, a national hackathon that brought together teams from across Sri Lankan universities.','Leadership,Programme planning'],
+ ['Programme Team Member, JAMBORIEEE Zone B','IEEE JAMBORIEEE','Jun 2026','I worked with KDU Southern Campus to coordinate the event programme.','Teamwork,Event coordination'],
+ ['Event Chair, TechnoVac 3.0','IEEE NSBM','May 2026','I chaired the Web3 and blockchain workshops for TechnoVac 3.0. In the next edition, I returned as a mentor to work directly with participants.','Workshops,Web3,Blockchain']
+]
+export const credentials=[
+ ['Fundamentals of Agents','Hugging Face','Jun 2026'],
+ ['SkillShare DevForge — Modern Full Stack Development Workshop','IEEE Student Branch of NSBM Green University','Jun 2026'],
+ ['AI/ML Engineer – Stage 1','SLIIT Faculty of Computing','Jan 2026'],
+ ['Web Design for Beginners','University of Moratuwa','Jun 2023']
+]
+export const skills=[
+ ['AI & agents','LLM APIs,Model Context Protocol (MCP),Tool calling,DeepSeek via NVIDIA API,Google Gemini,Multilingual assistants,Human approval workflows'],
+ ['Machine learning & computer vision','Python,OpenCV,scikit-learn,Support vector machines (SVM),Histogram of oriented gradients (HOG)','Facial expression classification experiment','Face-emotion-detection'],
+ ['Languages & web','HTML5,CSS3,JavaScript,TypeScript,Python,Java,C#,SQL,Dart'],
+ ['Frontend & mobile','React,Next.js,Tailwind CSS,Vite,Framer Motion,Flutter'],
+ ['Backend & APIs','FastAPI,Flask,Spring Boot,ASP.NET Core Web API,Node.js,Express.js,REST APIs,SQLAlchemy,Spring Data JPA'],
+ ['Data & authentication','PostgreSQL,MySQL,Firebase Authentication,Cloud Firestore,JWT,Alembic'],
+ ['Developer tools & testing','Git,GitHub,Docker,Docker Compose,Jenkins,CI/CD,pytest,API testing','Docker and Jenkins pipeline','GitHub-Docker-and-Jenkins-CI-CD-Pipeline']
+]
+export const journey=[
+ ['Jun 2023','Web design foundations','I took Web Design for Beginners at the University of Moratuwa.'],
+ ['2025','Management Information Systems','I began my MIS degree at NSBM Green University.'],
+ ['Dec 2025 – Jan 2026','National Food Supply Chain','I connected produce listings and stock dashboards to a Spring Boot backend.'],
+ ['Feb 2026','Student research','I became Research Committee Lead for the IEEE Computer Society Chapter at NSBM.'],
+ ['May 2026','Event Chair · TechnoVac 3.0','I chaired the IEEE NSBM workshop on Web3 and blockchain.'],
+ ['May – Jul 2026','Zara AI','I built a multilingual shopping assistant for the Kapruka Agent Challenge.'],
+ ['Aug 2026','Programme Director · Duothan 6.0','I coordinated the programme for this national inter-university hackathon with the IEEE Student Branch at NSBM.'],
+ ['Sep 2026','Mentor · TechnoVac 3.1','I returned to the TechnoVac series as a mentor.'],
+ ['Now','Seeking an SE or AI engineering internship','I’m looking for an internship where I can build software and develop AI agents.'],
+ ['2028 · Expected','Graduation','BSc in Management Information Systems (Special)']
+]
+type Project={id:string,name:string,subtitle:string,date?:string,repo:string,backend?:string,bullets:string[],tags:string,study?:{problem:string,decision:string,limit:string,steps:string[],example:string}}
+export const projects:Project[]=[
+ {id:'zara-ai',name:'Zara AI',subtitle:'Multilingual shopping assistant',date:'May – Jul 2026',repo:'Zara_Ai',
+ bullets:['I built a shopping assistant for the Kapruka Agent Challenge that understands English, Sinhala and Singlish.','It calls MCP tools to find products, check delivery, generate guest checkout links and track orders.'],
+ tags:'Next.js,TypeScript,Python,Flask,DeepSeek,MCP',
+ study:{problem:'A shopper wants a cake under Rs. 5,000 delivered to Kandy. A product search answers the price question. Delivery needs a separate check.',
+ decision:'I connected a Next.js chat interface to a Flask service. Related tool calls share one MCP session, so Zara can look up products and check a delivery city without setting up a new session for each call.',
+ limit:'The example below uses fictional prices and delivery results. It never places orders.',steps:['Read request','Search products','Check delivery','Reply'],example:'Zara calls shopping tools'}},
+ {id:'opsflow-ai',name:'OpsFlow AI',subtitle:'Supply-chain recovery',repo:'opsflow-ai',
+ bullets:['I built services that compare available stock and inbound shipments against deadlines in a simulated shortage.','The system rejects stale evidence and requires manager approval before creating a mock order. Retrying a request cannot create a duplicate.'],
+ tags:'Python,FastAPI,PostgreSQL,SQLAlchemy,Docker,Gemini',
+ study:{problem:'A simulated fan-motor shortage threatens an assembly deadline in Homagama. A transfer from another warehouse and a supplier purchase may each cover the same gap.',
+ decision:'I evaluate each option separately to avoid counting the same recovery twice. Application rules check quantities and dates. Gemini can explain a proposal. A manager approves it, then the service checks it again and reuses the order key if a request is retried.',
+ limit:'The scenario uses mock orders and has no live ERP connection.',steps:['Check stock','Compare options','Get approval','Mock order'],example:'OpsFlow explains recovery options'}},
+ {id:'flow',name:'Flow',subtitle:'AI-assisted expense tracker',repo:'Expense_tracker',
+ bullets:['I built a Flutter app for expenses, budgets, bills and savings goals.','Ripple uses Gemini to suggest changes. Users review and confirm them before the app saves to Firestore.'],
+ tags:'Flutter,Dart,Firebase,Cloud Firestore,Gemini',
+ study:{problem:'“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. Only one request should change the records.',
+ decision:'Dart calculates the spending summary. Ripple explains the figures or prepares a proposed change. The record is only saved after the user reviews it and confirms the edit.',
+ limit:'Flow records spending and budgets. It does not move money.',steps:['Ask Ripple','Propose edit','Confirm','Save record'],example:'Flow asks before saving'}},
+ {id:'suwadora',name:'SuwaDora',subtitle:'Outpatient booking and queues',repo:'mediflow',
+ bullets:['I built patient sign-in and outpatient token booking with Next.js and ASP.NET Core.','Staff can retry a queue action without applying the same change twice.'],tags:'C#,ASP.NET Core,Next.js,TypeScript,PostgreSQL,Firebase Authentication'},
+ {id:'supply',name:'National Food Supply Chain',subtitle:'Agricultural marketplace in Sri Lanka',date:'Dec 2025 – Jan 2026',repo:'National-Food-Supply-Chain',backend:'lksupply-backend',
+ bullets:['I developed React views for produce listings, stock levels and supply-chain dashboards.','I built backend features with Spring Boot and MySQL for this agricultural marketplace project.'],tags:'React,Java,Spring Boot,MySQL,JWT'},
+ {id:'amana',name:'Amana',subtitle:'Motor claims · Academic team prototype',repo:'Amana',
+ bullets:['Our university group built a prototype for looking up synthetic motor policies and registering claims.','Staff can filter a work queue by stage and inspect each claim’s incident details.'],tags:'React,TypeScript,Express.js,In-memory data'},
+ {id:'ai-doc',name:'AI-DOC',subtitle:'AI chat assistant',repo:'ai-doc-assistant',
+ bullets:['The Next.js chat interface shows Gemini’s answer as it arrives from the FastAPI backend.','Returning users can reopen a conversation with its chat history restored from SQLite.'],tags:'Next.js,TypeScript,FastAPI,Gemini,SQLite,SQLAlchemy'}
+]
+export const requests=[
+ ['English','en','Find a chocolate cake under Rs. 5,000 for delivery to Kandy.'],
+ ['සිංහල','si','මහනුවරට බෙදාහරින්න පුළුවන් රුපියල් 5,000ට අඩු චොකලට් කේක් එකක් හොයලා දෙන්න.'],
+ ['Singlish','si-Latn','Kandy walata deliver karanna puluwan Rs. 5,000 ta adu chocolate cake ekak hoyala denna.']
+]

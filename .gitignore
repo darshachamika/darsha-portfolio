@@ -5,3 +5,5 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .vercel/
+/public/assets/Darsha_Chamika_CV.pdf
+/public/assets/duothan-*.jpg
