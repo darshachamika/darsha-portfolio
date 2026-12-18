@@ -1,5 +1,6 @@
-const softwareCV='/assets/Darsha_Chamika_CV.pdf'
-const portrait='/assets/portrait.webp'
+import { basePath } from './basePath'
+const softwareCV=basePath+'/assets/Darsha_Chamika_CV.pdf'
+const portrait=basePath+'/assets/portrait.webp'
 export const profile = {
  name:'Darsha Chamika Sudusinghe', short:'Darsha Chamika', portrait,
  github:'https://github.com/darshachamika',

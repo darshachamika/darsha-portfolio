@@ -1,7 +1,7 @@
 @import "tailwindcss";
-@font-face{font-family:Inter;src:url('/assets/Inter_400Regular.woff');font-display:swap}
-@font-face{font-family:Inter;src:url('/assets/Inter_700Bold.woff');font-weight:700;font-display:swap}
-@font-face{font-family:Space;src:url('/assets/SpaceGrotesk_700Bold.woff');font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url('../public/assets/Inter_400Regular.woff');font-display:swap}
+@font-face{font-family:Inter;src:url('../public/assets/Inter_700Bold.woff');font-weight:700;font-display:swap}
+@font-face{font-family:Space;src:url('../public/assets/SpaceGrotesk_700Bold.woff');font-weight:700;font-display:swap}
 :root{color-scheme:dark;--accent:#a438ff;--line:#a438ff29;--muted:#b6b6b6;--title:Space,Arial,sans-serif;font-family:Inter,Arial,sans-serif;color:#fafafa;font-synthesis:none}
 body{margin:0;background:#050505;line-height:1.65}
 a,button{transition:color .2s,background-color .2s,box-shadow .24s,border-color .2s,transform .2s;cursor:pointer}

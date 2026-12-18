@@ -1,7 +1,8 @@
+import { basePath } from './basePath'
 import {useRef,useState} from 'react'
-const lead='/assets/research-lead.webp'
-const team='/assets/research-team.webp'
-const executive='/assets/executive-committee.webp'
+const lead=basePath+'/assets/research-lead.webp'
+const team=basePath+'/assets/research-team.webp'
+const executive=basePath+'/assets/executive-committee.webp'
 
 const posters=[
  {src:lead,title:'Research Committee Lead',alt:'Darsha Chamika’s Research Committee Lead appointment poster for 2026/27'},

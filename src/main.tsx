@@ -1,13 +1,14 @@
 'use client'
-const flowCover='/assets/flow-cover.webp'
-const xtremeCoding='/assets/ieeextreme-coding.webp'
-const xtremePoster='/assets/ieeextreme-poster.webp'
-const technoGroup='/assets/technovac-group.jpg'
-const technoPresenter='/assets/technovac-presenter.jpg'
-const technoAudience='/assets/technovac-audience.jpg'
-const jamborieeePhoto='/assets/jamborieee-zone-b.jpg'
-const duothanGroup='/assets/duothan-group.jpg'
-const duothanLogo='/assets/duothan-logo.jpg'
+import { basePath } from './basePath'
+const flowCover=basePath+'/assets/flow-cover.webp'
+const xtremeCoding=basePath+'/assets/ieeextreme-coding.webp'
+const xtremePoster=basePath+'/assets/ieeextreme-poster.webp'
+const technoGroup=basePath+'/assets/technovac-group.jpg'
+const technoPresenter=basePath+'/assets/technovac-presenter.jpg'
+const technoAudience=basePath+'/assets/technovac-audience.jpg'
+const jamborieeePhoto=basePath+'/assets/jamborieee-zone-b.jpg'
+const duothanGroup=basePath+'/assets/duothan-group.jpg'
+const duothanLogo=basePath+'/assets/duothan-logo.jpg'
 import { ResearchPosters } from './ResearchPosters'
 import { HeroWaves } from './HeroWaves'
 import { useState, useEffect, useRef } from 'react'
@@ -19,8 +20,8 @@ import {SkillLanes, Timeline, Ambient, ProjectStage} from './motion'
 
 
 const outside={target:'_blank',rel:'noopener noreferrer'}
-const home='/'
-const work=(id:string,demo=false)=>'/work/'+id+(demo?'#demo':'')
+const home=basePath+'/'
+const work=(id:string,demo=false)=>home+'work/'+id+'/'+(demo?'#demo':'')
 function useReducedMotion(){
  const [reduce,setReduce]=useState(false)
  useEffect(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setReduce(media.matches);update();media.addEventListener('change',update);return()=>media.removeEventListener('change',update)},[])
@@ -119,8 +120,8 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
   'Programme Director, Duothan 6.0': hasDuothan ? [[duothanGroup,'Duothan 6.0 finalists and organisers'],[duothanLogo,'Duothan logo']] : [],
   'Programme Team Member, JAMBORIEEE Zone B': [[jamborieeePhoto,'JamborIEEE Zone B closing ceremony']],
   'Event Chair, TechnoVac 3.0': [[technoGroup,'TechnoVac group'],[technoPresenter,'Presenter demonstrating code'],[technoAudience,'Workshop participants']],
-  'Volunteer, NSBM Open Day 2026': hasOpenDay ? [['/assets/open-day.webp','IEEE booth'],['/assets/open-day-team.webp','Open Day volunteer team']] : [],
-  'Programme Team Member, IEEE DAY NSBM 2026': [['/assets/ieee-day-group.webp','IEEE Day group at NSBM'],['/assets/ieee-day-team.webp','IEEE Day classroom selfie']]
+  'Volunteer, NSBM Open Day 2026': hasOpenDay ? [[basePath+'/assets/open-day.webp','IEEE booth'],[basePath+'/assets/open-day-team.webp','Open Day volunteer team']] : [],
+  'Programme Team Member, IEEE DAY NSBM 2026': [[basePath+'/assets/ieee-day-group.webp','IEEE Day group at NSBM'],[basePath+'/assets/ieee-day-team.webp','IEEE Day classroom selfie']]
  }
  return <section id="experience" className="block-section"><div className="wrap">
   <Heading title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
