@@ -337,3 +337,29 @@ button,a{scroll-margin-top:86px}
 .timeline li.is-active:after{content:'';position:absolute;pointer-events:none;top:33px;height:2px;width:var(--gap);right:calc(100% - var(--axis));background:var(--accent);z-index:-1}
 .timeline li.is-active:nth-child(even):after{left:var(--axis);right:auto}
 @media(max-width:700px){.timeline li.is-active:after{left:var(--axis);right:auto;width:24px}}
+
+/* Keep the portfolio readable on wide screens and limit empty vertical space. */
+@media (min-width: 1440px) {
+  html { font-size: clamp(16px, 1.1vw, 21px); }
+  .wrap { width: min(89%, 80rem); }
+  .case { max-width: 51rem; }
+  .portrait { width: min(32vw, 26rem); }
+  .timeline { max-width: 70rem; }
+  .extra.xtreme-card { max-width: 60rem; }
+  .hero-text > p { max-width: 39rem; }
+  .section-head p { max-width: 39rem; }
+  .stat { padding: 1.25rem; }
+  .stats { gap: 1rem; }
+}
+@media (min-width: 701px) {
+  .hero-layout {
+    min-height: min(100svh, 53rem);
+    padding-block: 6.5rem 3rem;
+  }
+  .about-grid { gap: clamp(22px, 2vw, 40px); }
+}
+.block-section { padding-block: clamp(44px, 4vw, 72px); }
+.section-head { margin-bottom: clamp(24px, 2vw, 36px); }
+.community { padding-top: clamp(52px, 5vw, 90px); }
+#contact { padding-block: clamp(56px, 5vw, 92px); }
+.animated-section { scroll-margin-top: 5.2rem; }
