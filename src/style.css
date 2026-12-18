@@ -29,7 +29,7 @@ header nav a{display:block;padding:11px 0}
 #hero:after{background:linear-gradient(0deg,#030304 0%,transparent 28%,transparent 73%,#0006 100%)}
 .hero-layout{display:grid;grid-template-columns:58fr 42fr;align-items:center;min-height:max(100svh,760px);padding:110px 0 91px}
 .hero-text{min-width:0}
-.label,.kicker,.chips span,.art span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#030303;border:1px solid var(--line);font-size:.81rem;color:#ccc;padding:.32rem .96rem;line-height:1.4}
+.label,.chips span,.art span{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#030303;border:1px solid var(--line);font-size:.81rem;color:#ccc;padding:.32rem .96rem;line-height:1.4}
 .label i{display:block;width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
 h1{font-size:clamp(3.8rem,7.25vw,6rem);line-height:1.025;letter-spacing:-.047em;margin:24px 0 28px;text-wrap:balance}
 .mobile-name{display:block}
@@ -59,9 +59,9 @@ h1{font-size:clamp(3.8rem,7.25vw,6rem);line-height:1.025;letter-spacing:-.047em;
 .block-section,.case{padding:clamp(76px,7.6vw,108px) 0;background:radial-gradient(ellipse 65% 70% at 15% 5%,#140627b3,transparent 80%),radial-gradient(ellipse at 80% 8%,#171818 0%,transparent 73%),#020203}
 .block-section:nth-child(odd){background:radial-gradient(ellipse at 100% 5%,#110521b0,transparent 66%),linear-gradient(140deg,#121313,#030303 68%)}
 .section-head{text-align:center;margin:0 auto clamp(38px,4.3vw,60px)}
-.kicker,.art span{font-family:ui-monospace,monospace;color:var(--accent);padding:.23rem .85rem;font-size:.78rem}
-.section-head h2{margin:12px auto 0;background:linear-gradient(102deg,#fff 0%,#a438ff 45%,var(--accent) 95%);background-clip:text;color:transparent;width:fit-content;text-wrap:balance}
-.section-head p{max-width:625px;margin:14px auto 0;font-size:1.065rem}
+.art span{font-family:ui-monospace,monospace;color:var(--accent);padding:.23rem .85rem;font-size:.78rem}
+.section-head h2{margin:0 auto;background:linear-gradient(102deg,#fff 0%,#a438ff 45%,var(--accent) 95%);background-clip:text;color:transparent;width:fit-content;text-wrap:balance}
+.section-head p{max-width:625px;margin:8px auto 0;font-size:1.065rem}
 .card{border:1px solid var(--line);background:#030303;border-radius:22px;box-shadow:0 10px 24px #0003;transition:border-color .25s,box-shadow .25s;min-width:0}
 .card:hover{border-color:#a438ff59;box-shadow:0 10px 28px #0005}
 .card.seen,.section-head.seen{animation:enter .48s ease-out}
@@ -143,10 +143,10 @@ h1{font-size:clamp(3.8rem,7.25vw,6rem);line-height:1.025;letter-spacing:-.047em;
 .repo a.demo-link,.repo a:hover,.repo a:focus-visible{color:#070110;background:var(--accent);border-color:var(--accent);box-shadow:0 4px 21px #a438ff24}
 .repo a.demo-link:hover,.repo a.demo-link:focus-visible{background:#a438ff}
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.repo a:hover{transform:translateY(-2px)}}
-.center{text-align:center;margin-top:40px}
+.center{text-align:center;margin-top:24px}
 #contact{padding:130px 0}.location{justify-content:center;margin-top:30px}
-#contact .section-head{margin-bottom:32px}
-footer{border-top:1px solid var(--line);font-size:.9rem;padding:52px 0 86px;background:#020203;text-align:center}
+#contact .section-head{margin-bottom:20px}
+footer{border-top:1px solid var(--line);font-size:.9rem;padding:30px 0 42px;background:#020203;text-align:center}
 footer .brand{font:700 1.4rem var(--title)}footer nav{flex-wrap:wrap;justify-content:center;gap:12px 20px;margin:22px auto}
 .case{background:none;max-width:810px;padding:104px 0 100px;min-height:100vh}
 .case h1{color:var(--accent);margin-bottom:4px}
@@ -177,7 +177,7 @@ blockquote{font-size:1.13rem;padding:16px;border-left:2px solid var(--accent);ma
 }
 @media(max-width:700px){
  .wrap,header{width:calc(100% - 32px)}
- .hero-layout{display:flex;flex-direction:column;align-items:flex-start;gap:48px;min-height:auto;padding:108px 0 62px}
+ .hero-layout{display:flex;flex-direction:column;align-items:flex-start;gap:28px;min-height:auto;padding:90px 0 34px}
  .hero-text{width:100%}h1{font-size:clamp(2.6rem,12vw,4.5rem);margin:20px 0;line-height:1.05}
  .hero-text>p{max-width:none;margin:14px 0}
  .label{font-size:.76rem;padding:6px 10px}.role{font-size:clamp(.92rem,4vw,1.12rem);min-height:38px}
@@ -213,10 +213,10 @@ button,a{scroll-margin-top:86px}
 @keyframes drift{0%{transform:translateY(2vh);opacity:0}10%,90%{opacity:.82}100%{transform:translateY(-106vh);opacity:0}}
 
 /* Each track contains two equal lists including the gap at the join. */
-.tools{gap:26px}
+.tools{gap:18px}
 .lane{padding:clamp(22px,2.3vw,36px);border-radius:28px;display:flex;flex-direction:column;background:#010101;--tile:122px;--space:13px}
 .ai-lane{--tile:168px;--space:16px}
-.lane-head{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.lane-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
 .lane-head>span,.event-text>svg{border-radius:38%;background:linear-gradient(137deg,#a438ff,#fff 53%,#dadada);width:52px;height:52px;display:grid;place-items:center;color:#050307;flex-shrink:0;box-shadow:0 4px 36px #a438ff1a}
 .lane-head>span svg{width:25px;height:25px}
 .lane-head h3{font-size:clamp(1.22rem,1.85vw,1.62rem)}
@@ -256,7 +256,7 @@ button,a{scroll-margin-top:86px}
 .timeline:before,.timeline:after{content:'';position:absolute;inset:0 auto 0 var(--axis);width:2px;background:#ffffff24;transform:translateX(-50%)}
 .timeline:after{background:linear-gradient(180deg,var(--accent),#f8f3ff);transform-origin:top;transform:translateX(-50%) scaleY(var(--progress));box-shadow:0 0 11px #a438ff24;z-index:0}
 .timeline li{position:relative;display:flex;--entry:-32px;z-index:1}
-.timeline li+li{margin-top:clamp(34px,3.75vw,60px)}
+.timeline li+li{margin-top:clamp(16px,1.3vw,24px)}
 .timeline li:nth-child(even){justify-content:flex-end;--entry:32px}
 .timeline li:before{content:'';position:absolute;left:var(--axis);top:34px;width:17px;height:17px;transform:translate(-50%,-50%);background:linear-gradient(135deg,var(--accent),#fff 58%,#d5d5d5);border-radius:50%;box-shadow:0 0 0 4px #0d0912;transition:box-shadow .45s}
 .timeline li.reached:before{box-shadow:0 0 0 4px #130821,0 0 22px #a438ff75}
@@ -285,7 +285,7 @@ button,a{scroll-margin-top:86px}
 @media(max-width:700px){
  .timeline{--axis:10px}
  .timeline li,.timeline li:nth-child(even){--entry:18px;justify-content:flex-end}
- .timeline li+li{margin-top:24px}
+ .timeline li+li{margin-top:16px}
  .timeline li:before{width:14px;height:14px}
  .milestone{width:calc(100% - 34px);padding:18px;border-radius:18px}
  .milestone p{font-size:.94rem}
@@ -360,7 +360,7 @@ button,a{scroll-margin-top:86px}
 .event-thumbnails img { object-fit: cover; }
 .event-thumbnails button[aria-pressed=true] { border-color: #b86aff; }
 @media (min-width:701px) {
- .experience-card:not(.text-only) h3 { min-height: 2.5em; }
+ .experience-card:not(.text-only) h3 { min-height: 1.25em; }
 }
 @media (max-width: 900px) {
  .experience-card .research-posters > button { font-size: .68rem; }
@@ -404,13 +404,32 @@ button,a{scroll-margin-top:86px}
 }
 @media (min-width: 701px) {
   .hero-layout {
-    min-height: min(100svh, 53rem);
-    padding-block: 6.5rem 3rem;
+    min-height: min(94svh, 48rem);
+    padding-block: 5.75rem 2rem;
   }
   .about-grid { gap: clamp(22px, 2vw, 40px); }
 }
-.block-section { padding-block: clamp(44px, 4vw, 72px); }
-.section-head { margin-bottom: clamp(24px, 2vw, 36px); }
-.community { padding-top: clamp(52px, 5vw, 90px); }
-#contact { padding-block: clamp(56px, 5vw, 92px); }
+.block-section { padding-block: clamp(30px, 2.5vw, 44px); }
+.section-head { margin-bottom: clamp(18px, 1.5vw, 26px); }
+.community { padding-top: clamp(36px, 3vw, 52px); }
+#contact { padding-block: clamp(36px, 3vw, 52px); }
 .animated-section { scroll-margin-top: 5.2rem; }
+
+@media (min-width: 1081px) {
+  .projects > :last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+}
+@media (min-width: 701px) and (max-width: 1080px) {
+  .projects > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (min-width: 701px) {
+  .projects > #ai-doc:last-child .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: center;
+  }
+  #ai-doc .art { height: 100%; display: grid; align-items: center; }
+  #ai-doc .proj-body { padding: 24px; }
+  #ai-doc .repo a { flex: 0 1 auto; }
+  .experience-card.text-only { padding-block: 18px; }
+  .experience-card.text-only .meta { margin-bottom: 6px; }
+}

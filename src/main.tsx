@@ -78,14 +78,14 @@ function Hero({hasCV}:{hasCV:boolean}){
   <div className="portrait">{failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}</div>
  </div></section>
 }
-function Heading({tag,title,sub}:{tag:string,title:string,sub?:string}){
- return <div className="section-head"><span className="kicker">// {tag}</span><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>
+function Heading({title,sub}:{title:string,sub?:string}){
+ return <div className="section-head"><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>
 }
 function Chips({tags}:{tags:string}){return <div className="chips">{tags.split(',').map(t=><span key={t}>{t}</span>)}</div>}
 function About(){
  const facts=[projects.length,credentials.length,leadership.length,p.graduation,p.location]
  return <section id="about" className="block-section"><div className="wrap">
- <Heading tag="about" title="About Me"/>
+ <Heading title="About Me"/>
  <div className="about-grid"><article className="card bio">
  <p>I’m <strong>{p.name}</strong>, a third-year <em>Management Information Systems undergraduate</em> at <strong>{p.university}</strong> in Sri Lanka. I chose MIS because I wanted to understand how businesses make decisions and how software can help.</p>
  <p>In <a href="#zara-ai">Zara AI</a>, finding a product is only half the job. The assistant also checks whether it can reach the customer. In <a href="#opsflow-ai">OpsFlow AI</a>, a manager reviews a recovery plan before the system creates a mock order. I like building the checks between an AI suggestion and the action that follows.</p>
@@ -123,7 +123,7 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
   'Programme Team Member, IEEE DAY NSBM 2026': [['/assets/ieee-day-group.webp','IEEE Day group at NSBM'],['/assets/ieee-day-team.webp','IEEE Day classroom selfie']]
  }
  return <section id="experience" className="block-section"><div className="wrap">
-  <Heading tag="experience" title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
+  <Heading title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
   <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
    const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users,Gamepad2][i]
    const photos=galleries[role]
@@ -142,7 +142,7 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
 }
 function Skills(){
  return <section id="skills" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading tag="toolbox" title="Toolbox & Expertise" sub="Languages, frameworks and tools I use in my projects."/>
+ <Heading title="Toolbox & Expertise" sub="Languages, frameworks and tools I use in my projects."/>
  <div className="logos">{[siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript].map((s,i)=><div key={s.title} className="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill={i===4?'white':['#F8693E','#729aff','#61b0f4','#f7df1e','','#458fea'][i]}><path d={s.path}/></svg>{i===1?'CSS3':s.title}</div>)}</div>
  <SkillLanes/></div></section>
 }
@@ -162,7 +162,7 @@ function Artwork({index}:{index:number}){
 }
 function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading tag="featured work" title="Featured Projects" sub="AI assistants, mobile apps and backend systems."/>
+ <Heading title="Featured Projects" sub="AI assistants, mobile apps and backend systems."/>
  <div className="projects">{projects.map((item,i)=><ProjectStage key={item.id} id={item.id}>
  {item.id==='flow'?<img src={flowCover} width="1000" height="480" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Flow app concept preview with its wave logo, sample spending summary and Ripple assistant"/>:<Artwork index={i}/>}<div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
@@ -176,10 +176,10 @@ function Projects(){
 }
 function Journey(){
  return <section id="journey" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading tag="journey" title="My Journey" sub="From my first web design course to building AI assistants."/>
+ <Heading title="My Journey" sub="From my first web design course to building AI assistants."/>
  <Timeline/>
  <div className="community">
- <Heading tag="community" title="Beyond the classroom"/>
+ <Heading title="Beyond the classroom"/>
  <article className="card extra xtreme-card">
  <div className="xtreme-photos">
  <img src={xtremeCoding} width="2048" height="1365" alt="IEEEXtreme 20.0 participants working together on laptops" loading="lazy"/>
@@ -190,14 +190,14 @@ function Journey(){
  </article></div></div></section>
 }
 function Credentials(){
- return <section id="credentials" className="block-section"><div className="wrap"><Heading tag="certifications" title="Credentials"/>
+ return <section id="credentials" className="block-section"><div className="wrap"><Heading title="Credentials"/>
  <div className="pairs">{credentials.map(([title,org,date])=><article key={title} className="card pad"><div className="meta"><Award/>{date}</div><h3>{title}</h3><p>{org}</p></article>)}</div>
  <div className="center"><a href={p.linkedin} {...outside} className="btn"><Linkedin/>View credentials on LinkedIn</a></div>
  </div></section>
 }
 function Contact(){
  return <section id="contact" className="block-section"><div className="wrap">
- <Heading tag="contact" title="Let’s build something useful." sub={p.contact}/>
+ <Heading title="Let’s build something useful." sub={p.contact}/>
  <div className="flex flex-wrap justify-center gap-4"><a className="btn primary" {...outside} href={p.linkedin}><Linkedin/>Connect on LinkedIn</a><a className="btn" {...outside} href={p.github}><Github/>Explore my GitHub</a></div>
  <p className="location"><MapPin size={18}/>{p.location}</p></div></section>
 }
