@@ -433,3 +433,77 @@ button,a{scroll-margin-top:86px}
   .experience-card.text-only { padding-block: 18px; }
   .experience-card.text-only .meta { margin-bottom: 6px; }
 }
+
+.snowfall, .portfolio-intro {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .snowfall {
+    display: block;
+    z-index: 12;
+  }
+  .snowfall i {
+    position: absolute;
+    top: -10px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 5px #dfc7ff99;
+    animation: winter-fall linear infinite;
+  }
+  .portfolio-intro {
+    display: grid;
+    z-index: 60;
+    place-items: center;
+    align-content: center;
+    gap: 1.6rem;
+    background: radial-gradient(ellipse at center, #200939, #09050f 55%, #050505);
+    animation: intro-exit 380ms ease-in-out 950ms forwards;
+  }
+  .intro-mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #0e0718;
+    box-shadow: 0 0 50px #9b2aff55, inset 0 0 25px #9329fe33;
+    font: 700 2.8rem var(--title);
+    letter-spacing: -.07em;
+    animation: intro-rise 550ms ease-out both;
+  }
+  .intro-mark::before {
+    content: '';
+    position: absolute;
+    inset: -3px;
+    border-radius: inherit;
+    background: conic-gradient(transparent 10%, var(--accent) 40%, white 49%, transparent 50%, #8522eb 90%, white);
+    mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+    animation: intro-spin 1s linear 2;
+  }
+  .portfolio-intro span {
+    font: 700 .84rem var(--title);
+    text-transform: uppercase;
+    letter-spacing: .24em;
+    color: #ead9ff;
+    animation: intro-rise 450ms 130ms ease-out both;
+  }
+  body:has(:target) .portfolio-intro, body:focus-within .portfolio-intro { display: none; }
+}
+@media (max-width: 700px) {
+  .snowfall i:nth-child(n+29) { display: none; }
+}
+@keyframes winter-fall {
+  0% { transform: translate3d(0,0,0); }
+  33% { transform: translate3d(var(--drift),34vh,0); }
+  66% { transform: translate3d(0,68vh,0); }
+  100% { transform: translate3d(var(--drift),calc(100vh + 24px),0); }
+}
+@keyframes intro-spin { to { transform: rotate(1turn); } }
+@keyframes intro-rise { from { opacity: 0; transform: translateY(10px) scale(.94); } }
+@keyframes intro-exit { to { opacity: 0; visibility: hidden; } }
