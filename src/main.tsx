@@ -12,7 +12,7 @@ import { ResearchPosters } from './ResearchPosters'
 import { HeroWaves } from './HeroWaves'
 import { useState, useEffect, useRef } from 'react'
 
-import { Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, ShoppingBag, MessageCircle, Truck, Warehouse, ClipboardCheck, PackageCheck, Wallet, ChartPie, Receipt, Hospital, Ticket, CalendarCheck, Wheat, Store, Car, FileSearch, ListChecks, RotateCcw } from 'lucide-react'
+import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, ShoppingBag, MessageCircle, Truck, Warehouse, ClipboardCheck, PackageCheck, Wallet, ChartPie, Receipt, Hospital, Ticket, CalendarCheck, Wheat, Store, Car, FileSearch, ListChecks, RotateCcw } from 'lucide-react'
 import {siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript} from 'simple-icons'
 import {profile as p,nav,leadership,credentials,projects,requests} from './content'
 import {SkillLanes, Timeline, Ambient, ProjectStage} from './motion'
@@ -98,7 +98,7 @@ function About(){
 function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boolean}){
  return <section id="experience" className="block-section"><div className="wrap"><Heading tag="experience" title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
  <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
- const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users][i]
+ const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users,Gamepad2][i]
  return <article key={role} className="card pad flex flex-col">
  {hasOpenDay && role==='Volunteer, NSBM Open Day 2026'&&
   <div className="mb-5 grid grid-cols-[27fr_40fr] items-center gap-2">
