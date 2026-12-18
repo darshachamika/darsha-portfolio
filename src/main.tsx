@@ -95,41 +95,49 @@ function About(){
  <div className="stats">{[Rocket,Award,Users,GraduationCap,MapPin].map((Icon,i)=><div key={i} className="card stat"><Icon/><b>{facts[i]}</b><span>{['Featured projects','Credentials','IEEE roles','Expected graduation','Based in'][i]}</span></div>)}</div>
  </div></div></section>
 }
+type EventPhoto = [string, string]
+
+function EventGallery({photos}:{photos:EventPhoto[]}) {
+ const [selected, select] = useState(0)
+ const [src, alt] = photos[selected]
+ return <div className="event-gallery">
+  <a href={src} {...outside} aria-label={'Open full photo: '+alt}>
+   <img src={src} alt={alt} loading="lazy"/>
+  </a>
+  {photos.length > 1 && <div className="event-thumbnails">
+   {photos.map(([url, description], index) =>
+    <button key={url} type="button" aria-label={'Show '+description}
+     aria-pressed={selected===index} onClick={()=>select(index)}>
+     <img src={url} alt="" loading="lazy"/>
+    </button>)}
+  </div>}
+ </div>
+}
+
 function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boolean}){
- return <section id="experience" className="block-section"><div className="wrap"><Heading tag="experience" title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
- <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
- const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users,Gamepad2][i]
- return <article key={role} className="card pad flex flex-col">
- {role==='Programme Team Member, IEEE DAY NSBM 2026'&&
-  <div className="mb-5 grid gap-2">
-   <a href="/assets/ieee-day-group.webp" {...outside}>
-    <img className="w-full rounded-xl" src="/assets/ieee-day-group.webp" width="1280" height="506" alt="IEEE DAY NSBM 2026 group outside NSBM Green University" loading="lazy"/>
-   </a>
-   <a href="/assets/ieee-day-team.webp" {...outside}>
-    <img className="w-full rounded-xl" src="/assets/ieee-day-team.webp" width="1280" height="720" alt="IEEE Day team selfie in an NSBM classroom" loading="lazy"/>
-   </a>
-  </div>}
- {hasOpenDay && role==='Volunteer, NSBM Open Day 2026'&&
-  <div className="mb-5 grid grid-cols-[27fr_40fr] items-center gap-2">
-   <a href="/assets/open-day.webp" {...outside}>
-    <img className="w-full rounded-xl" src="/assets/open-day.webp" width="1152" height="1280" alt="Volunteers and visitors at the IEEE booth on NSBM Open Day" loading="lazy"/>
-   </a>
-   <a href="/assets/open-day-team.webp" {...outside}>
-    <img className="w-full rounded-xl" src="/assets/open-day-team.webp" width="1280" height="960" alt="Open Day volunteer team in the NSBM campus lobby" loading="lazy"/>
-   </a>
-  </div>}
- {role==='Event Chair, TechnoVac 3.0'&&<div className="technovac-photos">
- <img src={technoGroup} width="1536" height="805" alt="TechnoVac 3.0 group beneath the IEEE logo" loading="lazy"/>
- <img src={technoPresenter} width="1536" height="809" alt="Workshop presenter demonstrating code on the projector" loading="lazy"/>
- <img src={technoAudience} width="1536" height="802" alt="TechnoVac participants following the workshop on their laptops" loading="lazy"/>
- </div>}
- {role==='Programme Team Member, JAMBORIEEE Zone B'&&<img className="jamborieee-photo" src={jamborieeePhoto} width="1536" height="864" alt="Group on stage at the JamborIEEE 2026 Zone B closing ceremony" loading="lazy"/>}
- {hasDuothan && role==='Programme Director, Duothan 6.0'&&<div className="duothan-photos">
- <img src={duothanGroup} width="1536" height="864" alt="Duothan 6.0 group photo with winner and runner-up boards at IEEE" loading="lazy"/>
- <img src={duothanLogo} width="1536" height="1536" alt="Duothan 6.0 event logo" loading="lazy"/>
- </div>}
- {role==='Research Committee Lead'&&<ResearchPosters/>}
- <div className="meta"><Icon/>{date}</div><h3>{role}</h3><div className="org">{org}</div><p className="grow">{body}</p><Chips tags={tags}/></article>})}</div>
+ const galleries:Record<string, EventPhoto[]> = {
+  'Programme Director, Duothan 6.0': hasDuothan ? [[duothanGroup,'Duothan 6.0 finalists and organisers'],[duothanLogo,'Duothan logo']] : [],
+  'Programme Team Member, JAMBORIEEE Zone B': [[jamborieeePhoto,'JamborIEEE Zone B closing ceremony']],
+  'Event Chair, TechnoVac 3.0': [[technoGroup,'TechnoVac group'],[technoPresenter,'Presenter demonstrating code'],[technoAudience,'Workshop participants']],
+  'Volunteer, NSBM Open Day 2026': hasOpenDay ? [['/assets/open-day.webp','IEEE booth'],['/assets/open-day-team.webp','Open Day volunteer team']] : [],
+  'Programme Team Member, IEEE DAY NSBM 2026': [['/assets/ieee-day-group.webp','IEEE Day group at NSBM'],['/assets/ieee-day-team.webp','IEEE Day classroom selfie']]
+ }
+ return <section id="experience" className="block-section"><div className="wrap">
+  <Heading tag="experience" title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
+  <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
+   const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users,Gamepad2][i]
+   const photos=galleries[role]
+   const research=role==='Research Committee Lead'
+   return <article key={role} className={'card pad experience-card'+(research||photos?.length?'':' text-only')}>
+    {research && <ResearchPosters/>}
+    {!!photos?.length && <EventGallery photos={photos}/>}
+    <div className="meta"><Icon/>{date}</div>
+    <h3>{role}</h3>
+    <div className="org">{org}</div>
+    <p>{body}</p>
+    <Chips tags={tags}/>
+   </article>
+  })}</div>
  </div></section>
 }
 function Skills(){
