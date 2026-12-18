@@ -101,9 +101,14 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
  const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users][i]
  return <article key={role} className="card pad flex flex-col">
  {hasOpenDay && role==='Volunteer, NSBM Open Day 2026'&&
-  <a href="/assets/open-day.webp" {...outside} aria-label="View the full NSBM Open Day photo">
-   <img className="mb-5 w-full rounded-xl object-cover object-[center_60%] aspect-[4/3]" src="/assets/open-day.webp" width="960" height="1280" alt="Volunteers and visitors gathered around a laptop at the IEEE booth" loading="lazy"/>
-  </a>}
+  <div className="mb-5 grid grid-cols-[27fr_40fr] items-center gap-2">
+   <a href="/assets/open-day.webp" {...outside}>
+    <img className="w-full rounded-xl" src="/assets/open-day.webp" width="1152" height="1280" alt="Volunteers and visitors at the IEEE booth on NSBM Open Day" loading="lazy"/>
+   </a>
+   <a href="/assets/open-day-team.webp" {...outside}>
+    <img className="w-full rounded-xl" src="/assets/open-day-team.webp" width="1280" height="960" alt="Open Day volunteer team in the NSBM campus lobby" loading="lazy"/>
+   </a>
+  </div>}
  {role==='Event Chair, TechnoVac 3.0'&&<div className="technovac-photos">
  <img src={technoGroup} width="1536" height="805" alt="TechnoVac 3.0 group beneath the IEEE logo" loading="lazy"/>
  <img src={technoPresenter} width="1536" height="809" alt="Workshop presenter demonstrating code on the projector" loading="lazy"/>
