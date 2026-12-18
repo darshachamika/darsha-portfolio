@@ -6,5 +6,6 @@ import { profile } from '../src/content'
 export default function Home() {
   const hasCV = existsSync(join(process.cwd(), 'public', profile.cvs[0].href))
   const hasDuothan = ["group","logo"].every(name => existsSync(join(process.cwd(), "public/assets", "duothan-" + name + ".jpg")))
-  return <Portfolio hasCV={hasCV} hasDuothan={hasDuothan} />
+  const hasOpenDay = existsSync(join(process.cwd(), "public/assets/open-day.webp"))
+  return <Portfolio hasOpenDay={hasOpenDay} hasCV={hasCV} hasDuothan={hasDuothan} />
 }

@@ -19,7 +19,8 @@ export const leadership=[
  ['Mentor, TechnoVac 3.1','IEEE NSBM','Sep 2026','After chairing TechnoVac 3.0, I returned for the September edition to support participants during the workshop.','Mentoring,Technical learning'],
  ['Programme Director, Duothan 6.0','IEEE Student Branch, NSBM','Aug 2026','I led programme planning and coordination for Duothan 6.0, a national hackathon that brought together teams from across Sri Lankan universities.','Leadership,Programme planning'],
  ['Programme Team Member, JAMBORIEEE Zone B','IEEE JAMBORIEEE','Jun 2026','I worked with KDU Southern Campus to coordinate the event programme.','Teamwork,Event coordination'],
- ['Event Chair, TechnoVac 3.0','IEEE NSBM','May 2026','I chaired the Web3 and blockchain workshops for TechnoVac 3.0. In the next edition, I returned as a mentor to work directly with participants.','Workshops,Web3,Blockchain']
+ ['Event Chair, TechnoVac 3.0','IEEE NSBM','May 2026','I chaired the Web3 and blockchain workshops for TechnoVac 3.0. In the next edition, I returned as a mentor to work directly with participants.','Workshops,Web3,Blockchain'],
+ ['Volunteer, NSBM Open Day 2026','IEEE Student Branch, NSBM','May 2026','I volunteered at the IEEE booth and helped the programme team develop a game for Open Day visitors.','Volunteering,Game development,Teamwork']
 ]
 export const credentials=[
  ['Fundamentals of Agents','Hugging Face','Jun 2026'],

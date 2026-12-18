@@ -95,11 +95,15 @@ function About(){
  <div className="stats">{[Rocket,Award,Users,GraduationCap,MapPin].map((Icon,i)=><div key={i} className="card stat"><Icon/><b>{facts[i]}</b><span>{['Featured projects','Credentials','IEEE roles','Expected graduation','Based in'][i]}</span></div>)}</div>
  </div></div></section>
 }
-function Experience({hasDuothan}:{hasDuothan:boolean}){
+function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boolean}){
  return <section id="experience" className="block-section"><div className="wrap"><Heading tag="experience" title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
  <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
- const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2][i]
+ const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users][i]
  return <article key={role} className="card pad flex flex-col">
+ {hasOpenDay && role==='Volunteer, NSBM Open Day 2026'&&
+  <a href="/assets/open-day.webp" {...outside} aria-label="View the full NSBM Open Day photo">
+   <img className="mb-5 w-full rounded-xl object-cover object-[center_60%] aspect-[4/3]" src="/assets/open-day.webp" width="960" height="1280" alt="Volunteers and visitors gathered around a laptop at the IEEE booth" loading="lazy"/>
+  </a>}
  {role==='Event Chair, TechnoVac 3.0'&&<div className="technovac-photos">
  <img src={technoGroup} width="1536" height="805" alt="TechnoVac 3.0 group beneath the IEEE logo" loading="lazy"/>
  <img src={technoPresenter} width="1536" height="809" alt="Workshop presenter demonstrating code on the projector" loading="lazy"/>
@@ -201,7 +205,7 @@ function Study({index}:{index:number}){
  {index===0&&<Demo/>}
  <a className="example" href={home+'#'+item.id}>Back to projects</a></main>
 }
-export default function Portfolio({slug,hasCV=false,hasDuothan=false}:{slug?:string,hasCV?:boolean,hasDuothan?:boolean}){
+export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=false}:{hasOpenDay?:boolean,slug?:string,hasCV?:boolean,hasDuothan?:boolean}){
  const index=projects.findIndex(project=>project.study && project.id===slug)
  const [up,setUp]=useState(false)
  useEffect(()=>{
@@ -214,7 +218,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false}:{slug?:str
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
+ return <><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
  <footer><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
  {up&&<a className="top" aria-label="Back to top" href={index>=0?work(projects[index].id):'#hero'}><ArrowUp/></a>}</>
 }
