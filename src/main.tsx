@@ -100,6 +100,15 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
  <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
  const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users,Gamepad2][i]
  return <article key={role} className="card pad flex flex-col">
+ {role==='Programme Team Member, IEEE DAY NSBM 2026'&&
+  <div className="mb-5 grid gap-2">
+   <a href="/assets/ieee-day-group.webp" {...outside}>
+    <img className="w-full rounded-xl" src="/assets/ieee-day-group.webp" width="1280" height="506" alt="IEEE DAY NSBM 2026 group outside NSBM Green University" loading="lazy"/>
+   </a>
+   <a href="/assets/ieee-day-team.webp" {...outside}>
+    <img className="w-full rounded-xl" src="/assets/ieee-day-team.webp" width="1280" height="720" alt="IEEE Day team selfie in an NSBM classroom" loading="lazy"/>
+   </a>
+  </div>}
  {hasOpenDay && role==='Volunteer, NSBM Open Day 2026'&&
   <div className="mb-5 grid grid-cols-[27fr_40fr] items-center gap-2">
    <a href="/assets/open-day.webp" {...outside}>
