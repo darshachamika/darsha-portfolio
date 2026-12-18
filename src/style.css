@@ -448,12 +448,18 @@ button,a{scroll-margin-top:86px}
   }
   .snowfall i {
     position: absolute;
-    top: -10px;
+    top: -24px;
     aspect-ratio: 1;
     border-radius: 50%;
     background: #fff;
     box-shadow: 0 0 5px #dfc7ff99;
     animation: winter-fall linear infinite;
+  }
+  .snowfall i:not(:empty) {
+    background: transparent;
+    box-shadow: none;
+    color: #fff;
+    filter: drop-shadow(0 0 3px #dfc7ff88);
   }
   .portfolio-intro {
     display: grid;
@@ -502,7 +508,7 @@ button,a{scroll-margin-top:86px}
   0% { transform: translate3d(0,0,0); }
   33% { transform: translate3d(var(--drift),34vh,0); }
   66% { transform: translate3d(0,68vh,0); }
-  100% { transform: translate3d(var(--drift),calc(100vh + 24px),0); }
+  100% { transform: translate3d(var(--drift),calc(100vh + 52px),0); }
 }
 @keyframes intro-spin { to { transform: rotate(1turn); } }
 @keyframes intro-rise { from { opacity: 0; transform: translateY(10px) scale(.94); } }
