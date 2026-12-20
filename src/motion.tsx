@@ -50,21 +50,55 @@ const descriptions=[
 ]
 export function SkillLanes(){
  const [active,set]=useState(0)
- const [name,tags,link,repo]=skills[active]
+ const panel=useRef<HTMLDivElement>(null)
+ useEffect(()=>{
+  const root=panel.current!
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+  let visible=false, timer=0
+  function schedule(){
+   clearTimeout(timer)
+   if(!visible || document.hidden || reduced.matches || root.querySelector(':focus-visible'))return
+   timer=window.setTimeout(()=>{
+    set(current=>(current+1)%skills.length)
+    schedule()
+   },5000)
+  }
+  const observer=new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting
+   schedule()
+  })
+  observer.observe(root)
+  function afterFocus(){queueMicrotask(schedule)}
+  root.addEventListener('focusin',afterFocus)
+  root.addEventListener('focusout',afterFocus)
+  root.addEventListener('click',schedule)
+  reduced.addEventListener('change',schedule)
+  document.addEventListener('visibilitychange',schedule)
+  return ()=>{
+   visible=false
+   clearTimeout(timer)
+   observer.disconnect()
+   root.removeEventListener('focusin',afterFocus)
+   root.removeEventListener('focusout',afterFocus)
+   root.removeEventListener('click',schedule)
+   reduced.removeEventListener('change',schedule)
+   document.removeEventListener('visibilitychange',schedule)
+  }
+ },[])
  const icons=[BrainCircuit,ScanFace,CodeXml,Smartphone,Server,Database,Wrench]
- return <div className="workbench">
+ return <div ref={panel} className="workbench">
   <div className="tool-menu" role="group" aria-label="Choose a technology area">
    {skills.map(([label],i)=>{
     const Icon=icons[i]
     return <button type="button" key={label} aria-pressed={active===i} aria-controls="tool-detail" onClick={()=>set(i)}><Icon/>{label}<span aria-hidden="true">↗</span></button>
    })}
   </div>
-  <div className="tool-glass" id="tool-detail" aria-live="polite">
-   <article key={name}><small>0{active+1}　/　0{skills.length}</small>
-    <h3>{name}</h3><p>{descriptions[active]}</p>
+  <div className="tool-glass" id="tool-detail" aria-live="off">
+   {skills.map(([name,tags,link,repo],i)=><article key={name} aria-hidden={i!==active}><small>0{i+1}　/　0{skills.length}</small>
+    <h3>{name}</h3><p>{descriptions[i]}</p>
     <ul>{tags.split(',').map(t=><SkillMark key={t} name={t}/>)}</ul>
     {link&&<a className="example" href={profile.github+'/'+repo} target="_blank" rel="noopener noreferrer">{link} ↗</a>}
-   </article>
+   </article>)}
   </div>
  </div>
 }
