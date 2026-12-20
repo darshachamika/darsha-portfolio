@@ -41,10 +41,8 @@ export const skills=[
 export const journey=[
  ['Jun 2023','Web design foundations','I took Web Design for Beginners at the University of Moratuwa.'],
  ['2025','Management Information Systems','I began my MIS degree at NSBM Green University.'],
- ['Dec 2025 – Jan 2026','National Food Supply Chain','I connected produce listings and stock dashboards to a Spring Boot backend.'],
  ['Feb 2026','Student research','I became Research Committee Lead for the IEEE Computer Society Chapter at NSBM.'],
  ['May 2026','Event Chair · TechnoVac 3.0','I chaired the IEEE NSBM workshop on Web3 and blockchain.'],
- ['May – Jul 2026','Zara AI','I built a multilingual shopping assistant for the Kapruka Agent Challenge.'],
  ['Aug 2026','Programme Director · Duothan 6.0','I coordinated the programme for this national inter-university hackathon with the IEEE Student Branch at NSBM.'],
  ['Now','Seeking an SE or AI engineering internship','I’m looking for an internship where I can build software and develop AI agents.'],
  ['2028 · Expected','Graduation','BSc in Management Information Systems (Special)']
