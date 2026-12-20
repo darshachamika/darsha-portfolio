@@ -1,3 +1,4 @@
+import {basePath} from './basePath'
 import {useEffect, useRef, type CSSProperties} from 'react'
 import {BrainCircuit, ScanFace, CodeXml, Database, Smartphone, Wrench, Server, Network, Languages, UserCheck, Workflow, Cloud, TestTube2, Braces, GitPullRequest, ChartScatter, ScanLine, Boxes, Waypoints, type LucideIcon} from 'lucide-react'
 import {
@@ -93,7 +94,7 @@ export function Timeline(){
   return()=>{cancelAnimationFrame(frame);resize.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);preference.removeEventListener('change',schedule)}
  },[])
  return <ol className="timeline" ref={ref}>{journey.map(([date,title,note])=>
-  <li key={date}><div className="milestone"><span>{date}</span><h3>{title}</h3><p>{note}</p></div></li>)}</ol>
+  <li key={date}><div className="milestone"><span>{date}</span><h3>{title}</h3><p>{note}</p>{date==='Now'?<a href="#contact">Get in touch ↗</a>:date==='Feb 2026'||date==='May 2026'||date==='Aug 2026'?<img className="memory" loading="lazy" alt={title} src={basePath+'/assets/'+(date==='Feb 2026'?'research-team.webp':date==='May 2026'?'technovac-group.jpg':'duothan-group.jpg')}/>:null}</div></li>)}</ol>
 }
 
 const symbols=['//','{ }','✓','[ ]','</>','MCP','AI','API','200 OK','=>','SQL','Git','01','( )','<>','TS']

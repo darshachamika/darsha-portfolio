@@ -1,4 +1,5 @@
 'use client'
+import {Effects,Horizon,Approach,Preview,Inside} from './Universe'
 import { basePath } from './basePath'
 const flowCover=basePath+'/assets/flow-cover.webp'
 const xtremeCoding=basePath+'/assets/ieeextreme-coding.webp'
@@ -13,7 +14,7 @@ import { ResearchPosters } from './ResearchPosters'
 import { HeroWaves } from './HeroWaves'
 import { useState, useEffect, useRef } from 'react'
 
-import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, ShoppingBag, MessageCircle, Truck, Warehouse, ClipboardCheck, PackageCheck, Wallet, ChartPie, Receipt, Hospital, Ticket, CalendarCheck, Wheat, Store, Car, FileSearch, ListChecks, RotateCcw } from 'lucide-react'
+import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, RotateCcw } from 'lucide-react'
 import {siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript} from 'simple-icons'
 import {profile as p,nav,leadership,credentials,projects,requests} from './content'
 import {SkillLanes, Timeline, Ambient, ProjectStage} from './motion'
@@ -62,7 +63,7 @@ function Role(){
  setLabel(p.roles[0]); timer=window.setTimeout(tick,3100)
  return()=>clearTimeout(timer)
  },[paused])
- return <div className={'role '+(paused?'paused':'')}><span className="sr-only">{p.roles.join(', ')}</span><span aria-hidden="true">{label}</span></div>
+ return <div className={'role '+(paused?'paused':'')}><span className="sr-only">{p.roles.join(', ')}</span><span key={label.slice(0,1)} aria-hidden="true">{label}</span></div>
 }
 function Hero({hasCV}:{hasCV:boolean}){
  const [failed,setFailed]=useState(false)
@@ -76,7 +77,7 @@ function Hero({hasCV}:{hasCV:boolean}){
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
-  <div className="portrait">{failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}</div>
+  <div className="orbit"><div className="portrait">{failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}</div></div>
  </div></section>
 }
 function Heading({title,sub}:{title:string,sub?:string}){
@@ -145,29 +146,15 @@ function Skills(){
  return <section id="skills" className="block-section animated-section"><Ambient/><div className="wrap">
  <Heading title="Toolbox & Expertise" sub="Languages, frameworks and tools I use in my projects."/>
  <div className="logos">{[siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript].map((s,i)=><div key={s.title} className="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill={i===4?'white':['#F8693E','#729aff','#61b0f4','#f7df1e','','#458fea'][i]}><path d={s.path}/></svg>{i===1?'CSS3':s.title}</div>)}</div>
- <SkillLanes/></div></section>
-}
-const designs=[[MessageCircle,ShoppingBag,Truck],[Warehouse,ClipboardCheck,PackageCheck],[ChartPie,Wallet,Receipt],[CalendarCheck,Hospital,Ticket],[Wheat,Truck,Store],[Car,FileSearch,ListChecks],[BookOpen,MessageCircle,ListChecks]]
-function Artwork({index}:{index:number}){
- const color=['#a239f5','#74d7ff','#b8a2ff','#5ef7cb','#ffbd67','#95aaff','#a98cff'][index]
- const icons=designs[index]
- return <div className="art" style={{'--ink':color} as React.CSSProperties}>
- <svg viewBox="0 0 400 192" aria-hidden="true" fill="none">
- <defs><pattern id={'grid'+index} width="21" height="21" patternUnits="userSpaceOnUse"><path d="M21 0H0V21" stroke="currentColor" opacity=".11"/></pattern></defs>
- <rect width="400" height="192" fill={'url(#grid'+index+')'}/>
- {[95,118,140].map(r=><ellipse key={r} cx="200" cy="99" rx={r*1.6} ry={r*.52} transform={'rotate('+(index%2?12:-12)+' 200 99)'} stroke="currentColor" opacity=".13"/>)}
- <path d="M65 105 H111 Q118 105 118 98 V89 Q118 82 125 82 H275 Q282 82 282 89 V98 Q282 105 289 105 H335" stroke="currentColor" strokeDasharray="4 4"/>
- {icons.map((Icon,j)=>{const size=j===1?84:54, x=70+130*j,y=j===1?82:105;return <g key={j} transform={'translate('+x+' '+y+')'}><rect x={-size/2} y={-size/2+5} width={size} height={size} rx={size*.25} stroke="currentColor" opacity=".3" fill="black"/><rect x={-size/2} y={-size/2} width={size} height={size} rx={size*.25} fill="#0c1110" stroke="currentColor" strokeOpacity=".75"/><Icon size={size*.5} x={-size*.25} y={-size*.25} strokeWidth={1.5}/></g>})}
- </svg>
- <span>PROJECT 0{index+1}</span></div>
+ <SkillLanes/><Approach/></div></section>
 }
 function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading title="Featured Projects" sub="AI assistants, mobile apps and backend systems."/>
+ <Heading title="Featured Projects" sub="Software engineering and AI projects. Explore the interface concepts and case studies."/>
  <div className="projects">{projects.map((item,i)=><ProjectStage key={item.id} id={item.id}>
- {item.id==='flow'?<img src={flowCover} width="1000" height="480" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Flow app concept preview with its wave logo, sample spending summary and Ripple assistant"/>:<Artwork index={i}/>}<div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
+ {item.id==='flow'?<img src={flowCover} width="1000" height="480" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Flow app concept preview with its wave logo, sample spending summary and Ripple assistant"/>:<Preview index={i}/>}<div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
- <Chips tags={item.tags}/><div className="repo">
+ <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
  {item.study&&<a href={work(item.id)} className="study-link">Read case study</a>}
  {i===0&&<a href={work(item.id,true)} className="study-link demo-link">Try the example</a>}
  <a href={p.github+'/'+item.repo} {...outside}><Github/>{item.backend?'Frontend':'View GitHub Repository'}</a>
@@ -198,7 +185,7 @@ function Credentials(){
 }
 function Contact(){
  return <section id="contact" className="block-section"><div className="wrap">
- <Heading title="Let’s build something useful." sub={p.contact}/>
+ <Heading title="Let’s build something meaningful." sub={p.contact}/>
  <div className="flex flex-wrap justify-center gap-4"><a className="btn primary" {...outside} href={p.linkedin}><Linkedin/>Connect on LinkedIn</a><a className="btn" {...outside} href={p.github}><Github/>Explore my GitHub</a></div>
  <p className="location"><MapPin size={18}/>{p.location}</p></div></section>
 }
@@ -241,7 +228,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Header study={index>=0}/>{index<0?<main><div className="portfolio-intro" aria-hidden="true"><div className="intro-mark">DC</div><span>Darsha Chamika</span></div><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
- <footer><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
+ return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
+ <footer><Horizon/><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
  {up&&<a className="top" aria-label="Back to top" href={index>=0?work(projects[index].id):'#hero'}><ArrowUp/></a>}</>
 }
