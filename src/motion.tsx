@@ -1,5 +1,5 @@
 import {basePath} from './basePath'
-import {useEffect, useRef, type CSSProperties} from 'react'
+import {useEffect, useState, useRef, type CSSProperties} from 'react'
 import {BrainCircuit, ScanFace, CodeXml, Database, Smartphone, Wrench, Server, Network, Languages, UserCheck, Workflow, Cloud, TestTube2, Braces, GitPullRequest, ChartScatter, ScanLine, Boxes, Waypoints, type LucideIcon} from 'lucide-react'
 import {
  siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript,siModelcontextprotocol,siNvidia,
@@ -8,7 +8,7 @@ import {
  siPostgresql,siMysql,siFirebase,siJsonwebtokens,siGit,siGithub,siDocker,siJenkins,
  siPytest,siOpencv,siScikitlearn,type SimpleIcon
 } from 'simple-icons'
-import {skills,projects,profile,journey} from './content'
+import {skills,profile,journey} from './content'
 
 const marks:Record<string,[SimpleIcon|LucideIcon|string,string]> = {
  'LLM APIs':[BrainCircuit,'#72e0bc'],'Model Context Protocol (MCP)':[siModelcontextprotocol,'white'],
@@ -39,65 +39,69 @@ function SkillMark({name}:{name:string}){
  <svg viewBox="0 0 24 24" fill="currentColor"><path d={Mark.path}/></svg>:
  <Mark/>}</span>{name}</li>
 }
-function Lane({index,reverse}:{index:number,reverse:boolean}){
- const [name,tags,link,repo]=skills[index]
- const Icon=[BrainCircuit,ScanFace,CodeXml,Smartphone,Server,Database,Wrench][index]
- const tools=tags.split(',')
- const isAI=index===0
- const duration=tools.length*(isAI?4:reverse?4.45:3)
- return <article className={'card lane'+(isAI?' ai-lane':'')}>
-  <div className="lane-head">
-   <span><Icon/></span><div><h3>{name}</h3>{isAI&&<p>Tools I use to build AI assistants</p>}</div>
-  </div>
-  <div className="belt" role="group" tabIndex={0} aria-label={name+' skills'}>
-   <div className="runner" style={{animationDuration:duration+'s',animationDirection:reverse?'reverse':'normal'}}>
-    {[0,1].map(copy=><ul key={copy} aria-hidden={copy===1||undefined}>{tools.map(t=><SkillMark name={t} key={t}/>)}</ul>)}
-   </div>
-  </div>
-  {isAI&&<div className="examples">{projects.slice(0,3).map(project=><a key={project.id} href={'#'+project.id}>{project.study?.example}</a>)}</div>}
-  {link&&<a className="example" target="_blank" rel="noopener noreferrer" href={profile.github+'/'+repo}>{link}</a>}
- </article>
-}
+const descriptions=[
+ 'I connect language models to tools and ask for confirmation before an assistant changes stored data.',
+ 'I use OpenCV to prepare images and scikit-learn to experiment with facial expression classification.',
+ 'I use TypeScript for browser interfaces, Python for AI experiments and Dart for mobile apps.',
+ 'I build responsive web interfaces with React and Next.js, and mobile screens with Flutter.',
+ 'I connect app screens to services that handle bookings, inventory and conversations.',
+ 'I use relational databases for structured records and Firebase for sign-in and cloud storage.',
+ 'I use Git for collaboration, Docker for reproducible environments and pytest for automated checks.'
+]
 export function SkillLanes(){
- return <div className="pairs tools">{[0,2,3,4,5,1,6].map((i,n)=><Lane index={i} key={i} reverse={n%2===1}/>)}</div>
+ const [active,set]=useState(0)
+ const [name,tags,link,repo]=skills[active]
+ const icons=[BrainCircuit,ScanFace,CodeXml,Smartphone,Server,Database,Wrench]
+ return <div className="workbench">
+  <div className="tool-menu" role="group" aria-label="Choose a technology area">
+   {skills.map(([label],i)=>{
+    const Icon=icons[i]
+    return <button type="button" key={label} aria-pressed={active===i} aria-controls="tool-detail" onClick={()=>set(i)}><Icon/>{label}<span aria-hidden="true">↗</span></button>
+   })}
+  </div>
+  <div className="tool-glass" id="tool-detail" aria-live="polite">
+   <article key={name}><small>0{active+1}　/　0{skills.length}</small>
+    <h3>{name}</h3><p>{descriptions[active]}</p>
+    <ul>{tags.split(',').map(t=><SkillMark key={t} name={t}/>)}</ul>
+    {link&&<a className="example" href={profile.github+'/'+repo} target="_blank" rel="noopener noreferrer">{link} ↗</a>}
+   </article>
+  </div>
+ </div>
 }
 
+const memories:Record<string,string>={
+ 'Feb 2026':'research-team.webp','May 2026':'technovac-group.jpg','Aug 2026':'duothan-group.jpg'
+}
 export function Timeline(){
- const ref=useRef<HTMLOListElement>(null)
- useEffect(()=>{
-  const el=ref.current!
-  const preference=window.matchMedia('(prefers-reduced-motion: reduce)')
-  const items=Array.from(el.children) as HTMLElement[]
-  let frame=0
-  function paint(){
-   frame=0
-   const rect=el.getBoundingClientRect()
-   const height=window.innerHeight
-   const progress=Math.min(rect.height,Math.max(0,height*.59-rect.top))
-   const positions=items.map(item=>item.offsetTop)
-   const active=positions.reduce((last,top,index)=>top+34<=progress?index:last,-1)
-   el.style.setProperty('--progress',String(progress/Math.max(1,rect.height)))
-   items.forEach((item,i)=>{
-    item.classList.toggle('is-active',i===active)
-    item.classList.toggle('reached',positions[i]+34<=progress)
-    if(preference.matches||rect.top+positions[i]<height*.94)item.classList.add('arrived')
-    else if(rect.top+positions[i]>height+35)item.classList.remove('arrived')
-   })
-  }
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(paint)}
-  const resize=new ResizeObserver(schedule)
-  resize.observe(el)
-  paint()
-  window.addEventListener('scroll',schedule,{passive:true})
-  window.addEventListener('resize',schedule)
-  preference.addEventListener('change',schedule)
-  return()=>{cancelAnimationFrame(frame);resize.disconnect();window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);preference.removeEventListener('change',schedule)}
- },[])
- return <ol className="timeline" ref={ref}>{journey.map(([date,title,note])=>
-  <li key={date}><div className="milestone"><span>{date}</span><h3>{title}</h3><p>{note}</p>{date==='Now'?<a href="#contact">Get in touch ↗</a>:date==='Feb 2026'||date==='May 2026'||date==='Aug 2026'?<img className="memory" loading="lazy" alt={title} src={basePath+'/assets/'+(date==='Feb 2026'?'research-team.webp':date==='May 2026'?'technovac-group.jpg':'duothan-group.jpg')}/>:null}</div></li>)}</ol>
+ const [index,set]=useState(()=>Math.max(0,journey.findIndex(([date])=>date==='Feb 2026')))
+ const [date,title,note]=journey[index]
+ const rail=useRef<HTMLDivElement>(null)
+ function choose(i:number){
+  set(i)
+  const track=rail.current!
+  const target=track.children[i] as HTMLElement
+  track.scrollLeft=target.offsetLeft+(target.offsetWidth-track.clientWidth)/2
+ }
+ return <div className="chapters">
+  <div ref={rail} className="year-rail" role="group" aria-label="Choose a milestone">
+   {journey.map(([when,label],i)=><button key={when} aria-label={when+' · '+label} aria-pressed={index===i} onClick={()=>choose(i)}>
+    {when}<i/><small>{['First course','University','Research','Event chair','Director','Internship','Graduation'][i]}</small>
+   </button>)}
+  </div>
+  <article className="chapter" aria-live="polite">
+   <div key={date}><small>{date}　·　0{index+1} / 0{journey.length}</small><h3>{title}</h3><p>{note}</p>
+    {date==='Now'&&<a href="#contact">Get in touch ↗</a>}
+   </div>
+   {memories[date]?<img key={title} src={basePath+'/assets/'+memories[date]} alt={title} loading="lazy"/>:<b aria-hidden="true">{date.split(' ')[date.startsWith('Jun')?1:0]}</b>}
+  </article>
+  <div className="chapter-nav">
+   <button disabled={!index} onClick={()=>choose(index-1)}>← Previous</button>
+   <button disabled={index===journey.length-1} onClick={()=>choose(index+1)}>Next →</button>
+  </div>
+ </div>
 }
 
-const symbols=['//','{ }','✓','[ ]','</>','MCP','AI','API','200 OK','=>','SQL','Git','01','( )','<>','TS']
+const symbols=['{ }','✓','[ ]','</>','MCP','AI','API','200 OK','=>','SQL','Git','01','( )','<>','TS']
 export function Ambient(){
  return <div className="ambient" aria-hidden="true">{symbols.map((s,i)=>
  <span key={s} style={{left:(2+(i*31)%96)+'%',animationDelay:-(i*6.13%26)+'s',animationDuration:22+i%7*2+'s'} as CSSProperties}>{s}</span>)}</div>
