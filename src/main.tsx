@@ -72,8 +72,8 @@ function Hero({hasCV}:{hasCV:boolean}){
   <div className="hero-text"><div className="label"><i/>{p.label}</div>
   <h1>Hi, I’m <em>Darsha<br/>Chamika<br className="mobile-name"/> Sudusinghe</em></h1>
   <Role/><p>{p.intro}</p>
-  <div className="actions flex flex-wrap gap-3">{hasCV && p.cvs.map(c=><a className="btn primary" key={c.label} href={c.href} download="Darsha_Chamika_CV.pdf"><Download/>{c.label}</a>)}
-  <a className="btn primary" href="#projects"><Rocket/>View Projects</a><a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
+  <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV && p.cvs.map(c=><a className="btn primary" key={c.label} href={c.href} download="Darsha_Chamika_Public_CV.pdf"><Download/>{c.label}</a>)}
+  <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
