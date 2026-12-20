@@ -77,7 +77,17 @@ export function Effects({home}:{home:boolean}){
    clearTimeout(timer)
    timer=window.setTimeout(()=>show(false),4300)
   }
-  if(home&&!location.hash&&!scrollY)play()
+  // Keep the full-screen scene exclusive to the footer's DC replay button.
+  if(home && motion.matches && !location.hash && !scrollY){
+   document.querySelector('#hero .hero-text')?.animate(
+    [{transform:'translateY(12px)'},{transform:'translateY(0)'}],
+    {duration:650,easing:'ease-out'}
+   )
+   document.querySelector('#hero .portrait-halo')?.animate(
+    [{transform:'scale(.96)'},{transform:'scale(1)'}],
+    {duration:850,easing:'ease-out'}
+   )
+  }
   function scroll(){
    if(bar.current)bar.current.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'
   }
