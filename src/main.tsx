@@ -46,24 +46,25 @@ function Header({study}:{study:boolean}){
  <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=><a key={name} aria-current={(!study&&active===links[i])||(study&&i===3)?'location':undefined} href={home+'#'+links[i]}>{name}</a>)}</nav>
  </header>
 }
+const rolePhrases = ['a software developer', 'an AI agent developer', 'the IEEE Research Committee Lead at NSBM']
 function Role(){
- const [label,setLabel]=useState(p.roles[0])
+ const [label,setLabel]=useState(rolePhrases[0])
  const paused=useReducedMotion()
  useEffect(()=>{
- if(paused)return
- let i=0,n=p.roles[0].length,back=true,timer:number
+ if(paused){setLabel(rolePhrases[0]);return}
+ let i=0,n=rolePhrases[0].length,back=true,timer:number
  function tick(){
   n+=back?-1:1
-  setLabel(p.roles[i].slice(0,n))
+  setLabel(rolePhrases[i].slice(0,n))
   let delay=back?34:69
-  if(!n){i=(i+1)%p.roles.length;back=false;delay=150}
-  else if(n===p.roles[i].length){back=true;delay=2700}
+  if(!n){i=(i+1)%rolePhrases.length;back=false;delay=150}
+  else if(n===rolePhrases[i].length){back=true;delay=2700}
   timer=window.setTimeout(tick,delay)
  }
- setLabel(p.roles[0]); timer=window.setTimeout(tick,3100)
+ setLabel(rolePhrases[0]); timer=window.setTimeout(tick,3100)
  return()=>clearTimeout(timer)
  },[paused])
- return <div className={'role '+(paused?'paused':'')}><span className="sr-only">{p.roles.join(', ')}</span><span key={label.slice(0,1)} aria-hidden="true">{label}</span></div>
+ return <div className={'role '+(paused?'paused':'')}><span className="sr-only">I’m {rolePhrases.slice(0,2).join(', ')} and {rolePhrases[2]}.</span><span aria-hidden="true">I’m {label}</span></div>
 }
 function Hero({hasCV}:{hasCV:boolean}){
  const [failed,setFailed]=useState(false)
@@ -71,7 +72,7 @@ function Hero({hasCV}:{hasCV:boolean}){
  return <section id="hero" className={still?'hero-still':''}><HeroWaves paused={still}/><div className="wrap hero-layout">
   <div className="hero-text"><div className="label"><i/>{p.label}</div>
   <h1>Hi, I’m <em>Darsha<br/>Chamika<br/>Sudusinghe</em></h1>
-  <Role/><p>I build web and mobile apps with AI assistants that can check delivery availability, log an expense or ask for your approval. I’m looking for a software engineering or AI internship.</p>
+  <Role/><p>I’m a third-year MIS student at NSBM building AI assistants for everyday tasks like shopping and tracking expenses. I’m looking for a software engineering or AI internship.</p>
   <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV && p.cvs.map(c=><a className="btn primary" key={c.label} href={c.href} download="Darsha_Chamika_Public_CV.pdf"><Download/>{c.label}</a>)}
   <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
