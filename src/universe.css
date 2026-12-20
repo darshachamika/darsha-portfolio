@@ -92,3 +92,6 @@
 .opening .falling-star{position:absolute;width:clamp(68px,12vw,200px);height:2px;background:linear-gradient(90deg,#fff,#f1baff88,transparent);transform-origin:left;animation:starfall 1.12s linear both}
 .falling-star:before{content:'';position:absolute;left:0;top:-1px;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 7px 2px #ffdcff}
 @keyframes starfall{0%{opacity:0;transform:rotate(-32deg) translateX(0)}18%,65%{opacity:1}100%{opacity:0;transform:rotate(-32deg) translateX(-42vmin)}}
+
+.skip-opening{position:absolute;z-index:1;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));pointer-events:auto;min-height:44px;padding:.55rem 1rem;border:1px solid #e7caff88;border-radius:999px;background:#140e25;color:#fff;font:inherit;cursor:pointer}
+.skip-opening:hover{background:#38245b}.skip-opening:focus-visible{outline:2px solid #f5dcff;outline-offset:3px}

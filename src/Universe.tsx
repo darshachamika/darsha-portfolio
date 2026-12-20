@@ -67,10 +67,10 @@ export function Inside({index}:{index:number}){
 
 export function Effects({home}:{home:boolean}){
  const [intro,show]=useState<'initial'|'replay'|null>(home?'initial':null)
- const bar=useRef<HTMLDivElement>(null), cursor=useRef<HTMLDivElement>(null)
+ const bar=useRef<HTMLDivElement>(null), cursor=useRef<HTMLDivElement>(null), timer=useRef(0)
  useEffect(()=>{
   const motion=matchMedia('(prefers-reduced-motion:no-preference)')
-  let timer=0,magnet:HTMLElement|null=null
+  let magnet:HTMLElement|null=null
   function finish(){
    show(null)
    if(!home || !motion.matches || scrollY)return
@@ -86,11 +86,11 @@ export function Effects({home}:{home:boolean}){
   function play(){
    if(!motion.matches)return
    show('replay')
-   clearTimeout(timer)
-   timer=window.setTimeout(finish,4300)
+   clearTimeout(timer.current)
+   timer.current=window.setTimeout(finish,4300)
   }
   // The initial overlay ships in the HTML so it starts before hydration.
-  if(home && motion.matches)timer=window.setTimeout(finish,4300)
+  if(home && motion.matches)timer.current=window.setTimeout(finish,4300)
   else show(null)
   function scroll(){
    if(bar.current)bar.current.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'
@@ -116,14 +116,15 @@ export function Effects({home}:{home:boolean}){
   window.addEventListener('pointermove',move)
   document.documentElement.addEventListener('pointerleave',reset)
   window.addEventListener('dc-replay',play)
-  return ()=>{clearTimeout(timer);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('dc-replay',play)}
+  return ()=>{clearTimeout(timer.current);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('dc-replay',play)}
  },[home])
  return <><div ref={bar} className="reading"/><div ref={cursor} className="aura"/>
- {intro&&<div key={intro} className="opening" aria-hidden="true">
+ {intro&&<div key={intro} className="opening">
+ <button type="button" className="skip-opening" onClick={()=>{window.clearTimeout(timer.current);show(null)}}>Skip intro</button>
  <Moonrise intro/>
  {[['33%','3%','.15s'],['99%','7%','.74s'],['46%','0%','1.42s'],['81%','12%','2.03s'],['21%','21%','2.58s']].map(([left,top,delay])=>
   <i key={left} className="falling-star" style={{left,top,animationDelay:delay}}/>)}
- <div className="signature">
+ <div className="signature" aria-hidden="true">
  <svg viewBox="0 0 400 190" fill="none">
  {[0,1,2].map(i=><g key={i} transform={'rotate('+(i*19-19)+' 200 95)'}>
  <ellipse cx="200" cy="95" rx="178" ry="57" stroke="#deacff" strokeOpacity=".32"/>

@@ -1,5 +1,5 @@
 import { basePath } from './basePath'
-const softwareCV=basePath+'/assets/Darsha_Chamika_CV.pdf'
+const softwareCV=basePath+'/assets/Darsha_Chamika_Public_CV.pdf'
 const portrait=basePath+'/assets/portrait.webp'
 export const profile = {
  name:'Darsha Chamika Sudusinghe', short:'Darsha Chamika', portrait,
@@ -17,10 +17,9 @@ export const profile = {
 export const nav=['About','Experience','Skills','Projects','Journey','Credentials','Contact']
 export const leadership=[
  ['Research Committee Lead','IEEE Computer Society Chapter, NSBM','Feb 2026 – Present','I coordinate student research and technical learning activities for the chapter.','Research,Technical learning'],
- ['Mentor, TechnoVac 3.1','IEEE NSBM','Sep 2026','After chairing TechnoVac 3.0, I returned for the September edition to support participants during the workshop.','Mentoring,Technical learning'],
  ['Programme Director, Duothan 6.0','IEEE Student Branch, NSBM','Aug 2026','I led programme planning and coordination for Duothan 6.0, a national hackathon that brought together teams from across Sri Lankan universities.','Leadership,Programme planning'],
  ['Programme Team Member, JAMBORIEEE Zone B','IEEE JAMBORIEEE','Jun 2026','I worked with KDU Southern Campus to coordinate the event programme.','Teamwork,Event coordination'],
- ['Event Chair, TechnoVac 3.0','IEEE NSBM','May 2026','I chaired the Web3 and blockchain workshops for TechnoVac 3.0. In the next edition, I returned as a mentor to work directly with participants.','Workshops,Web3,Blockchain'],
+ ['Event Chair, TechnoVac 3.0','IEEE NSBM','May 2026','I chaired the Web3 and blockchain workshops for TechnoVac 3.0.','Workshops,Web3,Blockchain'],
  ['Volunteer, NSBM Open Day 2026','IEEE Student Branch, NSBM','May 2026','I volunteered at the IEEE booth during NSBM Green University’s Open Day.','Volunteering,Teamwork'],
  ['Programme Team Member, IEEE DAY NSBM 2026','IEEE Student Branch, NSBM','2026','I designed an interactive game for IEEE DAY NSBM 2026 to give participants a fun way to get involved in the programme.','Game design,Event programming,Teamwork']
 ]
@@ -47,7 +46,6 @@ export const journey=[
  ['May 2026','Event Chair · TechnoVac 3.0','I chaired the IEEE NSBM workshop on Web3 and blockchain.'],
  ['May – Jul 2026','Zara AI','I built a multilingual shopping assistant for the Kapruka Agent Challenge.'],
  ['Aug 2026','Programme Director · Duothan 6.0','I coordinated the programme for this national inter-university hackathon with the IEEE Student Branch at NSBM.'],
- ['Sep 2026','Mentor · TechnoVac 3.1','I returned to the TechnoVac series as a mentor.'],
  ['Now','Seeking an SE or AI engineering internship','I’m looking for an internship where I can build software and develop AI agents.'],
  ['2028 · Expected','Graduation','BSc in Management Information Systems (Special)']
 ]
