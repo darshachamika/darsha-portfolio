@@ -66,19 +66,14 @@ export function Inside({index}:{index:number}){
 }
 
 export function Effects({home}:{home:boolean}){
- const [intro,show]=useState(false)
+ const [intro,show]=useState<'initial'|'replay'|null>(home?'initial':null)
  const bar=useRef<HTMLDivElement>(null), cursor=useRef<HTMLDivElement>(null)
  useEffect(()=>{
   const motion=matchMedia('(prefers-reduced-motion:no-preference)')
   let timer=0,magnet:HTMLElement|null=null
-  function play(){
-   if(!motion.matches)return
-   show(true)
-   clearTimeout(timer)
-   timer=window.setTimeout(()=>show(false),4300)
-  }
-  // Keep the full-screen scene exclusive to the footer's DC replay button.
-  if(home && motion.matches && !location.hash && !scrollY){
+  function finish(){
+   show(null)
+   if(!home || !motion.matches || scrollY)return
    document.querySelector('#hero .hero-text')?.animate(
     [{transform:'translateY(12px)'},{transform:'translateY(0)'}],
     {duration:650,easing:'ease-out'}
@@ -88,6 +83,15 @@ export function Effects({home}:{home:boolean}){
     {duration:850,easing:'ease-out'}
    )
   }
+  function play(){
+   if(!motion.matches)return
+   show('replay')
+   clearTimeout(timer)
+   timer=window.setTimeout(finish,4300)
+  }
+  // The initial overlay ships in the HTML so it starts before hydration.
+  if(home && motion.matches)timer=window.setTimeout(finish,4300)
+  else show(null)
   function scroll(){
    if(bar.current)bar.current.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'
   }
@@ -115,9 +119,14 @@ export function Effects({home}:{home:boolean}){
   return ()=>{clearTimeout(timer);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('dc-replay',play)}
  },[home])
  return <><div ref={bar} className="reading"/><div ref={cursor} className="aura"/>
- {intro&&<div className="opening" aria-hidden="true">
- <Moonrise intro/>
- <div className="signature">
+ {intro&&<div key={intro} className="opening" aria-hidden="true"
+ style={intro==='initial'?{background:'radial-gradient(ellipse at center,#36105b 0%,#120622 45%,#03020a 80%)'}:undefined}>
+ {intro==='replay'?<Moonrise intro/>:<svg width="100%" height="100%" style={{position:'absolute',inset:0}} aria-hidden="true">
+ {Array.from({length:95},(_,i)=><circle key={i} cx={i*37%101+'%'} cy={i*i*13%103+'%'} r={i%4*.45+.45} fill="#e6caff">
+ <animate attributeName="opacity" values=".12;.95;.12" dur={1.5+i%5*.4+'s'} begin={-i*.27+'s'} repeatCount="indefinite"/>
+ </circle>)}
+ </svg>}
+ <div className="signature" style={intro==='initial'?{top:'48%'}:undefined}>
  <svg viewBox="0 0 400 190" fill="none">
  {[0,1,2].map(i=><g key={i} transform={'rotate('+(i*19-19)+' 200 95)'}>
  <ellipse cx="200" cy="95" rx="178" ry="57" stroke="#deacff" strokeOpacity=".32"/>
