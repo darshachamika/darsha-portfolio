@@ -66,11 +66,11 @@
 .opening{inset:0;display:grid;place-items:center;animation:liftSky .72s 3.5s cubic-bezier(.75,0,.25,1) forwards}
 .opening:before,.night:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#020203,transparent 28%,transparent 82%,#020203)}
 .opening:before{background:radial-gradient(ellipse at 50% 36%,#15062d99,transparent 70%);animation:dawn 1s both}
-.signature{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);width:min(76vw,47vh,430px);text-align:center;animation:focusName 3.92s both}
-.signature svg{width:100%;overflow:visible;filter:drop-shadow(0 0 9px #cf69ff)}
-.signature strong,.signature span{display:block;white-space:nowrap;text-shadow:0 2px 12px #1b003b}
-.signature strong{font:700 clamp(25px,min(8vw,5vh),54px)/1.2 var(--title);letter-spacing:-.045em;animation:revealWord 1s 1.05s both}
-.signature span{margin-top:12px;text-transform:uppercase;font-size:clamp(9px,1vw,13px);letter-spacing:.17em;animation:rise .7s 1.6s both}
+.signature{position:absolute;bottom:54%;left:0;right:0;margin:auto;width:100%;text-align:center;animation:focusName 3.92s both}
+.signature svg{width:min(64vw,38vh,400px);margin:auto;overflow:visible}
+.signature strong,.signature span{display:block;white-space:nowrap;color:white;text-shadow:0 2px 3px #14032c}
+.signature strong{font:700 clamp(25px,min(9vw,7vh),74px)/1.2 var(--title);letter-spacing:-.045em;animation:revealWord 1s .65s both}
+.signature span{margin-top:12px;text-transform:uppercase;font-size:clamp(9px,1vw,13px);letter-spacing:.17em;animation:captionIn .55s 1.23s both}
 .comet{stroke-width:2;animation:race 2.3s linear infinite}
 .monogram{stroke-dasharray:1;animation:drawDC 1.6s .3s both}
 .lightbar{position:absolute;bottom:7%;height:2px;width:min(40vw,245px);background:#ffffff38}
@@ -80,10 +80,15 @@
 .night strong span{color:#ebacff;text-shadow:0 0 26px #cc59ff}
 @keyframes dawn{from{background-color:#020107}}
 @keyframes drawDC{from{stroke-dashoffset:1;opacity:0}to{stroke-dashoffset:0;opacity:1}}
-@keyframes revealWord{from{clip-path:inset(0 50%);filter:blur(9px)}to{clip-path:inset(-20%);filter:blur(0)}}
+@keyframes revealWord{from{clip-path:inset(100% 0 0)}to{clip-path:inset(-20%)}}
 @keyframes race{to{stroke-dashoffset:-100}}
-@keyframes focusName{0%{opacity:0;scale:.95}22%,86%{opacity:1;scale:1}100%{opacity:0;filter:blur(8px)}}
+@keyframes focusName{0%,100%{opacity:0}14%,90%{opacity:1}}
 @keyframes liftSky{from{clip-path:ellipse(150% 150% at 50% 0)}to{clip-path:ellipse(115% 0 at 50% 0)}}
 @media(max-width:600px){.night strong{font-size:22vw;top:18%}}
-@media(max-height:510px){.signature svg{width:72%;margin:auto}.signature span{margin-top:3px;letter-spacing:.06em}.signature{width:245px}}
+@media(max-height:510px){.signature svg{width:32vh}.signature span{margin-top:3px;letter-spacing:.06em}}
 @media(prefers-reduced-motion:reduce){.opening{display:none}}
+
+@keyframes captionIn{from{opacity:0;transform:translateY(6px)}}
+.opening .falling-star{position:absolute;width:clamp(68px,12vw,200px);height:2px;background:linear-gradient(90deg,#fff,#f1baff88,transparent);transform-origin:left;animation:starfall 1.12s linear both}
+.falling-star:before{content:'';position:absolute;left:0;top:-1px;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 7px 2px #ffdcff}
+@keyframes starfall{0%{opacity:0;transform:rotate(-32deg) translateX(0)}18%,65%{opacity:1}100%{opacity:0;transform:rotate(-32deg) translateX(-42vmin)}}

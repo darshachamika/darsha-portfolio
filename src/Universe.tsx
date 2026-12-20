@@ -119,14 +119,11 @@ export function Effects({home}:{home:boolean}){
   return ()=>{clearTimeout(timer);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('dc-replay',play)}
  },[home])
  return <><div ref={bar} className="reading"/><div ref={cursor} className="aura"/>
- {intro&&<div key={intro} className="opening" aria-hidden="true"
- style={intro==='initial'?{background:'radial-gradient(ellipse at center,#36105b 0%,#120622 45%,#03020a 80%)'}:undefined}>
- {intro==='replay'?<Moonrise intro/>:<svg width="100%" height="100%" style={{position:'absolute',inset:0}} aria-hidden="true">
- {Array.from({length:95},(_,i)=><circle key={i} cx={i*37%101+'%'} cy={i*i*13%103+'%'} r={i%4*.45+.45} fill="#e6caff">
- <animate attributeName="opacity" values=".12;.95;.12" dur={1.5+i%5*.4+'s'} begin={-i*.27+'s'} repeatCount="indefinite"/>
- </circle>)}
- </svg>}
- <div className="signature" style={intro==='initial'?{top:'48%'}:undefined}>
+ {intro&&<div key={intro} className="opening" aria-hidden="true">
+ <Moonrise intro/>
+ {[['33%','3%','.15s'],['99%','7%','.74s'],['46%','0%','1.42s'],['81%','12%','2.03s'],['21%','21%','2.58s']].map(([left,top,delay])=>
+  <i key={left} className="falling-star" style={{left,top,animationDelay:delay}}/>)}
+ <div className="signature">
  <svg viewBox="0 0 400 190" fill="none">
  {[0,1,2].map(i=><g key={i} transform={'rotate('+(i*19-19)+' 200 95)'}>
  <ellipse cx="200" cy="95" rx="178" ry="57" stroke="#deacff" strokeOpacity=".32"/>
