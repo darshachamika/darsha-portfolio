@@ -109,3 +109,16 @@ body header{background:linear-gradient(130deg,#24202fcf,#0c0915db);backdrop-filt
  #hero .actions{gap:8px;margin-top:17px}
  #hero .btn{padding:10px 13px;font-size:.83rem}
 }
+
+header .brand{color:#fff;font:700 1.32rem/1.2 var(--title);letter-spacing:-.045em;white-space:nowrap}
+#skills .tool-menu button{position:relative;overflow:hidden;transition:box-shadow .45s,border-color .45s,color .45s}
+@media(prefers-reduced-motion:no-preference){
+ #skills .tool-menu button[aria-pressed=true]{animation:stackGlow 2.5s ease-in-out infinite alternate}
+ #skills .tool-menu button[aria-pressed=true]::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff3,transparent 70%);pointer-events:none;animation:stackShine 1.45s ease-out both}
+ @keyframes stackGlow{to{box-shadow:inset 0 1px 1px #ffffff85,inset 0 0 16px #f1caff25,0 0 24px #b341ff66}}
+ @keyframes stackShine{from{transform:translateX(-110%)}to{transform:translateX(110%)}}
+}
+/* Reserve the tallest category's space so automatic changes never move the next section. */
+.tool-glass{display:grid}
+.tool-glass article{grid-area:1 / 1;min-width:0}
+.tool-glass article[aria-hidden=true]{visibility:hidden;animation:none;pointer-events:none}
