@@ -41,7 +41,7 @@ function Header({study}:{study:boolean}){
   return()=>{resize.disconnect();window.removeEventListener('scroll',scroll);document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)}
  },[open,study])
  return <header ref={header} onClick={e=>{if((e.target as HTMLElement).closest('a'))setOpen(false)}}>
- <a className="brand" href={home+'#hero'}>Darsha.dev</a>
+ <a className="brand" href={home+'#hero'}>Darsha<span style={{color:"#c17aff",textShadow:"0 0 7px #ac38ff99, 0 0 16px #9825ff66"}}>.dev</span></a>
  <button ref={toggle} className="toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
  <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=><a key={name} aria-current={(!study&&active===links[i])||(study&&i===3)?'location':undefined} href={home+'#'+links[i]}>{name}</a>)}</nav>
  </header>
