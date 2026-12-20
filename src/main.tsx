@@ -15,7 +15,7 @@ import { HeroWaves } from './HeroWaves'
 import { useState, useEffect, useRef } from 'react'
 
 import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, RotateCcw } from 'lucide-react'
-import {siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript} from 'simple-icons'
+import './profile.css'
 import {profile as p,nav,leadership,credentials,projects,requests} from './content'
 import {SkillLanes, Timeline, Ambient, ProjectStage} from './motion'
 
@@ -70,32 +70,40 @@ function Hero({hasCV}:{hasCV:boolean}){
  const still=useReducedMotion()
  return <section id="hero" className={still?'hero-still':''}><HeroWaves paused={still}/><div className="wrap hero-layout">
   <div className="hero-text"><div className="label"><i/>{p.label}</div>
-  <h1>Hi, I’m <em>Darsha<br/>Chamika<br className="mobile-name"/> Sudusinghe</em></h1>
-  <Role/><p>{p.intro}</p>
+  <h1>Hi, I’m <em>Darsha<br/>Chamika<br/>Sudusinghe</em></h1>
+  <Role/><p>I build web and mobile apps with AI assistants that can check delivery availability, log an expense or ask for your approval. I’m looking for a software engineering or AI internship.</p>
   <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV && p.cvs.map(c=><a className="btn primary" key={c.label} href={c.href} download="Darsha_Chamika_Public_CV.pdf"><Download/>{c.label}</a>)}
   <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
-  <div className="portrait-halo"><div className="portrait">{failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}</div></div>
+  <div className="portrait-halo studio">
+   <svg width="0" height="0" aria-hidden="true" style={{position:'absolute'}}>
+    <defs><clipPath id="studio-cut" clipPathUnits="objectBoundingBox">
+    <path transform="scale(.00243902439 .00162337662)" d="M80 387 Q78 360 89 269 Q100 211 110 208 L177 185 L192 166 L192 156 L187 144 Q175 154 176 120 L180 121 Q171 77 193 61 Q218 41 243 57 Q267 72 260 118 Q267 114 260 143 L256 145 L251 158 L251 173 L263 183 L317 197 Q327 198 329 229 L345 330 Q354 337 344 382 L322 467 L329 616 H105 L114 512 Z"/>
+    </clipPath></defs>
+   </svg>
+   {failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}
+   <div className="studio-note"><i/>Open to internships <small>Sri Lanka · SE & AI</small></div>
+  </div>
  </div></section>
 }
 function Heading({title,sub}:{title:string,sub?:string}){
  return <div className="section-head"><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>
 }
 function Chips({tags}:{tags:string}){return <div className="chips">{tags.split(',').map(t=><span key={t}>{t}</span>)}</div>}
-function About(){
- const facts=[projects.length,credentials.length,leadership.length,p.graduation,p.location]
- return <section id="about" className="block-section"><div className="wrap">
- <Heading title="About Me"/>
- <div className="about-grid"><article className="card bio">
- <p>I’m <strong>{p.name}</strong>, a third-year <em>Management Information Systems undergraduate</em> at <strong>{p.university}</strong> in Sri Lanka. I chose MIS because I wanted to understand how businesses make decisions and how software can help.</p>
- <p>In <a href="#zara-ai">Zara AI</a>, finding a product is only half the job. The assistant also checks whether it can reach the customer. In <a href="#opsflow-ai">OpsFlow AI</a>, a manager reviews a recovery plan before the system creates a mock order. I like building the checks between an AI suggestion and the action that follows.</p>
- <p>Alongside my projects, I coordinate student research and technical learning through the <strong>IEEE Computer Society at NSBM</strong>. I’m also interested in robotics and experimenting with Arduino.</p>
- <p><em>Open to software engineering and AI engineering internships.</em></p>
- <div className="flex gap-3 items-center degree"><GraduationCap/><div>{p.degree}<br/>{p.university} · 2025–2028 (expected)</div></div></article>
- <div className="stats">{[Rocket,Award,Users,GraduationCap,MapPin].map((Icon,i)=><div key={i} className="card stat"><Icon/><b>{facts[i]}</b><span>{['Featured projects','Credentials','IEEE roles','Expected graduation','Based in'][i]}</span></div>)}</div>
- </div></div></section>
+function About({hasCV}:{hasCV:boolean}){
+ return <section id="about" aria-label="About me" className="block-section paper">
+ <div className="wrap">
+ <div className="eyebrow">NSBM Green University · Management Information Systems</div>
+ <h2>When should an AI assistant <em>ask first?</em></h2>
+ <div className="story">
+ <p>“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. One needs an answer. The other changes a record. Building Flow taught me how much that distinction matters.</p>
+ <p>I’m Darsha, a third-year MIS student in Sri Lanka. I chose MIS because I wanted to understand how people make decisions at work. Now I build software that gives them the information to decide and leaves the final call in their hands.</p>
+ <p>At NSBM, I lead the IEEE Computer Society’s Research Committee. Away from the keyboard, I enjoy bringing students together for workshops and experimenting with Arduino robotics.</p>
+ </div>
+ <div className="story-links">{hasCV&&<a className="btn primary" href={p.cvs[0].href} download><Download/>Download CV</a>}<a href="#flow">Explore Flow ↘</a></div>
+ </div></section>
 }
 type EventPhoto = [string, string]
 
@@ -144,8 +152,7 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
 }
 function Skills(){
  return <section id="skills" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading title="Toolbox & Expertise" sub="Languages, frameworks and tools I use in my projects."/>
- <div className="logos">{[siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript].map((s,i)=><div key={s.title} className="card"><svg aria-hidden="true" viewBox="0 0 24 24" fill={i===4?'white':['#F8693E','#729aff','#61b0f4','#f7df1e','','#458fea'][i]}><path d={s.path}/></svg>{i===1?'CSS3':s.title}</div>)}</div>
+ <Heading title="My Tech Stack" sub="Choose an area to see the tools I use and where I put them to work."/>
  <SkillLanes/><Approach/></div></section>
 }
 function Projects(){
@@ -164,7 +171,7 @@ function Projects(){
 }
 function Journey(){
  return <section id="journey" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading title="My Journey" sub="From my first web design course to building AI assistants."/>
+ <Heading title="My Journey" sub="From my first web design class to leading an IEEE research team."/>
  <Timeline/>
  <div className="community">
  <Heading title="Beyond the classroom"/>
@@ -228,7 +235,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
+ return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About hasCV={hasCV}/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
  <footer><Horizon/><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
  {up&&<a className="top" aria-label="Back to top" href={index>=0?work(projects[index].id):'#hero'}><ArrowUp/></a>}</>
 }
