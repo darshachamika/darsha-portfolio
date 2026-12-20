@@ -77,7 +77,7 @@ function Hero({hasCV}:{hasCV:boolean}){
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
-  <div className="orbit"><div className="portrait">{failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}</div></div>
+  <div className="portrait-halo"><div className="portrait">{failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}</div></div>
  </div></section>
 }
 function Heading({title,sub}:{title:string,sub?:string}){
