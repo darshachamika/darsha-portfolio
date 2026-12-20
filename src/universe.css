@@ -75,7 +75,7 @@
 .monogram{stroke-dasharray:1;animation:drawDC 1.6s .3s both}
 .lightbar{position:absolute;bottom:7%;height:2px;width:min(40vw,245px);background:#ffffff38}
 .lightbar:after{content:"";display:block;height:100%;background:white;box-shadow:0 0 10px #eeaaff;transform-origin:left;animation:progressFill 3.5s both}
-.night{height:clamp(355px,40vw,760px);margin:18px 0 24px;display:grid;place-items:center}
+.night{position:relative;contain:paint;height:clamp(355px,40vw,760px);margin:18px 0 24px;display:grid;place-items:center}
 .night strong{position:absolute;top:11%;font:700 clamp(74px,14vw,216px)/1 var(--title);letter-spacing:-.085em;padding-right:.08em;color:white;text-shadow:0 8px 42px #22003b80}
 .night strong span{color:#ebacff;text-shadow:0 0 26px #cc59ff}
 @keyframes dawn{from{background-color:#020107}}
