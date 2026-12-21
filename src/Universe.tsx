@@ -50,8 +50,39 @@ const flows=[
  ['Choose a dress','Compare fit','Check stock'],
  ['Vehicle photos','YOLOv8n','Inspection report']
 ]
-export function Preview({index}:{index:number}){
+export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='autodoc-ai'&&!gallery)return <svg className="luma-cover" viewBox="0 0 600 400" role="img" aria-label="AutoDoc AI vehicle inspection diagram showing a purple sports car, a damage marker and an engine waveform">
+ <defs>
+ <linearGradient id="adPearl" x2="1" y2="1"><stop stopColor="#fff9ec"/><stop offset="1" stopColor="#d4bfdc"/></linearGradient>
+ <linearGradient id="adPaint"><stop stopColor="#2a123c"/><stop offset=".1" stopColor="#b592da"/><stop offset=".2" stopColor="#562778"/><stop offset=".52" stopColor="#8956af"/><stop offset=".82" stopColor="#472260"/><stop offset=".92" stopColor="#bb94da"/><stop offset="1" stopColor="#301340"/></linearGradient>
+ <linearGradient id="adGlass" x2=".8" y2="1"><stop stopColor="#110c22"/><stop offset=".45" stopColor="#49425e"/><stop offset=".48" stopColor="#312943"/><stop offset="1" stopColor="#100a1a"/></linearGradient>
+ </defs>
+ <rect width="600" height="400" fill="url(#adPearl)"/>
+ <path d="M312 400V162A132 132 0 0 1 576 162V400" fill="#fdf7f3" opacity=".62"/>
+ <g fill="#311632" textAnchor="middle">
+ <text x="158" y="116" fontSize="12" letterSpacing="3">VEHICLE INSPECTION</text>
+ <text x="158" y="193" fontFamily="Georgia,serif" fontSize="62" letterSpacing="-2">AutoDoc<tspan fill="#78399d" fontSize="46"> AI</tspan></text>
+ <text x="158" y="232" fontSize="17">Damage &amp; engine sound</text>
+ {[4,9,16,8,23,38,18,10,26,14,6,12,5].map((h,i)=><rect key={i} x={95+i*10} y={275-h/2} width="5" height={h} rx="2.5" fill={i%3?'#603083':'#ae77b4'}/>)}
+ </g>
+ <g transform="translate(444 202)">
+ <rect x="-76" y="-139" width="157" height="301" rx="54" fill="#442058" opacity=".13"/>
+ <path d="M-73-106Q-72-142-49-148Q0-162 49-148Q72-142 73-106L70 36Q82 127 65 141Q50 154 0 154Q-50 154-65 141Q-82 127-70 36Z" fill="url(#adPaint)" stroke="#32183f" strokeWidth="2"/>
+ <path d="M-63-60Q0-85 63-60L59 88Q0 119-59 88Z" fill="url(#adGlass)" stroke="#c3a3db" strokeWidth="2"/>
+ <path d="M-45-12Q0-25 45-12L48 53Q0 68-48 53Z" fill="url(#adPaint)" stroke="#281639" strokeWidth="3"/>
+ {[-1,1].map(dir=><g key={dir} transform={'scale('+dir+' 1)'}>
+ <path d="M62-59L46-12L49 54L59 88M42-79L28-131" fill="none" stroke="#c9a2ea" strokeWidth="3"/>
+ <path d="M70-47Q94-45 88-30L68-36Z" fill="#32183f"/>
+ <path d="M63-132L34-139L55-121L65-117Z" fill="#fdfaff" stroke="#20122f" strokeWidth="3"/>
+ <path d="M63 118L60 133L17 140" fill="none" stroke="#ff738d" strokeWidth="6"/>
+ </g>)}
+ <path d="M-27-148Q0-154 27-148L20-140H-20Z M-43 112H43L35 122H-35Z" fill="#241330"/>
+ <path d="M-106-35H106" stroke="#b15aff" strokeWidth="12" opacity=".21"/>
+ <path d="M-106-35H106" stroke="#fdf6ff" strokeWidth="2"/>
+ <rect x="32" y="-146" width="56" height="52" rx="6" fill="#ffb12c" fillOpacity=".13" stroke="#f59c14" strokeWidth="3"/>
+ <circle cx="88" cy="-146" r="12" fill="#502265"/><text x="88" y="-141" fill="white" textAnchor="middle" fontSize="14">1</text>
+ </g></svg>
  if(p.id==='autodoc-ai')return <div style={{display:'flex',justifyContent:'center',alignItems:'center',gap:'3%',padding:'5%',background:'radial-gradient(ellipse at top,#214663,#130e26)',borderRadius:18,maxWidth:740,margin:'auto'}}>
  {[10,8,9].map((n,i)=><a key={n} href={basePath+'/assets/autodoc-'+n+'.svg'} target="_blank" rel="noopener noreferrer" style={{width:i?'32%':'24%'}}><img loading="lazy" style={{width:'100%',display:'block',borderRadius:10}} width={i?572:430} height={1280} src={basePath+'/assets/autodoc-'+n+'.svg'} alt={['Start a guided eight-photo inspection or check engine sound','Damage overlay with a numbered detection','Review a second dent detection'][i]}/></a>)}
  </div>
