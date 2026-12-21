@@ -72,7 +72,7 @@ function Hero({hasCV}:{hasCV:boolean}){
  return <section id="hero" className={still?'hero-still':''}><HeroWaves paused={still}/><div className="wrap hero-layout">
   <div className="hero-text"><div className="label"><i/>{p.label}</div>
   <h1>Hi, I’m <em>Darsha<br/>Chamika<br/>Sudusinghe</em></h1>
-  <Role/><p>I’m a third-year MIS student at NSBM building AI assistants for everyday tasks like shopping and tracking expenses. I’m looking for a software engineering or AI internship.</p>
+  <Role/><p>I’m a third-year MIS student at NSBM. I build AI tools that help people try on clothes online, shop in their own language and track spending. I’m looking for a software engineering or AI internship.</p>
   <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV && p.cvs.map(c=><a className="btn primary" key={c.label} href={c.href} download="Darsha_Chamika_Public_CV.pdf"><Download/>{c.label}</a>)}
   <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
@@ -99,11 +99,11 @@ function About({hasCV}:{hasCV:boolean}){
  <div className="eyebrow">NSBM Green University · Management Information Systems</div>
  <h2>When should an AI assistant <em>ask first?</em></h2>
  <div className="story">
- <p>“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. One needs an answer. The other changes a record. Building Flow taught me how much that distinction matters.</p>
+ <p>“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. One needs an answer. The other changes a record. Building Flow taught me how much that distinction matters. In LUMA, I faced a similar choice. A photo can show how a dress might look, but I use measurements to recommend a size.</p>
  <p>I’m Darsha, a third-year MIS student in Sri Lanka. I chose MIS because I wanted to understand how people make decisions at work. Now I build software that gives them the information to decide and leaves the final call in their hands.</p>
  <p>At NSBM, I lead the IEEE Computer Society’s Research Committee. Away from the keyboard, I enjoy bringing students together for workshops and experimenting with Arduino robotics.</p>
  </div>
- <div className="story-links">{hasCV&&<a className="btn primary" href={p.cvs[0].href} download><Download/>Download CV</a>}<a href="#flow">Explore Flow ↘</a></div>
+ <div className="story-links">{hasCV&&<a className="btn primary" href={p.cvs[0].href} download><Download/>Download CV</a>}<a href="#luma">Explore LUMA ↘</a><a href="#flow">Explore Flow ↘</a></div>
  </div></section>
 }
 type EventPhoto = [string, string]
@@ -156,10 +156,11 @@ function Skills(){
  <Heading title="My Tech Stack" sub="Choose an area to see the tools I use and where I put them to work."/>
  <SkillLanes/><Approach/></div></section>
 }
+const featured = projects.map((item,i)=>({item,i})).sort((a,b)=>Number(b.item.id==='luma')-Number(a.item.id==='luma'))
 function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
  <Heading title="Featured Projects" sub="Software engineering and AI projects. Explore the interface concepts and case studies."/>
- <div className="projects">{projects.map((item,i)=><ProjectStage key={item.id} id={item.id}>
+ <div className="projects">{featured.map(({item,i})=><ProjectStage key={item.id} id={item.id}>
  {item.id==='flow'?<img src={flowCover} width="1000" height="480" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Flow app concept preview with its wave logo, sample spending summary and Ripple assistant"/>:<Preview index={i}/>}<div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
  <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
@@ -216,6 +217,7 @@ function Study({index}:{index:number}){
  const item=projects[index],study=item.study!
  return <main className="case wrap" id="case"><a className="example" href={home+'#'+item.id}>Back to {item.name}</a>
  <h1>{item.name}</h1><p className="org">{item.subtitle}</p>
+ {item.id==="luma"&&<><Preview index={index}/><Chips tags={item.tags}/></>}
  <div className="actions flex gap-3 flex-wrap">{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={p.github+'/'+item.repo}><Github/>View code</a></div>
  <h2>The problem</h2><p>{study.problem}</p><h2>What I built</h2><p>{item.bullets.join(' ')}</p>
  <ol className="process">{study.steps.map(step=><li key={step}>{step}</li>)}</ol>
