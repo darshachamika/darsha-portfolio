@@ -25,7 +25,7 @@ const marks:Record<string,[SimpleIcon|LucideIcon|string,string]> = {
  'ASP.NET Core Web API':[siDotnet,'#ac8cff'],'Node.js':[siNodedotjs,'#72c954'],
  'Express.js':[siExpress,'white'],'REST APIs':[Braces,'#a438ff'],SQLAlchemy:[siSqlalchemy,'#ff6755'],
  'Spring Data JPA':[siSpring,'#6dca46'],PostgreSQL:[siPostgresql,'#68afec'],MySQL:[siMysql,'#4bb9df'],
- 'Firebase Authentication':[siFirebase,'#ff9b31'],'Cloud Firestore':[Cloud,'#fabb31'],
+ 'Firebase Authentication':[siFirebase,'#ff9b31'],'Microsoft Azure':[Cloud,'#54bfff'],'Cloud Firestore':[Cloud,'#fabb31'],
  JWT:[siJsonwebtokens,'#f56dcc'],Alembic:[GitPullRequest,'#9f98ff'],
  Git:[siGit,'#f35b38'],GitHub:[siGithub,'white'],Docker:[siDocker,'#33a0ff'],
  'Docker Compose':[Boxes,'#6dc1ff'],Jenkins:[siJenkins,'#f47263'],'CI/CD':[Network,'#a438ff'],
@@ -47,7 +47,7 @@ const descriptions=[
  'I build responsive web interfaces with React and Next.js, and mobile screens with Flutter.',
  'I connect app screens to services that handle bookings, inventory and conversations.',
  'I use MongoDB for LUMA’s catalog, SQL for relational data and Firebase for sign-in.',
- 'I use Git for collaboration, Docker for reproducible environments and pytest for automated checks.'
+ 'I deploy LUMA to Microsoft Azure App Service through GitHub Actions and use Docker and pytest for development and testing.'
 ]
 export function SkillLanes(){
  const [active,set]=useState(0)
