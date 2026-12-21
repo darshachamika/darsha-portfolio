@@ -1,16 +1,17 @@
 import {basePath} from './basePath'
 import {useEffect, useState, useRef, type CSSProperties} from 'react'
-import {BrainCircuit, ScanFace, CodeXml, Database, Smartphone, Wrench, Server, Network, Languages, UserCheck, Workflow, Cloud, TestTube2, Braces, GitPullRequest, ChartScatter, ScanLine, Boxes, Waypoints, type LucideIcon} from 'lucide-react'
+import {Shirt, BrainCircuit, ScanFace, CodeXml, Database, Smartphone, Wrench, Server, Network, Languages, UserCheck, Workflow, Cloud, TestTube2, Braces, GitPullRequest, ChartScatter, ScanLine, Boxes, Waypoints, type LucideIcon} from 'lucide-react'
 import {
  siHtml5,siCss,siPython,siJavascript,siNextdotjs,siTypescript,siModelcontextprotocol,siNvidia,
  siGooglegemini,siOpenjdk,siDart,siReact,siTailwindcss,siVite,siFramer,siFlutter,
  siFastapi,siFlask,siSpringboot,siDotnet,siNodedotjs,siExpress,siSqlalchemy,siSpring,
- siPostgresql,siMysql,siFirebase,siJsonwebtokens,siGit,siGithub,siDocker,siJenkins,
+ siMongodb,siPostgresql,siMysql,siFirebase,siJsonwebtokens,siGit,siGithub,siDocker,siJenkins,
  siPytest,siOpencv,siScikitlearn,type SimpleIcon
 } from 'simple-icons'
 import {skills,profile,journey} from './content'
 
 const marks:Record<string,[SimpleIcon|LucideIcon|string,string]> = {
+ MongoDB:[siMongodb,'#65dc91'],MediaPipe:[ScanFace,'#72d2ef'],'Virtual try-on':[Shirt,'#de9aff'],
  'LLM APIs':[BrainCircuit,'#72e0bc'],'Model Context Protocol (MCP)':[siModelcontextprotocol,'white'],
  'Tool calling':[Workflow,'#9c93ff'],'DeepSeek via NVIDIA API':[siNvidia,'#85cf0b'],
  'Google Gemini':[siGooglegemini,'#6aa3ff'],'Multilingual assistants':[Languages,'#ffad4e'],
@@ -41,11 +42,11 @@ function SkillMark({name}:{name:string}){
 }
 const descriptions=[
  'I connect language models to tools and ask for confirmation before an assistant changes stored data.',
- 'I use OpenCV to prepare images and scikit-learn to experiment with facial expression classification.',
+ 'I use MediaPipe for in-browser measurement estimates in LUMA and OpenCV for image processing.',
  'I use TypeScript for browser interfaces, Python for AI experiments and Dart for mobile apps.',
  'I build responsive web interfaces with React and Next.js, and mobile screens with Flutter.',
  'I connect app screens to services that handle bookings, inventory and conversations.',
- 'I use relational databases for structured records and Firebase for sign-in and cloud storage.',
+ 'I use MongoDB for LUMA’s catalog, SQL for relational data and Firebase for sign-in.',
  'I use Git for collaboration, Docker for reproducible environments and pytest for automated checks.'
 ]
 export function SkillLanes(){

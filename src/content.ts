@@ -30,12 +30,12 @@ export const credentials=[
  ['Web Design for Beginners','University of Moratuwa','Jun 2023']
 ]
 export const skills=[
- ['AI & agents','LLM APIs,Model Context Protocol (MCP),Tool calling,DeepSeek via NVIDIA API,Google Gemini,Multilingual assistants,Human approval workflows'],
- ['Machine learning & computer vision','Python,OpenCV,scikit-learn,Support vector machines (SVM),Histogram of oriented gradients (HOG)','Facial expression classification experiment','Face-emotion-detection'],
+ ['AI & agents','Virtual try-on,LLM APIs,Model Context Protocol (MCP),Tool calling,DeepSeek via NVIDIA API,Google Gemini,Multilingual assistants,Human approval workflows'],
+ ['Machine learning & computer vision','Python,OpenCV,MediaPipe,scikit-learn,Support vector machines (SVM),Histogram of oriented gradients (HOG)','Facial expression classification experiment','Face-emotion-detection'],
  ['Languages & web','HTML5,CSS3,JavaScript,TypeScript,Python,Java,C#,SQL,Dart'],
  ['Frontend & mobile','React,Next.js,Tailwind CSS,Vite,Framer Motion,Flutter'],
  ['Backend & APIs','FastAPI,Flask,Spring Boot,ASP.NET Core Web API,Node.js,Express.js,REST APIs,SQLAlchemy,Spring Data JPA'],
- ['Data & authentication','PostgreSQL,MySQL,Firebase Authentication,Cloud Firestore,JWT,Alembic'],
+ ['Data & authentication','PostgreSQL,MySQL,MongoDB,Firebase Authentication,Cloud Firestore,JWT,Alembic'],
  ['Developer tools & testing','Git,GitHub,Docker,Docker Compose,Jenkins,CI/CD,pytest,API testing','Docker and Jenkins pipeline','GitHub-Docker-and-Jenkins-CI-CD-Pipeline']
 ]
 export const journey=[
@@ -74,7 +74,14 @@ export const projects:Project[]=[
  {id:'amana',name:'Amana',subtitle:'Motor claims · Academic team prototype',repo:'Amana',
  bullets:['Our university group built a prototype for looking up synthetic motor policies and registering claims.','Staff can filter a work queue by stage and inspect each claim’s incident details.'],tags:'React,TypeScript,Express.js,In-memory data'},
  {id:'ai-doc',name:'AI-DOC',subtitle:'AI chat assistant',repo:'ai-doc-assistant',
- bullets:['The Next.js chat interface shows Gemini’s answer as it arrives from the FastAPI backend.','Returning users can reopen a conversation with its chat history restored from SQLite.'],tags:'Next.js,TypeScript,FastAPI,Gemini,SQLite,SQLAlchemy'}
+ bullets:['The Next.js chat interface shows Gemini’s answer as it arrives from the FastAPI backend.','Returning users can reopen a conversation with its chat history restored from SQLite.'],tags:'Next.js,TypeScript,FastAPI,Gemini,SQLite,SQLAlchemy'},
+ {id:'luma',name:'LUMA',subtitle:'Sri Lankan fashion store · AI virtual try-on',repo:'textile-store',
+ bullets:['I built a 49-item storefront with virtual try-on for 46 clothing styles.','Shoppers can compare dress sizes using their measurements, preferred fit and the stretch of the fabric.'],
+ tags:'Next.js,React,MongoDB,MediaPipe,FASHN',
+ study:{problem:'A shopper likes a dress but has two questions. How would it look on me? Which size should I choose? A generated image can help with the first question, but it cannot measure how a garment fits.',
+ decision:'I kept the photo preview separate from the sizing calculation. The store compares bust, waist and hip measurements against each dress chart, adjusts for stretch and ranks sizes by the shopper’s preferred fit. It shows the closest match even when sold out, but only lets shoppers select an available size that meets the fit checks.',
+ limit:'This is a demo store. Sample size charts and fit thresholds need validation with real garments. Virtual try-on is a visual estimate and depends on model availability. Checkout does not take real payments.',
+ steps:['Choose a dress','Preview the style','Compare sizes','Check stock'],example:'LUMA compares dress sizes'}},
 ]
 export const requests=[
  ['English','en','Find a chocolate cake under Rs. 5,000 for delivery to Kandy.'],

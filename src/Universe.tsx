@@ -6,7 +6,7 @@ import './universe.css'
 
 const expertise=[
  ['Software engineering','I turn a workflow into testable components and APIs.',CodeXml],
- ['Artificial intelligence','I use Gemini to interpret questions and expense entries in Flow.',BrainCircuit],
+ ['Artificial intelligence','I use FASHN for virtual try-on in LUMA and Gemini to interpret expense entries in Flow.',BrainCircuit],
  ['AI agents','Zara AI calls tools to check products and delivery options.',Workflow],
  ['Web development','I build responsive interfaces with React, Next.js and TypeScript.',PanelsTopLeft],
  ['Database management','I model stock, orders and relationships in MySQL.',Database],
@@ -45,10 +45,31 @@ const flows=[
  ['Patient sign-in','Booking','Queue token'],
  ['Produce listing','Inventory','Stock dashboard'],
  ['Policy lookup','Claim','Review queue'],
- ['Question','FastAPI · Gemini','Chat history']
+ ['Question','FastAPI · Gemini','Chat history'],
+ ['Choose a dress','Compare fit','Check stock']
 ]
 export function Preview({index}:{index:number}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='luma')return <svg className="luma-cover" viewBox="0 0 600 400" role="img" aria-label="LUMA fashion store concept with a pleated purple dress">
+ <defs>
+  <linearGradient id="silk"><stop stopColor="#39114f"/><stop offset=".28" stopColor="#965bb6"/><stop offset=".49" stopColor="#40165f"/><stop offset=".78" stopColor="#a880ca"/><stop offset="1" stopColor="#361445"/></linearGradient>
+  <linearGradient id="pearl" x2="1" y2="1"><stop stopColor="#fff9ec"/><stop offset="1" stopColor="#d4bfdc"/></linearGradient>
+  <path id="gown" d="M410 61L429 54Q444 111 459 54L478 61Q471 91 487 112L474 151Q512 202 556 321Q459 370 332 321Q369 219 414 151L401 112Q417 91 410 61Z"/>
+  <clipPath id="hem"><use href="#gown"/></clipPath>
+ </defs>
+ <rect width="600" height="400" fill="url(#pearl)"/>
+ <path d="M312 400V162A132 132 0 0 1 576 162V400" fill="#fdf7f3" opacity=".62"/>
+ <g fill="#311632" textAnchor="middle">
+  <text x="158" y="116" fontSize="12" letterSpacing="3">SRI LANKA</text>
+  <text x="158" y="196" fontFamily="Georgia,serif" fontSize="83" letterSpacing="3">LUMA</text>
+  <text x="158" y="232" fontSize="17">Virtual fitting room</text>
+  {['#52276a','#bd8c99','#d3b794','#25343c'].map((color,i)=><circle key={color} cx={113+i*30} cy="272" r="10" fill={color}/>)}
+ </g>
+ <use href="#gown" fill="url(#silk)"/>
+ <g clipPath="url(#hem)">
+ {Array.from({length:17},(_,i)=><path key={i} d={'M'+(412+i*4)+' 148 Q'+(402+i*5)+' 216 '+(318+i*16)+' 366 l12 0Z'} fill={i%2?'#240638':'#f6d7ff'} opacity=".24"/>)}
+ <path d="M405 148H482" stroke="#ddbc86" strokeWidth="5"/>
+ </g></svg>
  return <div className={'device d'+index} aria-label={p.name+' interface concept'}>
  <div><small>● ● ●　 {p.name}</small><strong>{flow[0]}</strong>
  {[0,6,3,5].includes(index)?<div className="sample">
