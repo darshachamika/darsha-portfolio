@@ -122,3 +122,12 @@ header .brand{color:#fff;font:700 1.32rem/1.2 var(--title);letter-spacing:-.045e
 .tool-glass{display:grid}
 .tool-glass article{grid-area:1 / 1;min-width:0}
 .tool-glass article[aria-hidden=true]{visibility:hidden;animation:none;pointer-events:none}
+
+.luma-cover{display:block;width:100%;height:auto}
+.case .luma-cover{max-width:540px;margin:24px auto;border-radius:22px}
+.projects #luma{grid-column:1/-1}
+@media(min-width:701px){
+ .projects #luma .project{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;background:linear-gradient(110deg,#1d0e29,#07050b)}
+ .projects #luma .luma-cover{height:100%;background:#ede1e7}
+ .projects #ai-doc:last-child{grid-column:1/-1}
+}
