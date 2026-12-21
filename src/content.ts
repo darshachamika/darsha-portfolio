@@ -82,6 +82,13 @@ export const projects:Project[]=[
  decision:'I deployed LUMA to Microsoft Azure App Service. FASHN combines the shopper’s photo with a product image to preview the outfit. I calculate size recommendations separately. The store compares bust, waist and hip measurements against each dress chart, adjusts for stretch and ranks sizes by the shopper’s preferred fit. It shows the closest match even when sold out, but only lets shoppers select an available size that meets the fit checks.',
  limit:'This is a demo store. Sample size charts and fit thresholds need validation with real garments. Virtual try-on is a visual estimate and depends on model availability. Checkout does not take real payments.',
  steps:['Choose a dress','Preview the style','Compare sizes','Check stock'],example:'LUMA compares dress sizes'}},
+ {id:'autodoc-ai',name:'AutoDoc AI',subtitle:'Vehicle inspection · Team project',repo:'SahanRathnaweera/AutoDoc-AI-',
+ bullets:['Our team trained a YOLOv8n model to locate damage such as dents and cracks in vehicle photos. Drivers can review each highlighted area before exporting a PDF report.','For engine sound detection, we built a separate classifier that analyzes a 10–15 second recording.'],
+ tags:'Flutter,FastAPI,YOLOv8,ONNX,Python,scikit-learn',
+ study:{problem:'A dent can be easy to spot in a photo and hard to locate in a written report. How could we let someone trace each finding back to the exact part of the car?',
+ decision:'We numbered each detection and paired it with a box on the original photo, a damage label and a confidence score. For engine audio, we extracted sound features and trained a support vector machine (SVM). Keeping the two models independent lets drivers review photo results even when audio analysis is unavailable.',
+ limit:'In our sample inspection, four photos produced five possible findings. The report marked engine audio and valuation as unavailable because those models were missing from that installation. The findings need human review.',
+ steps:['Photograph the car','Record the engine (optional)','Review marked damage','Export a PDF'],example:'Vehicle inspection'}},
 ]
 export const requests=[
  ['English','en','Find a chocolate cake under Rs. 5,000 for delivery to Kandy.'],
