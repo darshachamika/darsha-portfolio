@@ -156,7 +156,8 @@ function Skills(){
  <Heading title="My Tech Stack" sub="Choose an area to see the tools I use and where I put them to work."/>
  <SkillLanes/><Approach/></div></section>
 }
-const featured = projects.map((item,i)=>({item,i})).sort((a,b)=>Number(b.item.id==='luma')-Number(a.item.id==='luma'))
+const priority=(id:string)=>id==="luma"?2:id==="autodoc-ai"?1:0
+const featured = projects.map((item,i)=>({item,i})).sort((a,b)=>priority(b.item.id)-priority(a.item.id))
 function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
  <Heading title="Featured Projects" sub="Software engineering and AI projects. Explore the interface concepts and case studies."/>
@@ -167,7 +168,7 @@ function Projects(){
  {item.live&&<a className="study-link" href={item.live} {...outside}>Visit live store ↗</a>}
  {item.study&&<a href={work(item.id)} className="study-link">Read case study</a>}
  {i===0&&<a href={work(item.id,true)} className="study-link demo-link">Try the example</a>}
- <a href={p.github+'/'+item.repo} {...outside}><Github/>{item.backend?'Frontend':'View GitHub Repository'}</a>
+ <a href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo} {...outside}><Github/>{item.backend?'Frontend':'View GitHub Repository'}</a>
  {item.backend&&<a href={p.github+'/'+item.backend} {...outside}><Github/>Backend</a>}
  </div></div></ProjectStage>)}</div>
  <div className="center"><a className="btn" href={p.github} {...outside}><Github/>Explore more on GitHub</a></div></div></section>
@@ -218,8 +219,8 @@ function Study({index}:{index:number}){
  const item=projects[index],study=item.study!
  return <main className="case wrap" id="case"><a className="example" href={home+'#'+item.id}>Back to {item.name}</a>
  <h1>{item.name}</h1><p className="org">{item.subtitle}</p>
- {item.id==="luma"&&<><Preview index={index}/><Chips tags={item.tags}/></>}
- <div className="actions flex gap-3 flex-wrap">{item.live&&<a className="btn primary" href={item.live} {...outside}>Visit live store ↗</a>}{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={p.github+'/'+item.repo}><Github/>View code</a></div>
+ {(item.id==="luma"||item.id==="autodoc-ai")&&<><Preview index={index}/><Chips tags={item.tags}/></>}
+ <div className="actions flex gap-3 flex-wrap">{item.live&&<a className="btn primary" href={item.live} {...outside}>Visit live store ↗</a>}{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a></div>
  <h2>The problem</h2><p>{study.problem}</p><h2>What I built</h2><p>{item.bullets.join(' ')}</p>
  <ol className="process">{study.steps.map(step=><li key={step}>{step}</li>)}</ol>
  <h2>Engineering decision</h2><p>{study.decision}</p><h2>Limits</h2><p>{study.limit}</p>

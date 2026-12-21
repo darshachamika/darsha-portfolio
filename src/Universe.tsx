@@ -1,3 +1,4 @@
+import {basePath} from './basePath'
 import {Moonrise} from './Moonrise'
 import {useEffect,useRef,useState} from 'react'
 import {BrainCircuit,Workflow,PanelsTopLeft,Database,Users,CodeXml,Search,Blocks,PenTool,Terminal,ScanEye,Copy} from 'lucide-react'
@@ -46,10 +47,14 @@ const flows=[
  ['Produce listing','Inventory','Stock dashboard'],
  ['Policy lookup','Claim','Review queue'],
  ['Question','FastAPI · Gemini','Chat history'],
- ['Choose a dress','Compare fit','Check stock']
+ ['Choose a dress','Compare fit','Check stock'],
+ ['Vehicle photos','YOLOv8n','Inspection report']
 ]
 export function Preview({index}:{index:number}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='autodoc-ai')return <div style={{display:'flex',justifyContent:'center',alignItems:'center',gap:'3%',padding:'5%',background:'radial-gradient(ellipse at top,#214663,#130e26)',borderRadius:18,maxWidth:740,margin:'auto'}}>
+ {[10,8,9].map((n,i)=><a key={n} href={basePath+'/assets/autodoc-'+n+'.svg'} target="_blank" rel="noopener noreferrer" style={{width:i?'32%':'24%'}}><img loading="lazy" style={{width:'100%',display:'block',borderRadius:10}} width={i?572:430} height={1280} src={basePath+'/assets/autodoc-'+n+'.svg'} alt={['Start a guided eight-photo inspection or check engine sound','Damage overlay with a numbered detection','Review a second dent detection'][i]}/></a>)}
+ </div>
  if(p.id==='luma')return <svg className="luma-cover" viewBox="0 0 600 400" role="img" aria-label="LUMA fashion store concept with a pleated purple dress">
  <defs>
   <linearGradient id="silk"><stop stopColor="#39114f"/><stop offset=".28" stopColor="#965bb6"/><stop offset=".49" stopColor="#40165f"/><stop offset=".78" stopColor="#a880ca"/><stop offset="1" stopColor="#361445"/></linearGradient>
