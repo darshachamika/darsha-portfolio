@@ -189,9 +189,15 @@ function Journey(){
  </article></div></div></section>
 }
 function Credentials(){
- return <section id="credentials" className="block-section"><div className="wrap"><Heading title="Credentials"/>
- <div className="pairs">{credentials.map(([title,org,date])=><article key={title} className="card pad"><div className="meta"><Award/>{date}</div><h3>{title}</h3><p>{org}</p></article>)}</div>
- <div className="center"><a href={p.linkedin} {...outside} className="btn"><Linkedin/>View credentials on LinkedIn</a></div>
+ return <section id="credentials" className="block-section"><div className="wrap"><Heading title="Licenses & Certifications"/>
+ <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+ {credentials.map(([title,org,date,url,id])=><article key={title} className="card pad flex flex-col">
+ <div className="meta"><Award/>Issued {date}</div><h3>{title}</h3><p>{org}</p>
+ {id&&<small>Credential ID {id}</small>}
+ {url&&<a href={url} {...outside} className="mt-auto pt-4 font-semibold text-purple-300 hover:underline" aria-label={'View credential for '+title}>View credential ↗</a>}
+ </article>)}
+ </div>
+ <div className="center"><a href={p.linkedin+'details/certifications/'} {...outside} className="btn"><Linkedin/>View credentials on LinkedIn</a></div>
  </div></section>
 }
 function Contact(){

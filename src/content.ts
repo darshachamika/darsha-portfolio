@@ -23,11 +23,17 @@ export const leadership=[
  ['Volunteer, NSBM Open Day 2026','IEEE Student Branch, NSBM','May 2026','I volunteered at the IEEE booth during NSBM Green University’s Open Day.','Volunteering,Teamwork'],
  ['Programme Team Member, IEEE DAY NSBM 2026','IEEE Student Branch, NSBM','2026','I designed an interactive game for IEEE DAY NSBM 2026 to give participants a fun way to get involved in the programme.','Game design,Event programming,Teamwork']
 ]
+const googleBadge='https://www.skills.google/public_profiles/d7e4ccca-93da-442f-ad0e-1628375c11b5/badges/'
 export const credentials=[
  ['Fundamentals of Agents','Hugging Face','Jun 2026'],
- ['SkillShare DevForge — Modern Full Stack Development Workshop','IEEE Student Branch of NSBM Green University','Jun 2026'],
- ['AI/ML Engineer – Stage 1','SLIIT Faculty of Computing','Jan 2026'],
- ['Web Design for Beginners','University of Moratuwa','Jun 2023']
+ ['SkillShare DevForge: Modern Full Stack Development Workshop','IEEE Student Branch of NSBM Green University','Jun 2026'],
+ ['Introduction to AI Agents','Google','Apr 2026',googleBadge+'23567179'],
+ ['Gen AI: Beyond the Chatbot','Google','Apr 2026',googleBadge+'23567144'],
+ ['AI/ML Engineer - Stage 1','SLIIT Faculty of Computing','Jan 2026','https://code.sliit.org/certificates/yiu9enb4m8','yiu9enb4m8'],
+ ['Introduction to Large Language Models','Google','Jan 2024',googleBadge+'7185021'],
+ ['Generative AI Fundamentals','Google','Jan 2024',googleBadge+'7290170'],
+ ['Responsible AI: Applying AI Principles with Google Cloud','Google','Jan 2024',googleBadge+'7293052'],
+ ['Web Design for Beginners','University of Moratuwa','Jun 2023','','MsS0M34OHz']
 ]
 export const skills=[
  ['AI & agents','Virtual try-on,LLM APIs,Model Context Protocol (MCP),Tool calling,DeepSeek via NVIDIA API,Google Gemini,Multilingual assistants,Human approval workflows'],
