@@ -7,18 +7,18 @@ import './universe.css'
 
 const expertise=[
  ['Software engineering','I turn a workflow into testable components and APIs.',CodeXml],
- ['Artificial intelligence','I use FASHN for virtual try-on in LUMA and Gemini to interpret expense entries in Flow.',BrainCircuit],
- ['AI agents','Zara AI calls tools to check products and delivery options.',Workflow],
+ ['AI & machine learning','I use Python and scikit-learn to train classifiers and inspect the examples they get wrong.',BrainCircuit],
+ ['AI agents','I connect language models to APIs and ask for confirmation before an agent changes a record.',Workflow],
  ['Web development','I build responsive interfaces with React, Next.js and TypeScript.',PanelsTopLeft],
  ['Database management','I model stock, orders and relationships in MySQL.',Database],
  ['Leadership','I coordinate student research and plan IEEE events at NSBM.',Users]
 ] as const
 const steps=[
- ['Understand','Start with the person using the app. In Flow, someone logging lunch wants to get back to their day quickly.',Search],
- ['Plan','Separate questions about spending from requests to change a record. Only one needs permission to write.',Blocks],
- ['Design','Show the amount and category together so the user can spot mistakes before saving.',PenTool],
- ['Develop','Connect the Flutter interface to Ripple so Gemini can suggest an entry for review.',Terminal],
- ['Refine','Try ambiguous messages, missing amounts and corrections. Check that the user always has the final say.',ScanEye]
+ ['Define the problem','I start with the decision someone needs to make. I write down what a good result looks like and which mistakes would matter most.',Search],
+ ['Choose a baseline','I test a simple approach first. If I add a model, I compare its results, speed and cost against that starting point.',Blocks],
+ ['Design for uncertainty','I sketch the normal path and the failure cases. When a prediction is uncertain, I give people a way to review or correct it.',PenTool],
+ ['Build in small steps','I connect the interface, API and data layer for one task at a time. I validate inputs and test each change before expanding the feature.',Terminal],
+ ['Test and refine','I check unfamiliar inputs, inspect incorrect predictions and turn recurring failures into test cases. Then I compare the results with the baseline.',ScanEye]
 ] as const
 
 export function Approach(){
@@ -34,7 +34,7 @@ export function Approach(){
  return <><div className="capabilities" ref={rows}>{expertise.map(([name,text,Icon],i)=>
  <button key={name} data-row={i} aria-expanded={active===i} onPointerEnter={e=>{if(e.pointerType==="mouse")set(i)}} onClick={e=>set(e.detail===0&&active===i?-1:i)}>
  <small>0{i+1}</small><div><strong>{name}</strong>{active===i&&<p>{text}</p>}</div><Icon aria-hidden="true"/></button>)}</div>
- <div className="section-head"><h2>How I Build</h2><p>One small decision in Flow, from idea to implementation.</p></div>
+ <div className="section-head"><h2>How I Build</h2><p>How I decide when to use machine learning and how I test the result.</p></div>
  <div className="stack">{steps.map(([name,text,Icon],i)=><article key={name} style={{top:80+i*14}}>
  <Icon/><h3>{name}</h3><p>{text}</p><b aria-hidden="true">0{i+1}</b><i style={{width:(i+1)*20+'%'}}/></article>)}</div></>
 }
