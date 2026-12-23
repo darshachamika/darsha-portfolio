@@ -46,7 +46,7 @@ function Header({study}:{study:boolean}){
  <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=><a key={name} aria-current={(!study&&active===links[i])||(study&&i===3)?'location':undefined} href={home+'#'+links[i]}>{name}</a>)}</nav>
  </header>
 }
-const rolePhrases = ['a software developer', 'an AI agent developer', 'the IEEE Research Committee Lead at NSBM']
+const rolePhrases = p.roles
 function Role(){
  const [label,setLabel]=useState(rolePhrases[0])
  const paused=useReducedMotion()
@@ -64,17 +64,16 @@ function Role(){
  setLabel(rolePhrases[0]); timer=window.setTimeout(tick,3100)
  return()=>clearTimeout(timer)
  },[paused])
- return <div className={'role '+(paused?'paused':'')}><span className="sr-only">I’m {rolePhrases.slice(0,2).join(', ')} and {rolePhrases[2]}.</span><span aria-hidden="true">I’m {label}</span></div>
+ return <div className={'role '+(paused?'paused':'')}><span className="sr-only">I lead the IEEE Computer Society Research Committee at NSBM and aspire to work in software engineering, AI engineering and computer science.</span><span aria-hidden="true">I’m {label}</span></div>
 }
-function Hero({hasCV}:{hasCV:boolean}){
+function Hero(){
  const [failed,setFailed]=useState(false)
  const still=useReducedMotion()
  return <section id="hero" className={still?'hero-still':''}><HeroWaves paused={still}/><div className="wrap hero-layout">
   <div className="hero-text"><div className="label"><i/>{p.label}</div>
   <h1>Hi, I’m <em>Darsha<br/>Chamika<br/>Sudusinghe</em></h1>
-  <Role/><p>I’m a third-year MIS student at NSBM. I build AI tools that help people try on clothes online, shop in their own language and track spending. I’m looking for a software engineering or AI internship.</p>
-  <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV && p.cvs.map(c=><a className="btn primary" key={c.label} href={c.href} download="Darsha_Chamika_Public_CV.pdf"><Download/>{c.label}</a>)}
-  <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
+  <Role/><p>{p.intro}</p>
+  <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>  <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
@@ -85,7 +84,6 @@ function Hero({hasCV}:{hasCV:boolean}){
     </clipPath></defs>
    </svg>
    {failed?<b>DCS</b>:<img src={p.portrait} width="1023" height="1537" fetchPriority="high" alt={p.name} onError={()=>setFailed(true)}/>}
-   <div className="studio-note"><i/>Open to internships <small>Sri Lanka · SE & AI</small></div>
   </div>
  </div></section>
 }
@@ -97,13 +95,13 @@ function About({hasCV}:{hasCV:boolean}){
  return <section id="about" aria-label="About me" className="block-section paper">
  <div className="wrap">
  <div className="eyebrow">NSBM Green University · Management Information Systems</div>
- <h2>When should an AI assistant <em>ask first?</em></h2>
+ <h2>What I’m <em>curious about</em></h2>
  <div className="story">
- <p>“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. One needs an answer. The other changes a record. Building Flow taught me how much that distinction matters. In LUMA, I faced a similar choice. A photo can show how a dress might look, but I use measurements to recommend a size.</p>
- <p>I’m Darsha, a third-year MIS student in Sri Lanka. I chose MIS because I wanted to understand how people make decisions at work. Now I build software that gives them the information to decide and leaves the final call in their hands.</p>
- <p>At NSBM, I lead the IEEE Computer Society’s Research Committee. Away from the keyboard, I enjoy bringing students together for workshops and experimenting with Arduino robotics.</p>
+ <p>I’m interested in what happens when a model meets data it hasn’t seen before. Can it still spot a dent in poor lighting? Can it understand a shopper who switches between Sinhala and English?</p>
+ <p>Studying Management Information Systems has taught me to ask how people will use a prediction. That shapes what I test, how I explain uncertainty and when I give someone a chance to correct the result.</p>
+ <p>As Research Committee Lead for the IEEE Computer Society at NSBM, I help students explore research questions together. I also enjoy teaching myself new tools through hands-on experiments with Arduino robotics.</p>
  </div>
- <div className="story-links">{hasCV&&<a className="btn primary" href={p.cvs[0].href} download><Download/>Download CV</a>}<a href="#luma">Explore LUMA ↘</a><a href="#flow">Explore Flow ↘</a></div>
+ <div className="story-links">{hasCV&&<a className="btn primary" href={p.cvs[0].href} download><Download/>Download CV</a>}<a href="#projects">Explore my projects ↘</a></div>
  </div></section>
 }
 type EventPhoto = [string, string]
@@ -246,7 +244,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About hasCV={hasCV}/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
+ return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero/><About hasCV={hasCV}/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
  <footer><Horizon/><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
  {up&&<a className="top" aria-label="Back to top" href={index>=0?work(projects[index].id):'#hero'}><ArrowUp/></a>}</>
 }
