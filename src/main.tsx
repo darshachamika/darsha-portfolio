@@ -154,7 +154,7 @@ function Skills(){
  <Heading title="My Tech Stack" sub="Choose an area to see the tools I use and where I put them to work."/>
  <SkillLanes/><Approach/></div></section>
 }
-const priority=(id:string)=>id==="luma"?2:id==="autodoc-ai"?1:0
+const priority=(id:string)=>id==="opsflow-ai"?3:id==="luma"?2:id==="autodoc-ai"?1:0
 const featured = projects.map((item,i)=>({item,i})).sort((a,b)=>priority(b.item.id)-priority(a.item.id))
 function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
@@ -163,7 +163,8 @@ function Projects(){
  {item.id==='flow'?<img src={flowCover} width="1000" height="480" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Flow app concept preview with its wave logo, sample spending summary and Ripple assistant"/>:<Preview index={i}/>}<div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
  <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
- {item.live&&<a className="study-link" href={item.live} {...outside}>Visit live store ↗</a>}
+ {item.live&&<a className="study-link" href={item.live} {...outside}>{item.id==='opsflow-ai'?'Open OpsFlow AI ↗':'Visit live store ↗'}</a>}
+ {item.id==='opsflow-ai'&&item.live&&<a className="study-link demo-link" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}
  {item.study&&<a href={work(item.id)} className="study-link">Read case study</a>}
  {i===0&&<a href={work(item.id,true)} className="study-link demo-link">Try the example</a>}
  <a href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo} {...outside}><Github/>{item.backend?'Frontend':'View GitHub Repository'}</a>
@@ -223,8 +224,8 @@ function Study({index}:{index:number}){
  const item=projects[index],study=item.study!
  return <main className="case wrap" id="case"><a className="example" href={home+'#'+item.id}>Back to {item.name}</a>
  <h1>{item.name}</h1><p className="org">{item.subtitle}</p>
- {(item.id==="luma"||item.id==="autodoc-ai")&&<><Preview index={index} gallery/><Chips tags={item.tags}/></>}
- <div className="actions flex gap-3 flex-wrap">{item.live&&<a className="btn primary" href={item.live} {...outside}>Visit live store ↗</a>}{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a></div>
+ {(item.id==="opsflow-ai"||item.id==="luma"||item.id==="autodoc-ai")&&<><Preview index={index} gallery/><Chips tags={item.tags}/></>}
+ <div className="actions flex gap-3 flex-wrap">{item.live&&<a className="btn primary" href={item.live} {...outside}>{item.id==='opsflow-ai'?'Open OpsFlow AI ↗':'Visit live store ↗'}</a>}{item.id==='opsflow-ai'&&item.live&&<a className="btn" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a></div>
  <h2>The problem</h2><p>{study.problem}</p><h2>What I built</h2><p>{item.bullets.join(' ')}</p>
  <ol className="process">{study.steps.map(step=><li key={step}>{step}</li>)}</ol>
  <h2>Engineering decision</h2><p>{study.decision}</p><h2>Limits</h2><p>{study.limit}</p>

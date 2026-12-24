@@ -41,7 +41,7 @@ export function Approach(){
 
 const flows=[
  ['Shopping request','MCP tools','Delivery check'],
- ['Stock shortfall','Compare options','Approval'],
+ ['Check shortage','Review request','Receive stock'],
  ['Lunch expense','Ripple','Confirm entry'],
  ['Patient sign-in','Booking','Queue token'],
  ['Produce listing','Inventory','Stock dashboard'],
@@ -52,6 +52,7 @@ const flows=[
 ]
 export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='opsflow-ai')return <img className="luma-cover" src={basePath+'/assets/opsflow-cover.svg'} alt="OpsFlow AI inventory and purchasing cover with a purple forklift and warehouse shelves" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='autodoc-ai'&&!gallery)return <svg className="luma-cover" viewBox="0 0 600 400" role="img" aria-label="AutoDoc AI vehicle inspection diagram showing a purple sports car, a damage marker and an engine waveform">
  <defs>
  <linearGradient id="adPearl" x2="1" y2="1"><stop stopColor="#fff9ec"/><stop offset="1" stopColor="#d4bfdc"/></linearGradient>
