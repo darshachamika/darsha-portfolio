@@ -55,8 +55,8 @@ export const journey=[
 ]
 type Project={id:string,name:string,subtitle:string,date?:string,repo:string,live?:string,backend?:string,bullets:string[],tags:string,study?:{problem:string,decision:string,limit:string,steps:string[],example:string}}
 export const projects:Project[]=[
- {id:'zara-ai',name:'Zara AI',subtitle:'Multilingual shopping assistant',date:'May – Jul 2026',repo:'Zara_Ai',
- bullets:['I built a shopping assistant for the Kapruka Agent Challenge that understands English, Sinhala and Singlish.','It calls MCP tools to find products, check delivery, generate guest checkout links and track orders.'],
+ {id:'zara-ai',name:'Zara AI',subtitle:'Multilingual shopping assistant',date:'May – Jul 2026',repo:'Zara_Ai',live:'https://zaraai-eta.vercel.app/',
+ bullets:['I built a shopping assistant for the Kapruka Agent Challenge that understands English, Sinhala and Singlish.','I added a guided gift finder, side-by-side product comparisons and a review step before guest checkout. Zara uses Kapruka MCP tools to check delivery and track orders.'],
  tags:'Next.js,TypeScript,Python,Flask,DeepSeek,MCP',
  study:{problem:'A shopper wants a cake under Rs. 5,000 delivered to Kandy. A product search answers the price question. Delivery needs a separate check.',
  decision:'I connected a Next.js chat interface to a Flask service. Related tool calls share one MCP session, so Zara can look up products and check a delivery city without setting up a new session for each call.',
