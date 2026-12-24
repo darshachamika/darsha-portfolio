@@ -1,7 +1,6 @@
 'use client'
 import {Effects,Horizon,Approach,Preview,Inside} from './Universe'
 import { basePath } from './basePath'
-const flowCover=basePath+'/assets/flow-cover.webp'
 const xtremeCoding=basePath+'/assets/ieeextreme-coding.webp'
 const xtremePoster=basePath+'/assets/ieeextreme-poster.webp'
 const technoGroup=basePath+'/assets/technovac-group.jpg'
@@ -160,7 +159,7 @@ function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
  <Heading title="Featured Projects" sub="Software engineering and AI projects. Explore the interface concepts and case studies."/>
  <div className="projects">{featured.map(({item,i})=><ProjectStage key={item.id} id={item.id}>
- {item.id==='flow'?<img src={flowCover} width="1000" height="480" loading="lazy" style={{display:'block',width:'100%',height:'auto'}} alt="Flow app concept preview with its wave logo, sample spending summary and Ripple assistant"/>:<Preview index={i}/>}<div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
+ <Preview index={i}/><div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
  <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
  {item.live&&<a className="study-link" href={item.live} {...outside}>{item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':'Visit live store ↗'}</a>}
@@ -224,7 +223,7 @@ function Study({index}:{index:number}){
  const item=projects[index],study=item.study!
  return <main className="case wrap" id="case"><a className="example" href={home+'#'+item.id}>Back to {item.name}</a>
  <h1>{item.name}</h1><p className="org">{item.subtitle}</p>
- {(item.id==="zara-ai"||item.id==="opsflow-ai"||item.id==="luma"||item.id==="autodoc-ai")&&<><Preview index={index} gallery/><Chips tags={item.tags}/></>}
+ {(item.id==="flow"||item.id==="supply"||item.id==="zara-ai"||item.id==="opsflow-ai"||item.id==="luma"||item.id==="autodoc-ai")&&<><Preview index={index} gallery/><Chips tags={item.tags}/></>}
  <div className="actions flex gap-3 flex-wrap">{item.live&&<a className="btn primary" href={item.live} {...outside}>{item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':'Visit live store ↗'}</a>}{item.id==='opsflow-ai'&&item.live&&<a className="btn" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a></div>
  <h2>The problem</h2><p>{study.problem}</p><h2>What I built</h2><p>{item.bullets.join(' ')}</p>
  <ol className="process">{study.steps.map(step=><li key={step}>{step}</li>)}</ol>
