@@ -52,6 +52,7 @@ const flows=[
 ]
 export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='flow'||p.id==='supply')return <img className="luma-cover" src={basePath+'/assets/'+p.id+'-cover.svg'} alt={p.id==='flow'?'Flow expense tracker concept with a phone, wallet and coins':'National Food Supply Chain delivery truck carrying fresh vegetables'} width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='zara-ai')return <img className="luma-cover" src={basePath+'/assets/zara-cover.svg'} alt="Zara AI shopping assistant with a gold shopping cart, headphones and a wrapped gift" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='opsflow-ai')return <img className="luma-cover" src={basePath+'/assets/opsflow-cover.svg'} alt="OpsFlow AI inventory and purchasing cover with a purple forklift and warehouse shelves" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='autodoc-ai'&&!gallery)return <svg className="luma-cover" viewBox="0 0 600 400" role="img" aria-label="AutoDoc AI vehicle inspection diagram showing a purple sports car, a damage marker and an engine waveform">
