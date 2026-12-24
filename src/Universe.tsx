@@ -52,7 +52,7 @@ const flows=[
 ]
 export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
- if(p.id==='zara-ai')return <img className="luma-cover" src={basePath+'/assets/zara-cover.svg'} alt="Zara AI shopping assistant with a blue orb, headphones and gift box" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
+ if(p.id==='zara-ai')return <img className="luma-cover" src={basePath+'/assets/zara-cover.svg'} alt="Zara AI shopping assistant with a gold shopping cart, headphones and a wrapped gift" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='opsflow-ai')return <img className="luma-cover" src={basePath+'/assets/opsflow-cover.svg'} alt="OpsFlow AI inventory and purchasing cover with a purple forklift and warehouse shelves" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='autodoc-ai'&&!gallery)return <svg className="luma-cover" viewBox="0 0 600 400" role="img" aria-label="AutoDoc AI vehicle inspection diagram showing a purple sports car, a damage marker and an engine waveform">
  <defs>
