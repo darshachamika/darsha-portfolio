@@ -40,9 +40,9 @@ export const skills=[
  ['Machine learning & computer vision','Python,OpenCV,MediaPipe,scikit-learn,Support vector machines (SVM),Histogram of oriented gradients (HOG)','Facial expression classification experiment','Face-emotion-detection'],
  ['Languages & web','HTML5,CSS3,JavaScript,TypeScript,Python,Java,C#,SQL,Dart'],
  ['Frontend & mobile','React,Next.js,Tailwind CSS,Vite,Framer Motion,Flutter'],
- ['Backend & APIs','FastAPI,Flask,Spring Boot,ASP.NET Core Web API,Node.js,Express.js,REST APIs,SQLAlchemy,Spring Data JPA'],
- ['Data & authentication','PostgreSQL,MySQL,MongoDB,Firebase Authentication,Cloud Firestore,JWT,Alembic'],
- ['Cloud, tools & testing','Microsoft Azure,Git,GitHub,Docker,Docker Compose,Jenkins,CI/CD,pytest,API testing','Docker and Jenkins pipeline','GitHub-Docker-and-Jenkins-CI-CD-Pipeline']
+ ['Backend & APIs','FastAPI,Flask,Spring Boot,ASP.NET Core Web API,SignalR,Entity Framework Core,Node.js,Express.js,REST APIs,SQLAlchemy,Spring Data JPA'],
+ ['Data & authentication','PostgreSQL,Neon,MySQL,MongoDB,Firebase Authentication,Cloud Firestore,JWT,Alembic'],
+ ['Cloud, tools & testing','Microsoft Azure,Vercel,Render,Git,GitHub,Docker,Docker Compose,Jenkins,CI/CD,pytest,API testing','Docker and Jenkins pipeline','GitHub-Docker-and-Jenkins-CI-CD-Pipeline']
 ]
 export const journey=[
  ['Jun 2023','Web design foundations','I took Web Design for Beginners at the University of Moratuwa.'],
@@ -74,9 +74,14 @@ export const projects:Project[]=[
  study:{problem:'“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. Only one request should change the records.',
  decision:'Dart calculates the spending summary. Ripple explains the figures or prepares a proposed change. The record is only saved after the user reviews it and confirms the edit.',
  limit:'Flow records spending and budgets. It does not move money.',steps:['Ask Ripple','Propose edit','Confirm','Save record'],example:'Flow asks before saving'}},
- {id:'suwadora',name:'SuwaDora',subtitle:'Outpatient booking and queues',repo:'mediflow',
- bullets:['I built patient sign-in and outpatient token booking with Next.js and ASP.NET Core.','Staff can retry a queue action without applying the same change twice.'],tags:'C#,ASP.NET Core,Next.js,TypeScript,PostgreSQL,Firebase Authentication'},
- {id:'supply',name:'National Food Supply Chain',subtitle:'Agricultural marketplace in Sri Lanka',date:'Dec 2025 – Jan 2026',repo:'National-Food-Supply-Chain',backend:'lksupply-backend',
+ {id:'suwadora',name:'SuwaDora',subtitle:'Outpatient portal · Live OPD queue',repo:'mediflow',live:'https://mediflow-frontend-gamma.vercel.app',
+ bullets:['I built a patient portal for booking OPD tokens, checking in with a QR code and tracking a visit in real time.','Patients can review visit summaries, published lab results and follow-up appointments. The public board shows queue counts, token numbers and rooms.'],
+ tags:'Next.js,TypeScript,C#,ASP.NET Core,SignalR,PostgreSQL,Firebase Authentication',
+ study:{problem:'A patient has booked a token, but the waiting room board is empty. How can they tell whether they have checked in or missed their call?',
+ decision:'I separated bookings from the checked-in queue. SignalR sends room calls to the display, and the board refreshes its counts every 15 seconds. A second lab staff member verifies each result before a doctor can publish it to the patient.',
+ limit:'SuwaDora is an independent project inspired by the National Hospital of Sri Lanka in Colombo. It uses fictional records and does not book hospital appointments.',
+ steps:['Book a token','Check in at reception','Watch for the room call','Review published results'],example:'From booking to follow-up'}},
+  {id:'supply',name:'National Food Supply Chain',subtitle:'Agricultural marketplace in Sri Lanka',date:'Dec 2025 – Jan 2026',repo:'National-Food-Supply-Chain',backend:'lksupply-backend',
  bullets:['I developed React views for produce listings, stock levels and supply-chain dashboards.','I built backend features with Spring Boot and MySQL for this agricultural marketplace project.'],tags:'React,Java,Spring Boot,MySQL,JWT'},
  {id:'amana',name:'Amana',subtitle:'Motor claims · Academic team prototype',repo:'Amana',
  bullets:['Our university group built a prototype for looking up synthetic motor policies and registering claims.','Staff can filter a work queue by stage and inspect each claim’s incident details.'],tags:'React,TypeScript,Express.js,In-memory data'},
