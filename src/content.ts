@@ -85,8 +85,6 @@ export const projects:Project[]=[
  bullets:['I developed React views for produce listings, stock levels and supply-chain dashboards.','I built backend features with Spring Boot and MySQL for this agricultural marketplace project.'],tags:'React,Java,Spring Boot,MySQL,JWT'},
  {id:'amana',name:'Amana',date:'Ongoing',subtitle:'Motor claims · Academic team prototype',repo:'Amana',
  bullets:['Our university team is building a system for looking up fictional motor insurance policies and registering claims.','Staff can filter a work queue by stage and inspect each claim’s incident details.'],tags:'React,TypeScript,Express.js,In-memory data'},
- {id:'ai-doc',name:'AI-DOC',subtitle:'AI chat assistant',repo:'ai-doc-assistant',
- bullets:['The Next.js chat interface shows Gemini’s answer as it arrives from the FastAPI backend.','Returning users can reopen a conversation with its chat history restored from SQLite.'],tags:'Next.js,TypeScript,FastAPI,Gemini,SQLite,SQLAlchemy'},
  {id:'luma',name:'LUMA',subtitle:'Sri Lankan fashion store · AI virtual try-on',repo:'textile-store',live:'https://lumastore.tech/',
  bullets:['I integrated the FASHN virtual try-on model so shoppers can preview 46 styles on their own photo and see how the fabric drapes, where the hem falls and how a print looks.','Shoppers can compare dress sizes using their measurements, preferred fit and the stretch of the fabric.'],
  tags:'Next.js,React,MongoDB,MediaPipe,FASHN,Microsoft Azure',
