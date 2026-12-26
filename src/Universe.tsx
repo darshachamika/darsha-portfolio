@@ -43,7 +43,7 @@ const flows=[
  ['Shopping request','MCP tools','Delivery check'],
  ['Check shortage','Review request','Receive stock'],
  ['Lunch expense','Ripple','Confirm entry'],
- ['Patient sign-in','Booking','Queue token'],
+ ['Book token','QR check-in','Room call','Follow-up'],
  ['Produce listing','Inventory','Stock dashboard'],
  ['Policy lookup','Claim','Review queue'],
  ['Question','FastAPI · Gemini','Chat history'],
@@ -52,6 +52,7 @@ const flows=[
 ]
 export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='suwadora')return <img className="luma-cover" src={basePath+'/assets/suwadora-cover.svg'} alt="SuwaDora live OPD queue with an illustrated Colombo hospital, ticket A018 and stethoscope" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='flow'||p.id==='supply')return <img className="luma-cover" src={basePath+'/assets/'+p.id+'-cover.svg'} alt={p.id==='flow'?'Flow expense tracker concept with a phone, wallet and coins':'National Food Supply Chain delivery truck carrying fresh vegetables'} width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='zara-ai')return <img className="luma-cover" src={basePath+'/assets/zara-cover.svg'} alt="Zara AI shopping assistant with a gold shopping cart, headphones and a wrapped gift" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='opsflow-ai')return <img className="luma-cover" src={basePath+'/assets/opsflow-cover.svg'} alt="OpsFlow AI inventory and purchasing cover with a purple forklift and warehouse shelves" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
