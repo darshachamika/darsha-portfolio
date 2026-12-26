@@ -52,6 +52,7 @@ const flows=[
 ]
 export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
+ if(p.id==='amana')return <img className="luma-cover" src={basePath+'/assets/amana-cover.svg'} alt="Amana motor claims illustration with an emerald car, insurance shield and claims form" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='suwadora')return <img className="luma-cover" src={basePath+'/assets/suwadora-cover.svg'} alt="SuwaDora live OPD queue with an illustrated Colombo hospital, ticket A018 and stethoscope" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='flow'||p.id==='supply')return <img className="luma-cover" src={basePath+'/assets/'+p.id+'-cover.svg'} alt={p.id==='flow'?'Flow expense tracker concept with a phone, wallet and coins':'National Food Supply Chain delivery truck carrying fresh vegetables'} width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='zara-ai')return <img className="luma-cover" src={basePath+'/assets/zara-cover.svg'} alt="Zara AI shopping assistant with a gold shopping cart, headphones and a wrapped gift" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
