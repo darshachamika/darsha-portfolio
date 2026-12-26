@@ -46,13 +46,12 @@ const flows=[
  ['Book token','QR check-in','Room call','Follow-up'],
  ['Produce listing','Inventory','Stock dashboard'],
  ['Policy lookup','Claim','Review queue'],
- ['Question','FastAPI · Gemini','Chat history'],
  ['Choose a dress','Compare fit','Check stock'],
  ['Vehicle photos','YOLOv8n','Inspection report']
 ]
 export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  const p=projects[index], flow=flows[index]
- if(p.id==='amana')return <img className="luma-cover" src={basePath+'/assets/amana-cover.svg'} alt="Amana motor claims illustration with an emerald car, insurance shield and claims form" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
+ if(p.id==='amana')return <img className="luma-cover" src={basePath+'/assets/amana-cover.svg'} alt="Amana motor claims illustration with a purple car, insurance shield and claims form" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='suwadora')return <img className="luma-cover" src={basePath+'/assets/suwadora-cover.svg'} alt="SuwaDora live OPD queue with an illustrated Colombo hospital, ticket A018 and stethoscope" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='flow'||p.id==='supply')return <img className="luma-cover" src={basePath+'/assets/'+p.id+'-cover.svg'} alt={p.id==='flow'?'Flow expense tracker concept with a phone, wallet and coins':'National Food Supply Chain delivery truck carrying fresh vegetables'} width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
  if(p.id==='zara-ai')return <img className="luma-cover" src={basePath+'/assets/zara-cover.svg'} alt="Zara AI shopping assistant with a gold shopping cart, headphones and a wrapped gift" width="1200" height="800" loading={gallery?'eager':'lazy'} style={{display:'block',width:'100%',height:'auto'}}/>
@@ -113,9 +112,9 @@ export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  </g></svg>
  return <div className={'device d'+index} aria-label={p.name+' interface concept'}>
  <div><small>● ● ●　 {p.name}</small><strong>{flow[0]}</strong>
- {[0,6,3,5].includes(index)?<div className="sample">
- <span>{['Birthday cake · Kandy','','','Next appointment','','Motor claim 024','Summarize this chat'][index]}</span>
- <span>{['Checking delivery…','','','Queue token · 08','','Ready for review','Reading history…'][index]}</span>
+ {[0,3,5].includes(index)?<div className="sample">
+ <span>{['Birthday cake · Kandy','','','Next appointment','','Motor claim 024'][index]}</span>
+ <span>{['Checking delivery…','','','Queue token · 08','','Ready for review'][index]}</span>
  </div>:<div className="chart">{[28,45,34,72,58,90,70,99].map((height,i)=><i key={i} style={{height:height+'%',animationDelay:i*.1+'s'}}/>)}</div>}
  <span>{flow[1]}　 →　 {flow[2]}</span></div>
  <aside><small>●</small><b>{flow[2]}</b><i/><i/><i/></aside></div>
