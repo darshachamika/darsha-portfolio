@@ -159,7 +159,7 @@ function Projects(){
  return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
  <Heading title="Featured Projects" sub="Software engineering and AI projects. Explore the interface concepts and case studies."/>
  <div className="projects">{featured.map(({item,i})=><ProjectStage key={item.id} id={item.id}>
- <Preview index={i}/><div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date&&<small>{item.date}</small>}
+ <Preview index={i}/><div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date==='Ongoing'?<small style={{display:'inline-flex',alignItems:'center',gap:6,marginTop:8,padding:'3px 10px',color:'#98f4cc',background:'#10372d',border:'1px solid #326855',borderRadius:20}}><span aria-hidden="true">●</span>{item.date}</small>:item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
  <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
  {item.live&&<a className="study-link" href={item.live} {...outside}>{item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':item.id==='suwadora'?'Open SuwaDora ↗':'Visit live store ↗'}</a>}
