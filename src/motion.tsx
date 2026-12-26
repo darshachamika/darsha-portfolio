@@ -11,6 +11,7 @@ import {
 import {skills,profile,journey} from './content'
 
 const marks:Record<string,[SimpleIcon|LucideIcon|string,string]> = {
+ SignalR:[Network,'#ba9aff'],'Entity Framework Core':[Database,'#b592ff'],Neon:[Database,'#5bf5b5'],Vercel:[Cloud,'white'],Render:[Server,'#a4a1ff'],
  MongoDB:[siMongodb,'#65dc91'],MediaPipe:[ScanFace,'#72d2ef'],'Virtual try-on':[Shirt,'#de9aff'],
  'LLM APIs':[BrainCircuit,'#72e0bc'],'Model Context Protocol (MCP)':[siModelcontextprotocol,'white'],
  'Tool calling':[Workflow,'#9c93ff'],'DeepSeek via NVIDIA API':[siNvidia,'#85cf0b'],
@@ -46,8 +47,8 @@ const descriptions=[
  'I use TypeScript for browser interfaces, Python for AI experiments and Dart for mobile apps.',
  'I build responsive web interfaces with React and Next.js, and mobile screens with Flutter.',
  'I connect app screens to services that handle bookings, inventory and conversations.',
- 'I use MongoDB for LUMA’s catalog, SQL for relational data and Firebase for sign-in.',
- 'I deploy LUMA to Microsoft Azure App Service through GitHub Actions and use Docker and pytest for development and testing.'
+ 'SuwaDora stores bookings in Neon PostgreSQL via Entity Framework Core and uses Firebase Authentication for sign-in.',
+ 'I deploy SuwaDora’s Next.js portal on Vercel and its ASP.NET Core API on Render. LUMA runs on Microsoft Azure App Service.'
 ]
 export function SkillLanes(){
  const [active,set]=useState(0)
