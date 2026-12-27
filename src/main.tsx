@@ -65,14 +65,14 @@ function Role(){
  },[paused])
  return <div className={'role '+(paused?'paused':'')}><span className="sr-only">I lead the IEEE Computer Society Research Committee at NSBM and aspire to work in software engineering, AI engineering and computer science.</span><span aria-hidden="true">I’m {label}</span></div>
 }
-function Hero(){
+function Hero({hasCV}:{hasCV:boolean}){
  const [failed,setFailed]=useState(false)
  const still=useReducedMotion()
  return <section id="hero" className={still?'hero-still':''}><HeroWaves paused={still}/><div className="wrap hero-layout">
   <div className="hero-text"><div className="label"><i/>{p.label}</div>
   <h1>Hi, I’m <em>Darsha<br/>Chamika<br/>Sudusinghe</em></h1>
   <Role/><p>{p.intro}</p>
-  <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>  <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
+  <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV&&<a className="btn primary" style={{background:'linear-gradient(115deg,#6517bc,#8825cf)',color:'#fff',boxShadow:'0 0 22px #9b30ff59'}} href={p.cvs[0].href} download><Download/>Download CV</a>}  <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
@@ -90,7 +90,7 @@ function Heading({title,sub}:{title:string,sub?:string}){
  return <div className="section-head"><h2>{title}</h2>{sub&&<p>{sub}</p>}</div>
 }
 function Chips({tags}:{tags:string}){return <div className="chips">{tags.split(',').map(t=><span key={t}>{t}</span>)}</div>}
-function About({hasCV}:{hasCV:boolean}){
+function About(){
  return <section id="about" aria-label="About me" className="block-section paper">
  <div className="wrap">
  <div className="eyebrow">NSBM Green University · Management Information Systems</div>
@@ -100,7 +100,7 @@ function About({hasCV}:{hasCV:boolean}){
  <p>Studying Management Information Systems has taught me to ask how people will use a prediction. That shapes what I test, how I explain uncertainty and when I give someone a chance to correct the result.</p>
  <p>As Research Committee Lead for the IEEE Computer Society at NSBM, I help students explore research questions together. I also enjoy teaching myself new tools through hands-on experiments with Arduino robotics.</p>
  </div>
- <div className="story-links">{hasCV&&<a className="btn primary" href={p.cvs[0].href} download><Download/>Download CV</a>}<a href="#projects">Explore my projects ↘</a></div>
+ <div className="story-links"><a href="#projects">Explore my projects ↘</a></div>
  </div></section>
 }
 type EventPhoto = [string, string]
@@ -244,7 +244,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero/><About hasCV={hasCV}/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
+ return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
  <footer><Horizon/><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
  {up&&<a className="top" aria-label="Back to top" href={index>=0?work(projects[index].id):'#hero'}><ArrowUp/></a>}</>
 }
