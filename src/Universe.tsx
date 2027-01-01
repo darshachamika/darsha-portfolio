@@ -1,8 +1,8 @@
 import {basePath} from './basePath'
 import {Moonrise} from './Moonrise'
 import {useEffect,useRef,useState} from 'react'
-import {BrainCircuit,Workflow,PanelsTopLeft,Database,Users,CodeXml,Search,Blocks,PenTool,Terminal,ScanEye,Copy} from 'lucide-react'
-import {projects} from './content'
+import {BrainCircuit,Workflow,PanelsTopLeft,Database,Users,CodeXml,Search,Blocks,PenTool,Terminal,ScanEye,Copy,CheckCircle2,ShieldCheck} from 'lucide-react'
+import {projects,profile} from './content'
 import './universe.css'
 
 const expertise=[
@@ -119,6 +119,203 @@ export function Preview({index,gallery=false}:{index:number,gallery?:boolean}){
  <span>{flow[1]}　 →　 {flow[2]}</span></div>
  <aside><small>●</small><b>{flow[2]}</b><i/><i/><i/></aside></div>
 }
+
+const showcaseTabs:Record<string,string[]>={
+ 'zara-ai':['Live Chat UI','Product Comparison','MCP Tool Trace','Cover Art'],
+ 'opsflow-ai':['Replenishment UI','Transaction Guard','Cover Art'],
+ 'flow':['Ripple Approval UI','Read vs. Write Guard','Cover Art'],
+ 'suwadora':['OPD Queue & Portal','Lab & Queue Safeguards','Cover Art'],
+ 'luma':['Virtual Fitting & Sizing','Fit Scoring Logic','Cover Art'],
+ 'autodoc-ai':['Inspection Screens','Detection Pipeline','Cover Diagram']
+}
+
+export function CaseShowcase({index}:{index:number}){
+ const item=projects[index]
+ const tabs=showcaseTabs[item.id]??['Interface Preview','Cover Art']
+ const [tab,setTab]=useState(0)
+ useEffect(()=>{setTab(0)},[item.id])
+ const isCover=tab===tabs.length-1
+
+ return <section className="case-window" aria-label={item.name+' interactive interface preview'}>
+  <div className="window-bar">
+   <div className="window-dots" aria-hidden="true"><i/><i/><i/></div>
+   <div className="window-tabs" role="tablist" aria-label={item.name+' preview tabs'}>
+    {tabs.map((label,i)=><button key={label} type="button" role="tab" aria-selected={tab===i} className={tab===i?'active':''} onClick={()=>setTab(i)}>
+     {i===0&&<span className="live-dot" aria-hidden="true"/>}{label}
+    </button>)}
+   </div>
+  </div>
+  <div className="window-stage" role="tabpanel">
+   {isCover ? (
+    <div className="cover-frame"><Preview index={index} gallery={item.id!=='autodoc-ai'}/></div>
+   ) : item.id==='zara-ai' && tab===0 ? (
+    <div className="ui-split">
+     <div className="ui-pane">
+      <div className="chat-user">Kandy walata deliver karanna puluwan Rs. 5,000 ta adu chocolate cake ekak hoyala denna.</div>
+      <div className="chat-agent">
+       <small>Zara AI · Singlish detected</small>
+       <p>I found 2 chocolate cakes under Rs. 5,000 with verified delivery to Kandy. Which one would you like to review?</p>
+       <span className="trace-pill"><CheckCircle2 size={14}/>MCP · catalog + delivery-kandy verified in 1 session</span>
+      </div>
+     </div>
+     <div className="ui-pane">
+      <div className="pane-badge"><CheckCircle2 size={14}/>Kandy Delivery Verified via MCP</div>
+      <div className="mini-grid">
+       <div className="mini-card">
+        <div className="mini-thumb cake-a" aria-hidden="true">🍫</div>
+        <strong>Cocoa Fudge Cake</strong>
+        <span>Rs. 4,200 · Delivery Rs. 350</span>
+        <small>In stock · Total Rs. 4,550</small>
+       </div>
+       <div className="mini-card">
+        <div className="mini-thumb cake-b" aria-hidden="true">🎂</div>
+        <strong>Classic Double Choc</strong>
+        <span>Rs. 4,600 · Delivery Rs. 350</span>
+        <small>In stock · Total Rs. 4,950</small>
+       </div>
+      </div>
+      <div className="approval-bar"><span>Confirm selection before guest checkout</span><b>Review Order →</b></div>
+     </div>
+    </div>
+   ) : item.id==='zara-ai' && tab===1 ? (
+    <div className="ui-table-wrap">
+     <table className="ui-table">
+      <thead><tr><th>Candidate Item</th><th>Base Price</th><th>Kandy Delivery</th><th>Budget Check (&lt; Rs. 5,000)</th></tr></thead>
+      <tbody>
+       <tr><td><strong>Cocoa Fudge Cake</strong></td><td>Rs. 4,200</td><td>Available (+Rs. 350)</td><td className="ok">✓ Fits budget (Rs. 4,550)</td></tr>
+       <tr><td><strong>Classic Double Choc</strong></td><td>Rs. 4,600</td><td>Available (+Rs. 350)</td><td className="ok">✓ Fits budget (Rs. 4,950)</td></tr>
+       <tr><td>Truffle Tier Cake</td><td>Rs. 5,300</td><td>Skipped</td><td className="warn">✕ Filtered out (exceeds budget)</td></tr>
+      </tbody>
+     </table>
+    </div>
+   ) : item.id==='zara-ai' && tab===2 ? (
+    <div className="ui-trace">
+     <div className="trace-head"><span>MCP Session · kapruka_shared_ctx</span><span className="ok">Connected (reused across calls)</span></div>
+     <code>1. products.search(&#123; category: &quot;cakes&quot;, query: &quot;chocolate&quot;, max_lkr: 5000 &#125;) → 2 matches</code>
+     <code>2. delivery.check_city(&#123; city: &quot;Kandy&quot;, skus: [&quot;CK-104&quot;, &quot;CK-219&quot;] &#125;) → deliverable: true, fee_lkr: 350</code>
+     <code>3. checkout.stage_guest_review(&#123; auto_place_order: false, require_confirmation: true &#125;)</code>
+    </div>
+   ) : item.id==='opsflow-ai' && tab===0 ? (
+    <div className="ui-split">
+     <div className="ui-pane">
+      <small className="pane-eyebrow">Warehouse Replenishment · LKR</small>
+      <h4>Business Laptops (14&quot; Pro)</h4>
+      <div className="stat-strip">
+       <div><b>3</b><span>On hand</span></div>
+       <div><b>8</b><span>Target min</span></div>
+       <div><b>2</b><span>Already ordered</span></div>
+      </div>
+      <div className="trace-pill"><CheckCircle2 size={14}/>Suggested reorder: 3 units (deducts 2 incoming)</div>
+     </div>
+     <div className="ui-pane">
+      <div className="pane-badge"><ShieldCheck size={14}/>Two-Person Purchase Review</div>
+      <div className="mini-stack">
+       <div className="mini-row"><span>Request #PR-208 · 3 units</span><b>Rs. 585,000</b></div>
+       <div className="mini-row"><span>Forecast basis</span><small>Exponential smoothing (weekly)</small></div>
+       <div className="mini-row"><span>Receipt lock</span><small className="ok">Row version v4 · Idempotent</small></div>
+      </div>
+      <div className="approval-bar"><span>Manager approval required before receipt</span><b>Record Delivery →</b></div>
+     </div>
+    </div>
+   ) : item.id==='opsflow-ai' ? (
+    <div className="ui-trace">
+     <div className="trace-head"><span>PostgreSQL Receipt Transaction</span><span className="ok">Optimistic Version Check</span></div>
+     <code>1. net_shortage = max(0, min_level(8) - on_hand(3) - open_requests(2)) → 3 units</code>
+     <code>2. BEGIN; INSERT INTO goods_receipts (request_id, qty_received) VALUES (208, 3);</code>
+     <code>3. UPDATE products SET stock = stock + 3, version = version + 1 WHERE id = 14 AND version = 4; COMMIT;</code>
+    </div>
+   ) : item.id==='flow' && tab===0 ? (
+    <div className="ui-split">
+     <div className="ui-pane">
+      <div className="chat-user">Add lunch Rs. 1,450 to my food expenses.</div>
+      <div className="chat-agent">
+       <small>Ripple Assistant · Gemini + Dart</small>
+       <p>I prepared a new Food expense entry. Please review and confirm before saving to Cloud Firestore.</p>
+       <span className="trace-pill"><ShieldCheck size={14}/>Read/write intent separated · Staging write</span>
+      </div>
+     </div>
+     <div className="ui-pane">
+      <div className="pane-badge"><CheckCircle2 size={14}/>Proposed Firestore Record</div>
+      <div className="mini-stack">
+       <div className="mini-row"><span>Category · Food &amp; Dining</span><b>+ Rs. 1,450</b></div>
+       <div className="mini-row"><span>Monthly food budget left (Dart)</span><small>Rs. 18,550</small></div>
+       <div className="mini-row"><span>Database status</span><small>Awaiting user confirmation</small></div>
+      </div>
+      <div className="approval-bar"><span>Unconfirmed edits never touch Firestore</span><b>Confirm &amp; Save →</b></div>
+     </div>
+    </div>
+   ) : item.id==='flow' ? (
+    <div className="ui-trace">
+     <div className="trace-head"><span>Intent Separation · Read vs. Write</span><span className="ok">Deterministic Summary Math</span></div>
+     <code>Query: &quot;How much did I spend on lunch?&quot; → Dart local aggregate → Read-only explanation (0 writes)</code>
+     <code>Action: &quot;Add lunch to my expenses&quot; → Gemini drafts ProposedEntry → UI Confirmation Gate → Firestore</code>
+    </div>
+   ) : item.id==='suwadora' && tab===0 ? (
+    <div className="ui-split">
+     <div className="ui-pane">
+      <small className="pane-eyebrow">Patient Outpatient Portal</small>
+      <h4>Token A-018 · General OPD</h4>
+      <div className="mini-stack">
+       <div className="mini-row"><span>Reception QR check-in</span><small className="ok">✓ Checked in · Active queue</small></div>
+       <div className="mini-row"><span>Lab panel · Full Blood Count</span><small className="ok">✓ 2-staff verified · Published</small></div>
+      </div>
+     </div>
+     <div className="ui-pane">
+      <div className="pane-badge"><CheckCircle2 size={14}/>Waiting Room SignalR Display · 15s Sync</div>
+      <div className="stat-strip">
+       <div><b>A-016</b><span>Now calling</span></div>
+       <div><b>Room 03</b><span>Consultation</span></div>
+       <div><b>07</b><span>Checked-in</span></div>
+      </div>
+      <div className="approval-bar"><span>Unchecked bookings stay off the live board</span><b>Live OPD Queue</b></div>
+     </div>
+    </div>
+   ) : item.id==='suwadora' ? (
+    <div className="ui-trace">
+     <div className="trace-head"><span>Queue &amp; Clinical Result Safeguards</span><span className="ok">ASP.NET Core + SignalR</span></div>
+     <code>1. Booking created → status: BOOKED (hidden from waiting-room display until reception QR scan)</code>
+     <code>2. Reception QR scan → status: CHECKED_IN → SignalR broadcasts room call + 15s board count refresh</code>
+     <code>3. Lab result entered by Staff A → verified by Staff B → unlocked for Doctor to publish to patient</code>
+    </div>
+   ) : item.id==='luma' && tab===0 ? (
+    <div className="ui-split">
+     <div className="ui-pane">
+      <small className="pane-eyebrow">Azure App Service · FASHN Try-On</small>
+      <h4>Pleated Silk Midi · 1 of 46 Styles</h4>
+      <p className="pane-copy">Combines the shopper’s uploaded photo with product imagery to preview fabric drape, print placement and hem length.</p>
+      <span className="trace-pill"><CheckCircle2 size={14}/>Visual drape preview decoupled from size math</span>
+     </div>
+     <div className="ui-pane">
+      <div className="pane-badge"><CheckCircle2 size={14}/>Measurement &amp; Stretch Size Matcher</div>
+      <div className="mini-stack">
+       <div className="mini-row"><span>Size M · Regular fit (medium stretch)</span><small className="ok">✓ Closest match · In stock</small></div>
+       <div className="mini-row"><span>Size S · Bust/waist below ease threshold</span><small>Tight fit</small></div>
+       <div className="mini-row"><span>Size L · Relaxed drape</span><small>Available</small></div>
+      </div>
+      <div className="approval-bar"><span>Sold-out sizes remain visible for fit reference only</span><b>Select Size M →</b></div>
+     </div>
+    </div>
+   ) : item.id==='luma' ? (
+    <div className="ui-trace">
+     <div className="trace-head"><span>Two-Engine Architecture · Visual vs. Fit</span><span className="ok">Deterministic Garment Charts</span></div>
+     <code>1. Visual Question (&quot;How does it look?&quot;) → FASHN virtual try-on synthesizes outfit preview on shopper photo</code>
+     <code>2. Fit Question (&quot;Which size fits?&quot;) → Compares bust, waist &amp; hip + fabric stretch + preferred ease</code>
+     <code>3. Stock Guard → Ranks closest match even if sold out, but restricts checkout selection to available stock</code>
+    </div>
+   ) : item.id==='autodoc-ai' && tab===0 ? (
+    <div className="cover-frame"><Preview index={index} gallery/></div>
+   ) : (
+    <div className="ui-trace">
+     <div className="trace-head"><span>Decoupled Inspection Models</span><span className="ok">YOLOv8n (ONNX) + Audio SVM</span></div>
+     <code>1. Exterior Photos (4 views) → YOLOv8n detects dents/cracks → numbered boxes [#1..#5] + confidence scores</code>
+     <code>2. Engine Recording (10–15s, optional) → spectral feature extraction → scikit-learn SVM classifier</code>
+     <code>3. PDF Report Builder → links numbered photo overlays to table rows; degrades gracefully if audio model is absent</code>
+    </div>
+   )}
+  </div>
+ </section>
+}
+
 export function Inside({index}:{index:number}){
  const p=projects[index]
  return <details className="inside"><summary>How it works</summary>
@@ -127,7 +324,7 @@ export function Inside({index}:{index:number}){
 }
 
 export function Effects({home}:{home:boolean}){
- const [intro,show]=useState<'initial'|'replay'|null>(home?'initial':null)
+ const [intro,show]=useState<'initial'|'replay'|null>(null)
  const bar=useRef<HTMLDivElement>(null), cursor=useRef<HTMLDivElement>(null), timer=useRef(0)
  useEffect(()=>{
   const motion=matchMedia('(prefers-reduced-motion:no-preference)')
@@ -137,11 +334,11 @@ export function Effects({home}:{home:boolean}){
    if(!home || !motion.matches || scrollY)return
    document.querySelector('#hero .hero-text')?.animate(
     [{transform:'translateY(12px)'},{transform:'translateY(0)'}],
-    {duration:650,easing:'ease-out'}
+    {duration:550,easing:'ease-out'}
    )
    document.querySelector('#hero .portrait-halo')?.animate(
-    [{transform:'scale(.96)'},{transform:'scale(1)'}],
-    {duration:850,easing:'ease-out'}
+    [{transform:'scale(.97)'},{transform:'scale(1)'}],
+    {duration:700,easing:'ease-out'}
    )
   }
   function play(){
@@ -150,9 +347,15 @@ export function Effects({home}:{home:boolean}){
    clearTimeout(timer.current)
    timer.current=window.setTimeout(finish,4300)
   }
-  // The initial overlay ships in the HTML so it starts before hydration.
-  if(home && motion.matches)timer.current=window.setTimeout(finish,4300)
-  else show(null)
+  let alreadySeen=false
+  try{alreadySeen=sessionStorage.getItem('dc-intro-seen')==='1'}catch{}
+  if(home && motion.matches && !window.location.hash && !alreadySeen){
+   try{sessionStorage.setItem('dc-intro-seen','1')}catch{}
+   show('initial')
+   timer.current=window.setTimeout(finish,1450)
+  }else{
+   show(null)
+  }
   function scroll(){
    if(bar.current)bar.current.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))+')'
   }
@@ -180,11 +383,11 @@ export function Effects({home}:{home:boolean}){
   return ()=>{clearTimeout(timer.current);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);window.removeEventListener('pointermove',move);document.documentElement.removeEventListener('pointerleave',reset);window.removeEventListener('dc-replay',play)}
  },[home])
  return <><div ref={bar} className="reading"/><div ref={cursor} className="aura"/>
- {intro&&<div key={intro} className="opening">
+ {intro&&<div key={intro} className={'opening'+(intro==='initial'?' opening-fast':'')}>
  <button type="button" className="skip-opening" onClick={()=>{window.clearTimeout(timer.current);show(null)}}>Skip intro</button>
- <Moonrise intro/>
- {[['33%','3%','.15s'],['99%','7%','.74s'],['46%','0%','1.42s'],['81%','12%','2.03s'],['21%','21%','2.58s']].map(([left,top,delay])=>
-  <i key={left} className="falling-star" style={{left,top,animationDelay:delay}}/>)}
+ <Moonrise intro fast={intro==='initial'}/>
+ {[['33%','3%','.08s'],['99%','7%','.32s'],['46%','0%','.58s'],['81%','12%','.84s'],['21%','21%','1.05s']].map(([left,top,delay])=>
+  <i key={left} className="falling-star" style={{left,top,animationDelay:intro==='initial'?delay:parseFloat(delay)*2.3+'s'}}/>)}
  <div className="signature" aria-hidden="true">
  <svg viewBox="0 0 400 190" fill="none">
  {[0,1,2].map(i=><g key={i} transform={'rotate('+(i*19-19)+' 200 95)'}>
@@ -199,8 +402,7 @@ export function Effects({home}:{home:boolean}){
 
 export function Horizon(){
  const [time,tick]=useState(''),[copied,set]=useState('')
- const email='darshachamika99@gmail.com'
- const contact=email
+ const email=profile.email
  useEffect(()=>{
   const clock=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'})
   const update=()=>tick(clock.format(new Date()))
@@ -209,7 +411,7 @@ export function Horizon(){
   return ()=>clearInterval(id)
  },[])
  async function copy(){
-  try{await navigator.clipboard.writeText(contact);set('Copied')}catch{set(contact)}
+  try{await navigator.clipboard.writeText(email);set('Copied');window.setTimeout(()=>set(''),2400)}catch{set(email)}
  }
  return <><div className="clock">Sri Lanka　{time}<a href={"mailto:"+email}>{email}</a><button onClick={copy}><Copy size={15}/><span aria-live="polite">{copied||'Copy email'}</span></button>
  <button className="seal" aria-label="Replay the DC animation" onClick={()=>window.dispatchEvent(new Event('dc-replay'))}>DC</button></div>

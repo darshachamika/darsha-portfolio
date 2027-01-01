@@ -1,5 +1,6 @@
 'use client'
-import {Effects,Horizon,Approach,Preview,Inside} from './Universe'
+import Link from 'next/link'
+import {Effects,Horizon,Approach,Preview,Inside,CaseShowcase} from './Universe'
 import { basePath } from './basePath'
 const xtremeCoding=basePath+'/assets/ieeextreme-coding.webp'
 const xtremePoster=basePath+'/assets/ieeextreme-poster.webp'
@@ -13,15 +14,14 @@ import { ResearchPosters } from './ResearchPosters'
 import { HeroWaves } from './HeroWaves'
 import { useState, useEffect, useRef } from 'react'
 
-import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, RotateCcw } from 'lucide-react'
+import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, RotateCcw, Mail, Check, Copy, ArrowUpRight } from 'lucide-react'
 import './profile.css'
 import {profile as p,nav,leadership,credentials,projects,requests} from './content'
 import {SkillLanes, Timeline, Ambient, ProjectStage} from './motion'
 
 
 const outside={target:'_blank',rel:'noopener noreferrer'}
-const home=basePath+'/'
-const work=(id:string,demo=false)=>home+'work/'+id+'/'+(demo?'#demo':'')
+const workPath=(id:string,demo=false)=>'/work/'+id+'/'+(demo?'#demo':'')
 function useReducedMotion(){
  const [reduce,setReduce]=useState(false)
  useEffect(()=>{const media=matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setReduce(media.matches);update();media.addEventListener('change',update);return()=>media.removeEventListener('change',update)},[])
@@ -40,9 +40,9 @@ function Header({study}:{study:boolean}){
   return()=>{resize.disconnect();window.removeEventListener('scroll',scroll);document.removeEventListener('keydown',key);document.removeEventListener('pointerdown',close);document.removeEventListener('focusin',close)}
  },[open,study])
  return <header ref={header} onClick={e=>{if((e.target as HTMLElement).closest('a'))setOpen(false)}}>
- <a className="brand" href={home+'#hero'}>Darsha<span style={{color:"#c17aff",textShadow:"0 0 7px #ac38ff99, 0 0 16px #9825ff66"}}>.dev</span></a>
+ {study?<Link className="brand" href="/#hero">Darsha<span style={{color:"#c17aff",textShadow:"0 0 7px #ac38ff99, 0 0 16px #9825ff66"}}>.dev</span></Link>:<a className="brand" href="#hero">Darsha<span style={{color:"#c17aff",textShadow:"0 0 7px #ac38ff99, 0 0 16px #9825ff66"}}>.dev</span></a>}
  <button ref={toggle} className="toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
- <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=><a key={name} aria-current={(!study&&active===links[i])||(study&&i===3)?'location':undefined} href={home+'#'+links[i]}>{name}</a>)}</nav>
+ <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=>study?<Link key={name} aria-current={i===3?'location':undefined} href={'/#'+links[i]}>{name}</Link>:<a key={name} aria-current={active===links[i]?'location':undefined} href={'#'+links[i]}>{name}</a>)}</nav>
  </header>
 }
 const rolePhrases = p.roles
@@ -65,14 +65,45 @@ function Role(){
  },[paused])
  return <div className={'role '+(paused?'paused':'')}><span className="sr-only">I lead the IEEE Computer Society Research Committee at NSBM and aspire to work in software engineering, AI engineering and computer science.</span><span aria-hidden="true">I’m {label}</span></div>
 }
+
+function HeroCopyEmail({email}:{email:string}){
+ const [copied,setCopied]=useState(false)
+ const timer=useRef(0)
+ useEffect(()=>()=>window.clearTimeout(timer.current),[])
+ async function copy(){
+  try{await navigator.clipboard.writeText(email)}catch{}
+  setCopied(true)
+  window.clearTimeout(timer.current)
+  timer.current=window.setTimeout(()=>setCopied(false),2600)
+ }
+ return <span className="hero-copy-wrap">
+  <button type="button" className={'btn hero-copy-btn'+(copied?' is-copied':'')} onClick={copy} aria-label={'Copy email address '+email}>
+   {copied?<Check/>:<Mail/>}{copied?'Copied!':'Copy Email'}
+  </button>
+  <span className={'copy-toast'+(copied?' show':'')} role="status" aria-live="polite">
+   <strong>{copied?'Copied!':'Email'}</strong>
+   <small>{email}</small>
+  </span>
+ </span>
+}
+
 function Hero({hasCV}:{hasCV:boolean}){
  const [failed,setFailed]=useState(false)
  const still=useReducedMotion()
  return <section id="hero" className={still?'hero-still':''}><HeroWaves paused={still}/><div className="wrap hero-layout">
-  <div className="hero-text"><div className="label"><i/>{p.label}</div>
+  <div className="hero-text">
+  <div className="hero-badges">
+   <div className="label status-pill"><i/>{p.status}</div>
+   <div className="label"><i/>{p.label}</div>
+  </div>
   <h1>Hi, I’m <em>Darsha<br/>Chamika<br/>Sudusinghe</em></h1>
   <Role/><p>{p.intro}</p>
-  <div className="actions flex flex-wrap gap-3"><a className="btn primary" href="#projects"><Rocket/>View Projects</a>{hasCV&&<a className="btn primary" style={{background:'linear-gradient(115deg,#6517bc,#8825cf)',color:'#fff',boxShadow:'0 0 22px #9b30ff59'}} href={p.cvs[0].href} download><Download/>Download CV</a>}  <a className="btn" href={p.linkedin} {...outside}><Linkedin/>Connect on LinkedIn</a></div>
+  <div className="actions flex flex-wrap gap-3">
+   <a className="btn primary" href="#projects"><Rocket/>View Projects</a>
+   {hasCV&&<a className="btn primary" style={{background:'linear-gradient(115deg,#6517bc,#8825cf)',color:'#fff',boxShadow:'0 0 22px #9b30ff59'}} href={p.cvs[0].href} download><Download/>Download CV</a>}
+   <HeroCopyEmail email={p.email}/>
+   <a className="btn" href={p.linkedin} {...outside}><Linkedin/>LinkedIn</a>
+  </div>
   <div className="social flex gap-4"><a href={p.github} aria-label="GitHub" {...outside}><Github/></a><a href={p.linkedin} aria-label="LinkedIn" {...outside}><Linkedin/></a></div>
   
   </div>
@@ -164,8 +195,8 @@ function Projects(){
  <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
  {item.live&&<a className="study-link" href={item.live} {...outside}>{item.id==='supply'?'Open LK Supply ↗':item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':item.id==='suwadora'?'Open SuwaDora ↗':'Visit live store ↗'}</a>}
  {item.id==='suwadora'&&item.live&&<a className="study-link demo-link" href={item.live+'/display'} {...outside}>Live OPD queue ↗</a>}{item.id==='opsflow-ai'&&item.live&&<a className="study-link demo-link" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}
- {item.study&&<a href={work(item.id)} className="study-link">Read case study</a>}
- {i===0&&<a href={work(item.id,true)} className="study-link demo-link">Try the example</a>}
+ {item.study&&<Link href={workPath(item.id)} className="study-link">Read case study</Link>}
+ {i===0&&<Link href={workPath(item.id,true)} className="study-link demo-link">Try the example</Link>}
  <a href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo} {...outside}><Github/>{item.backend?'Frontend':'View GitHub Repository'}</a>
  {item.backend&&<a href={p.github+'/'+item.backend} {...outside}><Github/>Backend</a>}
  </div></div></ProjectStage>)}</div>
@@ -198,11 +229,42 @@ function Credentials(){
  <div className="center"><a href={p.linkedin+'details/certifications/'} {...outside} className="btn"><Linkedin/>View credentials on LinkedIn</a></div>
  </div></section>
 }
-function Contact(){
- return <section id="contact" className="block-section"><div className="wrap">
- <Heading title="Let’s build something meaningful." sub={p.contact}/>
- <div className="flex flex-wrap justify-center gap-4"><a className="btn primary" {...outside} href={p.linkedin}><Linkedin/>Connect on LinkedIn</a><a className="btn" {...outside} href={p.github}><Github/>Explore my GitHub</a></div>
- <p className="location"><MapPin size={18}/>{p.location}</p></div></section>
+function Contact({hasCV}:{hasCV:boolean}){
+ const [copied,setCopied]=useState(false),[colomboTime,setTime]=useState('')
+ const timer=useRef(0)
+ useEffect(()=>{
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Colombo',hour:'2-digit',minute:'2-digit'})
+  const tick=()=>setTime(fmt.format(new Date()))
+  tick()
+  const id=window.setInterval(tick,15000)
+  return ()=>{window.clearInterval(id);window.clearTimeout(timer.current)}
+ },[])
+ async function copy(){
+  try{await navigator.clipboard.writeText(p.email)}catch{}
+  setCopied(true)
+  window.clearTimeout(timer.current)
+  timer.current=window.setTimeout(()=>setCopied(false),2600)
+ }
+ return <section id="contact" className="block-section"><div className="wrap contact-wrap">
+  <div className="contact-badge"><span className="label status-pill"><i/>Available for Software Engineering &amp; AI Internships · {new Date().getFullYear()}</span></div>
+  <Heading title="Let’s build something meaningful." sub={p.contact}/>
+  <div className="contact-email-card">
+   <div className="contact-mail-icon" aria-hidden="true"><Mail/></div>
+   <a className="contact-email-link" href={'mailto:'+p.email}>{p.email}</a>
+   <div className="contact-card-actions">
+    <a className="btn primary" href={'mailto:'+p.email}>Send Email <ArrowUpRight size={17}/></a>
+    <button type="button" className={'btn copy-pill'+(copied?' is-copied':'')} onClick={copy}>
+     {copied?<><Check size={17}/>Copied</>:<><Copy size={17}/>Copy Email</>}
+    </button>
+   </div>
+  </div>
+  <div className="flex flex-wrap justify-center gap-3">
+   <a className="btn" {...outside} href={p.linkedin}><Linkedin/>Connect on LinkedIn</a>
+   {hasCV&&<a className="btn" href={p.cvs[0].href} download><Download/>Download CV (PDF)</a>}
+   <a className="btn" {...outside} href={p.github}><Github/>Explore my GitHub</a>
+  </div>
+  <p className="location"><MapPin size={17}/>{p.location}{colomboTime&&<> · {colomboTime} IST (UTC+5:30)</>}</p>
+ </div></section>
 }
 function Demo(){
  const [lang,L]=useState(0),[step,S]=useState(0),[available,A]=useState<boolean|null>(null)
@@ -221,15 +283,46 @@ function Demo(){
 }
 function Study({index}:{index:number}){
  const item=projects[index],study=item.study!
- return <main className="case wrap" id="case"><a className="example" href={home+'#'+item.id}>Back to {item.name}</a>
- <h1>{item.name}</h1><p className="org">{item.subtitle}</p>
- {(item.id==="suwadora"||item.id==="flow"||item.id==="supply"||item.id==="zara-ai"||item.id==="opsflow-ai"||item.id==="luma"||item.id==="autodoc-ai")&&<><Preview index={index} gallery/><Chips tags={item.tags}/></>}
- <div className="actions flex gap-3 flex-wrap">{item.live&&<a className="btn primary" href={item.live} {...outside}>{item.id==='supply'?'Open LK Supply ↗':item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':item.id==='suwadora'?'Open SuwaDora ↗':'Visit live store ↗'}</a>}{item.id==='suwadora'&&item.live&&<a className="study-link demo-link" href={item.live+'/display'} {...outside}>Live OPD queue ↗</a>}{item.id==='opsflow-ai'&&item.live&&<a className="btn" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}{!index&&<a className="btn primary" href={work(item.id,true)}>Try the example</a>}<a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a></div>
- <h2>The problem</h2><p>{study.problem}</p><h2>What I built</h2><p>{item.bullets.join(' ')}</p>
- <ol className="process">{study.steps.map(step=><li key={step}>{step}</li>)}</ol>
- <h2>Engineering decision</h2><p>{study.decision}</p><h2>Limits</h2><p>{study.limit}</p>
- {index===0&&<Demo/>}
- <a className="example" href={home+'#'+item.id}>Back to projects</a></main>
+ return <main className="case wrap" id="case">
+  <Link className="example back-link" href={'/#'+item.id}>← Back to {item.name}</Link>
+  <h1>{item.name}</h1>
+  <div className="case-sub">
+   <p className="org">{item.subtitle}{item.date?' · '+item.date:''}</p>
+   <span className="case-pill">Case Study</span>
+  </div>
+  <Chips tags={item.tags}/>
+  <div className="actions flex gap-3 flex-wrap">
+   {item.live&&<a className="btn primary" href={item.live} {...outside}>{item.id==='supply'?'Open LK Supply ↗':item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':item.id==='suwadora'?'Open SuwaDora ↗':'Visit live store ↗'}</a>}
+   {item.id==='suwadora'&&item.live&&<a className="study-link demo-link btn" href={item.live+'/display'} {...outside}>Live OPD queue ↗</a>}
+   {item.id==='opsflow-ai'&&item.live&&<a className="btn" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}
+   {!index&&<a className="btn primary" href="#demo">Try the example</a>}
+   <a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a>
+  </div>
+  <CaseShowcase index={index}/>
+  <div className="study-metrics" aria-label="Key engineering highlights">
+   {study.metrics.map(([headline,detail])=><div key={headline} className="metric-card">
+    <strong>{headline}</strong>
+    <span>{detail}</span>
+   </div>)}
+  </div>
+  <ol className="study-flow">{study.steps.map((step,idx)=><li key={step}><span>{idx+1}.</span> {step}</li>)}</ol>
+  <div className="study-columns">
+   <article className="card pad study-panel">
+    <h2>Engineering decision<span>.</span></h2>
+    <p>{study.decision}</p>
+   </article>
+   <article className="card pad study-panel">
+    <h2>Honest limits<span>.</span></h2>
+    <p>{study.limit}</p>
+   </article>
+  </div>
+  <article className="card pad study-context">
+   <div><h3>The problem</h3><p>{study.problem}</p></div>
+   <div><h3>What I built</h3><p>{item.bullets.join(' ')}</p></div>
+  </article>
+  {index===0&&<Demo/>}
+  <Link className="example back-link" href={'/#'+item.id}>← Back to projects</Link>
+ </main>
 }
 export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=false}:{hasOpenDay?:boolean,slug?:string,hasCV?:boolean,hasDuothan?:boolean}){
  const index=projects.findIndex(project=>project.study && project.id===slug)
@@ -244,7 +337,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact/></main>:<Study index={index}/>}
- <footer><Horizon/><div className="wrap"><a className="brand" href={home+'#hero'}>{p.name}</a><nav aria-label="Footer">{nav.map((n,i)=><a key={n} href={home+'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
- {up&&<a className="top" aria-label="Back to top" href={index>=0?work(projects[index].id):'#hero'}><ArrowUp/></a>}</>
+ return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact hasCV={hasCV}/></main>:<Study index={index}/>}
+ <footer><Horizon/><div className="wrap">{index>=0?<Link className="brand" href="/#hero">{p.name}</Link>:<a className="brand" href="#hero">{p.name}</a>}<nav aria-label="Footer">{nav.map((n,i)=>index>=0?<Link key={n} href={'/#'+links[i]}>{n}</Link>:<a key={n} href={'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
+ {up&&<a className="top" aria-label="Back to top" href={index>=0?'#case':'#hero'}><ArrowUp/></a>}</>
 }

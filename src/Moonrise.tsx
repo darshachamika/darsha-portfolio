@@ -37,7 +37,7 @@ function terrain(w:number,h:number,layer:number){
  return surface
 }
 
-export function Moonrise({intro=false}:{intro?:boolean}){
+export function Moonrise({intro=false,fast=false}:{intro?:boolean,fast?:boolean}){
  const ref=useRef<HTMLCanvasElement>(null)
  useEffect(()=>{
   const canvas=ref.current!,c=canvas.getContext('2d')
@@ -54,7 +54,7 @@ export function Moonrise({intro=false}:{intro?:boolean}){
    shift+=(aim-shift)*.05
    const coast=Math.round(h*.73),mid=w/2
    const radius=Math.min(w*.115,h*.122)
-   const cy=coast-radius*(1.24*ease(t/(intro?2.6:3.8))-.15)+sin(t*.75)*h*.009
+   const cy=coast-radius*(1.24*ease(t/(intro?(fast?.95:2.6):3.8))-.15)+sin(t*.75)*h*.009
    const sky=c.createRadialGradient(mid,coast,0,mid,coast,Math.max(h*.82,w*.39))
    ;['#ffbfda','#be4fff','#6a20c6','#280765','#10072a','#04030b'].forEach((s,i)=>sky.addColorStop(i/5,s))
    c.fillStyle=sky;c.fillRect(0,0,w,h)

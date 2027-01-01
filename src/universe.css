@@ -95,3 +95,12 @@
 
 .skip-opening{position:absolute;z-index:1;top:max(1rem,env(safe-area-inset-top));right:max(1rem,env(safe-area-inset-right));pointer-events:auto;min-height:44px;padding:.55rem 1rem;border:1px solid #e7caff88;border-radius:999px;background:#140e25;color:#fff;font:inherit;cursor:pointer}
 .skip-opening:hover{background:#38245b}.skip-opening:focus-visible{outline:2px solid #f5dcff;outline-offset:3px}
+
+/* Once-per-session 1.45s brisk initial intro (replay button keeps full 4.3s sequence) */
+.opening.opening-fast{animation:liftSky .36s 1.09s cubic-bezier(.75,0,.25,1) forwards}
+.opening.opening-fast .signature{animation:focusName 1.38s both}
+.opening.opening-fast .monogram{animation:drawDC .62s .06s both}
+.opening.opening-fast .signature strong{animation:revealWord .46s .18s both}
+.opening.opening-fast .signature span{animation:captionIn .34s .34s both}
+.opening.opening-fast .lightbar:after{animation:progressFill 1.08s both}
+.opening.opening-fast .falling-star{animation-duration:.62s}
