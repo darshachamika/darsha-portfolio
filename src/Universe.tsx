@@ -349,7 +349,8 @@ export function Effects({home}:{home:boolean}){
   }
   let alreadySeen=false
   try{alreadySeen=sessionStorage.getItem('dc-intro-seen')==='1'}catch{}
-  if(home && motion.matches && !window.location.hash && !alreadySeen){
+  // Keep replay available on every screen. Avoid a second full-screen canvas on small devices.
+  if(home && motion.matches && matchMedia('(min-width: 821px)').matches && !window.location.hash && !alreadySeen){
    try{sessionStorage.setItem('dc-intro-seen','1')}catch{}
    show('initial')
    timer.current=window.setTimeout(finish,1450)
