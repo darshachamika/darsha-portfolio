@@ -37,13 +37,14 @@ export const credentials=[
  ['Web Design for Beginners','University of Moratuwa','Jun 2023','','MsS0M34OHz']
 ]
 export const skills=[
- ['AI & agents','Virtual try-on,LLM APIs,Model Context Protocol (MCP),Tool calling,DeepSeek via NVIDIA API,Google Gemini,Multilingual assistants,Human approval workflows'],
- ['Machine learning & computer vision','Python,OpenCV,MediaPipe,scikit-learn,Support vector machines (SVM),Histogram of oriented gradients (HOG)','Facial expression classification experiment','Face-emotion-detection'],
- ['Languages & web','Python,TypeScript,JavaScript,SQL,HTML5,CSS3,Java,C#,Dart'],
- ['Frontend & mobile','React,Next.js,Tailwind CSS,Vite,Framer Motion,Flutter'],
- ['Backend & APIs','FastAPI,Flask,Spring Boot,ASP.NET Core Web API,SignalR,Entity Framework Core,Node.js,Express.js,REST APIs,SQLAlchemy,Spring Data JPA'],
- ['Data & authentication','PostgreSQL,Neon,MySQL,MongoDB,Firebase Authentication,Cloud Firestore,JWT,Alembic'],
- ['Cloud, tools & testing','Microsoft Azure,Vercel,Render,Git,GitHub,Docker,Docker Compose,Jenkins,CI/CD,pytest,API testing','Docker and Jenkins pipeline','GitHub-Docker-and-Jenkins-CI-CD-Pipeline']
+ ['Core languages','Python,TypeScript,JavaScript','Zara AI · Shopping assistant','Zara_Ai'],
+ ['AI & agents','LLM APIs,Model Context Protocol (MCP),Tool calling,Google Gemini,Multilingual assistants,Human approval workflows','Zara AI · Tool integration','Zara_Ai'],
+ ['Machine learning & vision','OpenCV,MediaPipe,scikit-learn,YOLOv8,Support vector machines (SVM),Virtual try-on','LUMA · Virtual fitting','textile-store'],
+ ['Frontend','React,Next.js,Tailwind CSS,HTML5,CSS3','SuwaDora · Patient portal','mediflow'],
+ ['Backend & APIs','FastAPI,Flask,Node.js,Express.js,REST APIs,SQLAlchemy','OpsFlow · Planning API','opsflow-ai'],
+ ['Data & authentication','PostgreSQL,MySQL,MongoDB,SQL,Firebase Authentication,Cloud Firestore','Flow · Expense storage','Expense_tracker'],
+ ['DevOps & testing','GitHub Actions,Docker,Jenkins,pytest,Microsoft Azure,Render,Git,GitHub','Docker and Jenkins pipeline','GitHub-Docker-and-Jenkins-CI-CD-Pipeline'],
+ ['Additional technologies','C#,Java,Dart,Flutter,ASP.NET Core Web API,SignalR,Spring Boot','SuwaDora · Real-time queue','mediflow']
 ]
 export const journey=[
  ['Jun 2023','Web design foundations','I took Web Design for Beginners at the University of Moratuwa.'],
@@ -62,7 +63,7 @@ export const projects:Project[]=[
  study:{problem:'A shopper wants a cake under Rs. 5,000 delivered to Kandy. A product search answers the price question. Delivery needs a separate check.',
  decision:'I connected a Next.js chat interface to a Flask service. Related tool calls share one MCP session, so Zara can look up products and check a delivery city without setting up a new session for each call.',
  limit:'The example below uses fictional prices and delivery results. It never places orders.',steps:['Read request','Search products','Check delivery','Reply'],example:'Zara calls shopping tools',
- metrics:[['3 Languages','English, සිංහල & Singlish shopping intent handling'],['1 Shared MCP Session','Eliminates repeated per-tool handshake overhead'],['Zero Blind Writes','Mandatory user review gate before guest checkout']]}},
+ metrics:[['3 Languages','English, සිංහල & Singlish shopping intent handling'],['1 Shared MCP Session','Shares a connection across related tool calls'],['Confirmation required','Mandatory user review gate before guest checkout']]}},
  {id:'opsflow-ai',name:'OpsFlow AI',subtitle:'Inventory forecasting & purchasing',repo:'opsflow-ai',live:'https://opsflow-ai-0yvz.onrender.com/',
  bullets:['I built a dashboard that flags low stock, tracks supplier deliveries and shows purchase costs in Sri Lankan rupees.','I used stock movements to estimate when products will run out and how much to reorder. Teams can review each request and update inventory on delivery.'],
  tags:'Python,FastAPI,PostgreSQL,JavaScript,Docker,Render,Gemini',
@@ -77,7 +78,7 @@ export const projects:Project[]=[
  study:{problem:'“How much did I spend on lunch?” and “Add lunch to my expenses” sound similar. Only one request should change the records.',
  decision:'Dart calculates the spending summary. Ripple explains the figures or prepares a proposed change. The record is only saved after the user reviews it and confirms the edit.',
  limit:'Flow records spending and budgets. It does not move money.',steps:['Ask Ripple','Propose edit','Confirm','Save record'],example:'Flow asks before saving',
- metrics:[['Deterministic Math','Dart computes all spending totals outside the LLM'],['Zero Blind Writes','Ripple stages proposed edits for user confirmation'],['4 Finance Domains','Unified expenses, budgets, bills & savings goals']]}},
+ metrics:[['Deterministic Math','Dart computes all spending totals outside the LLM'],['Confirmation required','Ripple stages proposed edits for user confirmation'],['4 Finance Domains','Unified expenses, budgets, bills & savings goals']]}},
  {id:'suwadora',name:'SuwaDora',subtitle:'Outpatient portal · Live OPD queue',repo:'mediflow',live:'https://mediflow-frontend-gamma.vercel.app',
  bullets:['I built a patient portal for booking OPD tokens, checking in with a QR code and tracking a visit in real time.','Patients can review visit summaries, published lab results and follow-up appointments. The public board shows queue counts, token numbers and rooms.'],
  tags:'Next.js,TypeScript,C#,ASP.NET Core,SignalR,PostgreSQL,Firebase Authentication',
@@ -89,7 +90,7 @@ export const projects:Project[]=[
   {id:'supply',name:'LK Supply',subtitle:'Sri Lankan agricultural marketplace & order tracking',date:'Dec 2025 – Dec 2026',repo:'National-Food-Supply-Chain',backend:'lksupply-backend',live:'https://national-food-supply-chain.vercel.app/',
  bullets:['I built a marketplace with customer accounts, produce price trends and a map for tracking sample orders.','I used 720 sample orders across 25 Sri Lankan districts to show stock alerts, weekly deliveries and demand estimates.'],tags:'React,Java,Spring Boot,TiDB Cloud,JWT,Leaflet'},
  {id:'amana',name:'Amana',date:'Ongoing',subtitle:'Motor claims · Academic team prototype',repo:'Amana',
- bullets:['Our university team is building a system for looking up fictional motor insurance policies and registering claims.','Staff can filter a work queue by stage and inspect each claim’s incident details.'],tags:'React,TypeScript,Express.js,In-memory data'},
+ bullets:['Our university team is building a system for looking up fictional motor insurance policies and registering claims.','Staff can filter a work queue by stage and inspect each claim’s incident details.'],tags:'React,TypeScript,Express.js,PostgreSQL'},
  {id:'luma',name:'LUMA',subtitle:'Sri Lankan fashion store · AI virtual try-on',repo:'textile-store',live:'https://lumastore.tech/',
  bullets:['I integrated the FASHN virtual try-on model so shoppers can preview 46 styles on their own photo and see how the fabric drapes, where the hem falls and how a print looks.','Shoppers can compare dress sizes using their measurements, preferred fit and the stretch of the fabric.'],
  tags:'Next.js,React,MongoDB,MediaPipe,FASHN,Microsoft Azure',

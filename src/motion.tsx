@@ -36,6 +36,7 @@ const marks:Record<string,[SimpleIcon|LucideIcon|typeof CSharpIcon|string,string
  'Spring Data JPA':[siSpring,'#6dca46'],PostgreSQL:[siPostgresql,'#68afec'],MySQL:[siMysql,'#4bb9df'],
  'Firebase Authentication':[siFirebase,'#ff9b31'],'Microsoft Azure':[Cloud,'#54bfff'],'Cloud Firestore':[Cloud,'#fabb31'],
  JWT:[siJsonwebtokens,'#f56dcc'],Alembic:[GitPullRequest,'#9f98ff'],
+ 'GitHub Actions':[Workflow,'#85bdff'],YOLOv8:[ScanFace,'#ca98ff'],
  Git:[siGit,'#f35b38'],GitHub:[siGithub,'white'],Docker:[siDocker,'#33a0ff'],
  'Docker Compose':[Boxes,'#6dc1ff'],Jenkins:[siJenkins,'#f47263'],'CI/CD':[Network,'#a438ff'],
  pytest:[siPytest,'#50b6f8'],'API testing':[TestTube2,'#ff9956'],OpenCV:[siOpencv,'#5cdc81'],
@@ -50,17 +51,18 @@ function SkillMark({name}:{name:string}){
  <Mark/>}</span>{name}</li>
 }
 const descriptions=[
+ 'I use Python for AI services and TypeScript and JavaScript for web applications.',
  'I connect language models to tools and ask for confirmation before an assistant changes stored data.',
  'I use MediaPipe for in-browser measurement estimates in LUMA and OpenCV for image processing.',
- 'I use TypeScript for browser interfaces, Python for AI experiments and Dart for mobile apps.',
- 'I build responsive web interfaces with React and Next.js, and mobile screens with Flutter.',
+ 'I build responsive web interfaces with React and Next.js, including shopping and booking workflows.',
  'I connect app screens to services that handle bookings, inventory and conversations.',
  'SuwaDora stores bookings in Neon PostgreSQL via Entity Framework Core and uses Firebase Authentication for sign-in.',
- 'I deploy SuwaDora’s Next.js portal on Vercel and its ASP.NET Core API on Render. LUMA runs on Microsoft Azure App Service.'
+ 'I deploy SuwaDora’s Next.js portal on Vercel and its ASP.NET Core API on Render. LUMA runs on Microsoft Azure App Service.',
+ 'I use C# for SuwaDora, Java for LK Supply and Dart with Flutter for Flow.'
 ]
 export function SkillLanes(){
  const [active,set]=useState(0)
- const icons=[BrainCircuit,ScanFace,CodeXml,Smartphone,Server,Database,Wrench]
+ const icons=[CodeXml,BrainCircuit,ScanFace,Smartphone,Server,Database,Wrench,Boxes]
  return <div className="workbench">
   <div className="tool-menu" role="group" aria-label="Choose a technology area">
    {skills.map(([label],i)=>{
@@ -68,7 +70,7 @@ export function SkillLanes(){
     return <button type="button" key={label} aria-pressed={active===i} aria-controls="tool-detail" onClick={()=>set(i)}><Icon/>{label}<span aria-hidden="true">↗</span></button>
    })}
   </div>
-  <div className="tool-glass" id="tool-detail" aria-live="off">
+  <div className="tool-glass" id="tool-detail" aria-live="polite">
    {skills.map(([name,tags,link,repo],i)=><article key={name} aria-hidden={i!==active}><small>0{i+1}　/　0{skills.length}</small>
     <h3>{name}</h3><p>{descriptions[i]}</p>
     <ul>{tags.split(',').map(t=><SkillMark key={t} name={t}/>)}</ul>
@@ -93,7 +95,7 @@ export function Timeline(){
  }
  return <div className="chapters">
   <div ref={rail} className="year-rail" role="group" aria-label="Choose a milestone">
-   {journey.map(([when,label],i)=><button key={when} aria-label={when+' · '+label} aria-pressed={index===i} onClick={()=>choose(i)}>
+   {journey.map(([when],i)=><button key={when} aria-pressed={index===i} onClick={()=>choose(i)}>
     {when}<i/><small>{['First course','University','Research','Event chair','Director','Internship','Graduation'][i]}</small>
    </button>)}
   </div>
