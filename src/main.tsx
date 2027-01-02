@@ -1,4 +1,5 @@
 'use client'
+import {Engineering,Contribution} from './Evidence'
 import Link from 'next/link'
 import {Effects,Horizon,Approach,Preview,Inside,CaseShowcase} from './Universe'
 import { basePath } from './basePath'
@@ -181,20 +182,20 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
 }
 function Research(){
  return <section id="research" className="block-section"><div className="wrap">
-  <Heading title="Applied AI research" sub="Questions I’m exploring through student projects and prototypes."/>
+  <Heading title="Applied AI research" sub="Computer vision and multilingual AI · Student projects and proposed experiments"/>
   <div className="pairs">
    <article className="card pad">
-    <div className="meta"><ScanFace/>Computer vision · Team project</div>
+    <div className="meta"><ScanFace/>Sample inspection · Team project</div>
     <h3>Can drivers verify a damage report?</h3>
     <p>In one AutoDoc AI inspection, our model flagged five possible findings across four photos. Each finding links to a numbered box so a driver can check it against the original image.</p>
-    <p>The sample shows how review works. Measuring accuracy would require independently labelled photos across different lighting conditions.</p>
+    <p>The sample shows how review works. To test reliability, I would compare precision and recall on independently labelled daylight and low-light photos, using different vehicles for training and testing.</p>
     <Link className="study-link" href={workPath('autodoc-ai')}>Read the AutoDoc AI case study ↗</Link>
    </article>
    <article className="card pad">
-    <div className="meta"><Languages/>Language models · Prototype</div>
+    <div className="meta"><Languages/>Proposed experiment · Prototype</div>
     <h3>Does a budget survive a language switch?</h3>
     <p>I built Zara AI to handle English, Sinhala and Singlish. A shopper might ask for a cake under Rs. 5,000, then switch languages to ask about delivery to Kandy.</p>
-    <p>My next test would compare single-language and mixed-language requests, checking whether the assistant keeps both the budget and destination.</p>
+    <p>I plan to compare matched requests in one language and mixed languages. I’ll score each reply on whether it preserves both constraints and record where the assistant asks for clarification.</p>
     <Link className="study-link" href={workPath('zara-ai',true)}>Try the Zara AI example ↗</Link>
    </article>
   </div>
@@ -213,7 +214,7 @@ function Projects(){
  <div className="projects">{featured.map(({item,i})=><ProjectStage key={item.id} id={item.id}>
  <Preview index={i}/><div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date==='Ongoing'?<small style={{display:'inline-flex',alignItems:'center',gap:6,marginTop:8,padding:'3px 10px',color:'#e1caff',background:'#311656',border:'1px solid #8450bd',borderRadius:20}}><span aria-hidden="true">●</span>{item.date}</small>:item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
- <Inside index={i}/>{item.study&&<details className="inside"><summary>Scope and limitations</summary><p>{item.study.limit}</p></details>}<Chips tags={item.tags}/><div className="repo">
+ <Contribution id={item.id}/><Inside index={i}/>{item.study&&<details className="inside"><summary>Scope and limitations</summary><p>{item.study.limit}</p></details>}<Chips tags={item.tags}/><div className="repo">
  {item.live&&<a className="study-link" href={item.live} {...outside}>{item.id==='supply'?'Open LK Supply ↗':item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':item.id==='suwadora'?'Open SuwaDora ↗':'Visit live store ↗'}</a>}
  {item.id==='suwadora'&&item.live&&<a className="study-link demo-link" href={item.live+'/display'} {...outside}>Live OPD queue ↗</a>}{item.id==='opsflow-ai'&&item.live&&<a className="study-link demo-link" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}
  {item.study&&<Link href={workPath(item.id)} className="study-link">Read case study</Link>}
@@ -320,6 +321,7 @@ function Study({index}:{index:number}){
    <a className="btn" {...outside} href={item.repo.includes('/')?'https://github.com/'+item.repo:p.github+'/'+item.repo}><Github/>View code</a>
   </div>
   <CaseShowcase index={index}/>
+  <Engineering key={item.id} id={item.id}/>
   <div className="study-metrics" aria-label="Key engineering highlights">
    {study.metrics.map(([headline,detail])=><div key={headline} className="metric-card">
     <strong>{headline}</strong>
