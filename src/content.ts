@@ -15,7 +15,7 @@ export const profile = {
  cvs: [{label:'Download CV',href:softwareCV}],
  contact:'I’m looking for a software engineering or AI engineering internship where I can build applications and AI assistants. If your team is working on a similar problem, I’d love to hear from you.'
 }
-export const nav=['About','Experience','Skills','Projects','Journey','Credentials','Contact']
+export const nav=['About','Research','Experience','Skills','Projects','Journey','Credentials','Contact']
 export const leadership=[
  ['Research Committee Lead','IEEE Computer Society Chapter, NSBM','Feb 2026 – Present','I coordinate student research and technical learning activities for the chapter.','Research,Technical learning'],
  ['Programme Director, Duothan 6.0','IEEE Student Branch, NSBM','Aug 2026','I led programme planning and coordination for Duothan 6.0, a national hackathon that brought together teams from across Sri Lankan universities.','Leadership,Programme planning'],
@@ -27,19 +27,19 @@ export const leadership=[
 const googleBadge='https://www.skills.google/public_profiles/d7e4ccca-93da-442f-ad0e-1628375c11b5/badges/'
 export const credentials=[
  ['Fundamentals of Agents','Hugging Face','Jun 2026'],
- ['SkillShare DevForge: Modern Full Stack Development Workshop','IEEE Student Branch of NSBM Green University','Jun 2026'],
  ['Introduction to AI Agents','Google','Apr 2026',googleBadge+'23567179'],
  ['Gen AI: Beyond the Chatbot','Google','Apr 2026',googleBadge+'23567144'],
  ['AI/ML Engineer - Stage 1','SLIIT Faculty of Computing','Jan 2026','https://code.sliit.org/certificates/yiu9enb4m8','yiu9enb4m8'],
  ['Introduction to Large Language Models','Google','Jan 2024',googleBadge+'7185021'],
  ['Generative AI Fundamentals','Google','Jan 2024',googleBadge+'7290170'],
  ['Responsible AI: Applying AI Principles with Google Cloud','Google','Jan 2024',googleBadge+'7293052'],
+ ['SkillShare DevForge: Modern Full Stack Development Workshop','IEEE Student Branch of NSBM Green University','Jun 2026'],
  ['Web Design for Beginners','University of Moratuwa','Jun 2023','','MsS0M34OHz']
 ]
 export const skills=[
  ['AI & agents','Virtual try-on,LLM APIs,Model Context Protocol (MCP),Tool calling,DeepSeek via NVIDIA API,Google Gemini,Multilingual assistants,Human approval workflows'],
  ['Machine learning & computer vision','Python,OpenCV,MediaPipe,scikit-learn,Support vector machines (SVM),Histogram of oriented gradients (HOG)','Facial expression classification experiment','Face-emotion-detection'],
- ['Languages & web','HTML5,CSS3,JavaScript,TypeScript,Python,Java,C#,SQL,Dart'],
+ ['Languages & web','Python,TypeScript,JavaScript,SQL,HTML5,CSS3,Java,C#,Dart'],
  ['Frontend & mobile','React,Next.js,Tailwind CSS,Vite,Framer Motion,Flutter'],
  ['Backend & APIs','FastAPI,Flask,Spring Boot,ASP.NET Core Web API,SignalR,Entity Framework Core,Node.js,Express.js,REST APIs,SQLAlchemy,Spring Data JPA'],
  ['Data & authentication','PostgreSQL,Neon,MySQL,MongoDB,Firebase Authentication,Cloud Firestore,JWT,Alembic'],

@@ -14,10 +14,10 @@ import { ResearchPosters } from './ResearchPosters'
 import { HeroWaves } from './HeroWaves'
 import { useState, useEffect, useRef } from 'react'
 
-import { Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, RotateCcw, Mail, Check, Copy, ArrowUpRight } from 'lucide-react'
+import { ScanFace, Languages, Gamepad2, Rocket, Menu, X, Github, Linkedin, CircleCheck, GraduationCap, Award, MapPin, Users, BookOpen, CalendarDays, Mic2, Network, Download, ArrowUp, RotateCcw, Mail, Check, Copy, ArrowUpRight } from 'lucide-react'
 import './profile.css'
 import {profile as p,nav,leadership,credentials,projects,requests} from './content'
-import {SkillLanes, Timeline, Ambient, ProjectStage} from './motion'
+import {SkillLanes, Timeline, ProjectStage} from './motion'
 
 
 const outside={target:'_blank',rel:'noopener noreferrer'}
@@ -42,7 +42,7 @@ function Header({study}:{study:boolean}){
  return <header ref={header} onClick={e=>{if((e.target as HTMLElement).closest('a'))setOpen(false)}}>
  {study?<Link className="brand" href="/#hero">Darsha<span style={{color:"#c17aff",textShadow:"0 0 7px #ac38ff99, 0 0 16px #9825ff66"}}>.dev</span></Link>:<a className="brand" href="#hero">Darsha<span style={{color:"#c17aff",textShadow:"0 0 7px #ac38ff99, 0 0 16px #9825ff66"}}>.dev</span></a>}
  <button ref={toggle} className="toggle" aria-label={open?'Close navigation':'Open navigation'} aria-expanded={open} aria-controls="menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button>
- <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=>study?<Link key={name} aria-current={i===3?'location':undefined} href={'/#'+links[i]}>{name}</Link>:<a key={name} aria-current={active===links[i]?'location':undefined} href={'#'+links[i]}>{name}</a>)}</nav>
+ <nav id="menu" aria-label="Main" className={open?'open':''}>{nav.map((name,i)=>study?<Link key={name} aria-current={name==="Projects"?'location':undefined} href={'/#'+links[i]}>{name}</Link>:<a key={name} aria-current={active===links[i]?'location':undefined} href={'#'+links[i]}>{name}</a>)}</nav>
  </header>
 }
 const rolePhrases = p.roles
@@ -162,7 +162,7 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
   'Programme Team Member, IEEE DAY NSBM 2026': [[basePath+'/assets/ieee-day-group.webp','IEEE Day group at NSBM'],[basePath+'/assets/ieee-day-team.webp','IEEE Day classroom selfie']]
  }
  return <section id="experience" className="block-section"><div className="wrap">
-  <Heading title="Experience & Leadership" sub="Student leadership and volunteering at NSBM."/>
+  <Heading title="IEEE Leadership & Volunteering" sub="Student leadership and volunteering at NSBM."/>
   <div className="pairs">{leadership.map(([role,org,date,body,tags],i)=>{
    const Icon=[BookOpen,GraduationCap,CalendarDays,Network,Mic2,Users,Gamepad2][i]
    const photos=galleries[role]
@@ -179,20 +179,41 @@ function Experience({hasDuothan,hasOpenDay}:{hasDuothan:boolean,hasOpenDay:boole
   })}</div>
  </div></section>
 }
+function Research(){
+ return <section id="research" className="block-section"><div className="wrap">
+  <Heading title="Applied AI research" sub="Questions I’m exploring through student projects and prototypes."/>
+  <div className="pairs">
+   <article className="card pad">
+    <div className="meta"><ScanFace/>Computer vision · Team project</div>
+    <h3>Can drivers verify a damage report?</h3>
+    <p>In one AutoDoc AI inspection, our model flagged five possible findings across four photos. Each finding links to a numbered box so a driver can check it against the original image.</p>
+    <p>The sample shows how review works. Measuring accuracy would require independently labelled photos across different lighting conditions.</p>
+    <Link className="study-link" href={workPath('autodoc-ai')}>Read the AutoDoc AI case study ↗</Link>
+   </article>
+   <article className="card pad">
+    <div className="meta"><Languages/>Language models · Prototype</div>
+    <h3>Does a budget survive a language switch?</h3>
+    <p>I built Zara AI to handle English, Sinhala and Singlish. A shopper might ask for a cake under Rs. 5,000, then switch languages to ask about delivery to Kandy.</p>
+    <p>My next test would compare single-language and mixed-language requests, checking whether the assistant keeps both the budget and destination.</p>
+    <Link className="study-link" href={workPath('zara-ai',true)}>Try the Zara AI example ↗</Link>
+   </article>
+  </div>
+ </div></section>
+}
 function Skills(){
- return <section id="skills" className="block-section animated-section"><Ambient/><div className="wrap">
- <Heading title="My Tech Stack" sub="Choose an area to see the tools I use and where I put them to work."/>
+ return <section id="skills" className="block-section animated-section"><div className="wrap">
+ <Heading title="My Tech Stack" sub="I work primarily in Python, TypeScript and JavaScript. Select an area to explore the tools I use."/>
  <SkillLanes/><Approach/></div></section>
 }
-const priority=(id:string)=>id==="suwadora"?5:id==="zara-ai"?4:id==="opsflow-ai"?3:id==="luma"?2:id==="autodoc-ai"?1:0
+const priority=(id:string)=>['suwadora','flow','luma','autodoc-ai','opsflow-ai','zara-ai'].indexOf(id)
 const featured = projects.map((item,i)=>({item,i})).sort((a,b)=>priority(b.item.id)-priority(a.item.id))
 function Projects(){
- return <section id="projects" className="block-section animated-section"><Ambient/><div className="wrap">
+ return <section id="projects" className="block-section animated-section"><div className="wrap">
  <Heading title="Featured Projects" sub="Software engineering and AI projects. Explore the interface concepts and case studies."/>
  <div className="projects">{featured.map(({item,i})=><ProjectStage key={item.id} id={item.id}>
  <Preview index={i}/><div className="proj-body"><h3>{item.name}</h3><div className="org">{item.subtitle}</div>{item.date==='Ongoing'?<small style={{display:'inline-flex',alignItems:'center',gap:6,marginTop:8,padding:'3px 10px',color:'#e1caff',background:'#311656',border:'1px solid #8450bd',borderRadius:20}}><span aria-hidden="true">●</span>{item.date}</small>:item.date&&<small>{item.date}</small>}
  <ul>{item.bullets.map(line=><li key={line}><CircleCheck/>{line}</li>)}</ul>
- <Inside index={i}/><Chips tags={item.tags}/><div className="repo">
+ <Inside index={i}/>{item.study&&<details className="inside"><summary>Scope and limitations</summary><p>{item.study.limit}</p></details>}<Chips tags={item.tags}/><div className="repo">
  {item.live&&<a className="study-link" href={item.live} {...outside}>{item.id==='supply'?'Open LK Supply ↗':item.id==='zara-ai'?'Open Zara AI ↗':item.id==='opsflow-ai'?'Open OpsFlow AI ↗':item.id==='suwadora'?'Open SuwaDora ↗':'Visit live store ↗'}</a>}
  {item.id==='suwadora'&&item.live&&<a className="study-link demo-link" href={item.live+'/display'} {...outside}>Live OPD queue ↗</a>}{item.id==='opsflow-ai'&&item.live&&<a className="study-link demo-link" href={item.live+'#demo'} {...outside}>Explore demo ↗</a>}
  {item.study&&<Link href={workPath(item.id)} className="study-link">Read case study</Link>}
@@ -203,7 +224,7 @@ function Projects(){
  <div className="center"><a className="btn" href={p.github} {...outside}><Github/>Explore more on GitHub</a></div></div></section>
 }
 function Journey(){
- return <section id="journey" className="block-section animated-section"><Ambient/><div className="wrap">
+ return <section id="journey" className="block-section animated-section"><div className="wrap">
  <Heading title="My Journey" sub="From my first web design class to leading an IEEE research team."/>
  <Timeline/>
  <div className="community">
@@ -337,7 +358,7 @@ export default function Portfolio({slug,hasCV=false,hasDuothan=false,hasOpenDay=
  document.querySelectorAll('.section-head,.card').forEach(el=>observer.observe(el))
  return()=>observer.disconnect()
  },[index])
- return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact hasCV={hasCV}/></main>:<Study index={index}/>}
+ return <><Effects home={index<0}/><Header study={index>=0}/>{index<0?<main><Hero hasCV={hasCV}/><About/><Research/><Experience hasOpenDay={hasOpenDay} hasDuothan={hasDuothan}/><Skills/><Projects/><Journey/><Credentials/><Contact hasCV={hasCV}/></main>:<Study index={index}/>}
  <footer><Horizon/><div className="wrap">{index>=0?<Link className="brand" href="/#hero">{p.name}</Link>:<a className="brand" href="#hero">{p.name}</a>}<nav aria-label="Footer">{nav.map((n,i)=>index>=0?<Link key={n} href={'/#'+links[i]}>{n}</Link>:<a key={n} href={'#'+links[i]}>{n}</a>)}</nav><p>© {new Date().getFullYear()} {p.name}</p></div></footer>
  {up&&<a className="top" aria-label="Back to top" href={index>=0?'#case':'#hero'}><ArrowUp/></a>}</>
 }
