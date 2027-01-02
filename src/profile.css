@@ -339,3 +339,9 @@ header .brand{color:#fff;font:700 1.32rem/1.2 var(--title);letter-spacing:-.045e
 @media(max-width:480px){
  .mini-grid{grid-template-columns:1fr}
 }
+
+@media (min-width:821px) and (max-width:1050px){
+ header nav{gap:1.25vw}
+ header{gap:1.4vw;padding-inline:1.5vw;font-size:clamp(12px,1.45vw,14px)}
+}
+#research .study-link{display:inline-flex;margin-top:1rem}
