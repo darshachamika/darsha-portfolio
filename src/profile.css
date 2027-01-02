@@ -345,3 +345,32 @@ header .brand{color:#fff;font:700 1.32rem/1.2 var(--title);letter-spacing:-.045e
  header{gap:1.4vw;padding-inline:1.5vw;font-size:clamp(12px,1.45vw,14px)}
 }
 #research .study-link{display:inline-flex;margin-top:1rem}
+
+/* Case study architecture */
+.engineering{margin:2rem 0;padding:clamp(16px,3vw,36px);border:1px solid #b690ef47;border-radius:24px;background:linear-gradient(125deg,#21142e,#0d0913)}
+.engineering h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.03em}
+.engineering .routes,.engineering .pipeline{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0;padding:0;list-style:none}
+.engineering button{font:inherit;padding:.55rem .9rem;border:1px solid #9871b9;border-radius:2rem;color:#eddbff;cursor:pointer}
+.engineering button:is(:hover,[aria-pressed=true],[aria-expanded=true]){background:#613794;color:white}
+.engineering .pipeline{gap:1.55rem}
+.pipeline li{flex:1 1 0;position:relative;padding:.8rem;border:1px solid #ae85ea55;background:#29193c;border-radius:14px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.pipeline li+li:before{content:'→';position:absolute;left:-1.25rem;top:calc(50% - .7em);color:#c79bff}
+.pipeline small{display:block;color:#d9b5ff;margin-bottom:.45rem;font-variant-numeric:tabular-nums}
+.engineering .proof{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;border-top:1px solid #ffffff25;margin-top:1.5rem;padding-top:1.5rem}
+.engineering h3{font-size:1.18rem}
+.engineering p{line-height:1.65;color:#e0d6e9;margin:.75rem 0}
+.engineering a,.contribution a{color:#dbb7ff;text-decoration:underline;text-underline-offset:.24em;display:inline-block;margin-right:.75rem}
+@media(max-width:900px){
+ .engineering .pipeline{flex-direction:column}
+ .pipeline li{flex:auto}
+ .pipeline li+li:before{content:'↓';top:-1.55rem;left:1rem}
+ .pipeline small{display:inline;margin-right:.6rem}
+ .engineering .proof{grid-template-columns:1fr}
+}
+#experience .chips span,#projects .chips span,#projects .repo a.study-link,.case .chips span{color:#dbb5ff}
+#projects .repo a.study-link{background:#34194f}
+#projects .repo a.study-link:hover{background:#532781;color:white}
+:is(#research,#projects,#skills,.engineering) :focus-visible{outline:3px solid #e5caff;outline-offset:3px}
+@supports(content-visibility:auto){
+ #experience .experience-card,#projects .project .proj-body{content-visibility:auto;contain-intrinsic-size:auto 520px}
+}
