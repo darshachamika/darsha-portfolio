@@ -60,43 +60,8 @@ const descriptions=[
 ]
 export function SkillLanes(){
  const [active,set]=useState(0)
- const panel=useRef<HTMLDivElement>(null)
- useEffect(()=>{
-  const root=panel.current!
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
-  let visible=false, timer=0
-  function schedule(){
-   clearTimeout(timer)
-   if(!visible || document.hidden || reduced.matches || root.querySelector(':focus-visible'))return
-   timer=window.setTimeout(()=>{
-    set(current=>(current+1)%skills.length)
-    schedule()
-   },5000)
-  }
-  const observer=new IntersectionObserver(([entry])=>{
-   visible=entry.isIntersecting
-   schedule()
-  })
-  observer.observe(root)
-  function afterFocus(){queueMicrotask(schedule)}
-  root.addEventListener('focusin',afterFocus)
-  root.addEventListener('focusout',afterFocus)
-  root.addEventListener('click',schedule)
-  reduced.addEventListener('change',schedule)
-  document.addEventListener('visibilitychange',schedule)
-  return ()=>{
-   visible=false
-   clearTimeout(timer)
-   observer.disconnect()
-   root.removeEventListener('focusin',afterFocus)
-   root.removeEventListener('focusout',afterFocus)
-   root.removeEventListener('click',schedule)
-   reduced.removeEventListener('change',schedule)
-   document.removeEventListener('visibilitychange',schedule)
-  }
- },[])
  const icons=[BrainCircuit,ScanFace,CodeXml,Smartphone,Server,Database,Wrench]
- return <div ref={panel} className="workbench">
+ return <div className="workbench">
   <div className="tool-menu" role="group" aria-label="Choose a technology area">
    {skills.map(([label],i)=>{
     const Icon=icons[i]
