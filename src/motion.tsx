@@ -10,7 +10,15 @@ import {
 } from 'simple-icons'
 import {skills,profile,journey} from './content'
 
-const marks:Record<string,[SimpleIcon|LucideIcon|string,string]> = {
+function CSharpIcon(){
+ return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+  <path strokeWidth="1.5" d="M12 1 22 6.5v11L12 23 2 17.5v-11Z"/>
+  <path strokeWidth="2.2" d="M12 8.5a4.5 4.5 0 1 0 0 7"/>
+  <path strokeWidth="1.3" d="m15.5 9-1 6m4-6-1 6M13.5 11h6m-6.5 2h6"/>
+ </svg>
+}
+
+const marks:Record<string,[SimpleIcon|LucideIcon|typeof CSharpIcon|string,string]> = {
  SignalR:[Network,'#ba9aff'],'Entity Framework Core':[Database,'#b592ff'],Neon:[Database,'#5bf5b5'],Vercel:[Cloud,'white'],Render:[Server,'#a4a1ff'],
  MongoDB:[siMongodb,'#65dc91'],MediaPipe:[ScanFace,'#72d2ef'],'Virtual try-on':[Shirt,'#de9aff'],
  'LLM APIs':[BrainCircuit,'#72e0bc'],'Model Context Protocol (MCP)':[siModelcontextprotocol,'white'],
@@ -19,7 +27,7 @@ const marks:Record<string,[SimpleIcon|LucideIcon|string,string]> = {
  'Human approval workflows':[UserCheck,'#65dacf'],
  HTML5:[siHtml5,'#f46030'],CSS3:[siCss,'#a875ff'],Python:[siPython,'#60afff'],
  JavaScript:[siJavascript,'#f7df1e'],TypeScript:[siTypescript,'#368bed'],Java:[siOpenjdk,'#ff7050'],
- 'C#':['C#','#bd95ff'],SQL:[Database,'#67c9ff'],Dart:[siDart,'#21baff'],
+ 'C#':[CSharpIcon,'#bd95ff'],SQL:[Database,'#67c9ff'],Dart:[siDart,'#21baff'],
  React:[siReact,'#61dafb'],'Next.js':[siNextdotjs,'white'],'Tailwind CSS':[siTailwindcss,'#29c7ed'],
  Vite:[siVite,'#ad6aff'],'Framer Motion':[siFramer,'#ff66a3'],Flutter:[siFlutter,'#38bcf6'],
  FastAPI:[siFastapi,'#24c4ad'],Flask:[siFlask,'white'],'Spring Boot':[siSpringboot,'#75cf55'],
